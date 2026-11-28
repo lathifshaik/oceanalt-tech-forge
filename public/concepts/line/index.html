@@ -6,15 +6,24 @@
 <title>The Run · The Line Series</title>
 <meta name="description" content="The Run: a snowboard that's a map. Scroll and the map becomes a mountain you ride. A design concept by Oceanalt. Not a real product." />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#f4efe4" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23efe7d6'/%3E%3Cpath d='M14 4c-4 8 4 14 0 24M18 4c-4 8 4 14 0 24' stroke='%23c8402a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#f3f6f9" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f3f6f9'/%3E%3Cpath d='M14 4c-4 8 4 14 0 24M18 4c-4 8 4 14 0 24' stroke='%230f4c7f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="nature/tide.webp" />
+<link rel="preload" as="image" href="nature/rings.webp" />
+<link rel="preload" as="image" href="nature/wind.webp" />
+<link rel="preload" as="image" href="nature/ripple.webp" />
+<link rel="preload" as="image" href="nature/dune.webp" />
+<link rel="preload" as="image" href="nature/moon.webp" />
+<link rel="preload" as="image" href="nature/aurora.webp" />
+<link rel="preload" as="image" href="nature/fern.webp" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin />
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
-  /* one theme: the colours of The Run */
-  :root, [data-theme="cream"] { --bg: #f4efe4; --paper: #efe7d6; --paper2: #e6dcc6; --text: #14232b; --ink: #1f3a46; --ink2: rgba(31,58,70,.42); --run: #c8402a; --mute: #6c7578; --line: rgba(31,58,70,.14); --card: #fbf8f1; --wall: #dcdbdb; }
+  /* one theme: snow */
+  :root, [data-theme="cream"] { --bg: #f3f6f9; --paper: #fbfcfd; --paper2: #e4ecf2; --text: #0c1b26; --ink: #3f7fae; --ink2: rgba(63,127,174,.38); --run: #0f4c7f; --mute: #66788a; --line: rgba(12,27,38,.1); --card: #ffffff; --wall: #e9eff4; }
   :root { --out: cubic-bezier(.16, 1, .3, 1); --gut: clamp(16px, 4vw, 56px); --h2: clamp(36px, 5vw, 72px); --soft: var(--paper2); --grey: var(--mute); --ice: var(--run); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -69,6 +78,7 @@
   .no-gl .flat { display: block; } .no-gl #gl { display: none; }
   .flat .fill { fill: var(--paper); } .flat .c { fill: none; stroke: var(--ink2); stroke-width: .5; } .flat .c.b { stroke: var(--ink); stroke-width: .9; }
   .flat .r { fill: none; stroke: var(--run); stroke-width: 2.1; } .flat .dot { fill: var(--run); } .flat .ring { fill: none; stroke: var(--run); stroke-width: 2; } .flat .edge { fill: none; stroke: var(--line); stroke-width: 1.4; }
+  .snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
   .cap { position: absolute; z-index: 3; left: var(--gut); bottom: clamp(96px, 16vh, 160px); width: min(620px, 100% - 2 * var(--gut)); pointer-events: none; opacity: 0; transform: translateY(18px); transition: opacity .7s var(--out), transform .9s var(--out); }
   .cap.on { opacity: 1; transform: none; pointer-events: auto; }
   .cap h1, .cap h2 { margin: 0; font: 500 clamp(52px, 9vw, 150px)/.88 "Geist", sans-serif; letter-spacing: -.055em; text-transform: uppercase; }
@@ -190,6 +200,7 @@
 <main id="main">
   <section class="ride" id="top" aria-label="The Run: scroll to ride the board">
     <div class="stage" id="stage">
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
       <div id="gl" role="img" aria-label="The Run snowboard. As you scroll, the map on the board rises into a mountain and the camera rides the run down it."></div>
       <svg class="flat" id="flat" viewBox="-12 -12 214 1024" aria-hidden="true"></svg>
       <div class="cap" data-a="0" data-b=".09"><p class="label mono"><b>01</b> &nbsp;The Line Series · Design concept</p><h1>The Run.</h1><p class="sub">Every board is a map. Scroll down to ride it.</p></div>
@@ -321,6 +332,14 @@ window.RUN = (() => {
   const meta = document.querySelector('meta[name="theme-color"]');
   const setWay = (w) => { root.dataset.theme = w; document.querySelectorAll("[data-way]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.way === w))); meta.content = getComputedStyle(root).getPropertyValue("--bg").trim(); window.dispatchEvent(new CustomEvent("run-theme", { detail: w })); };
   document.querySelectorAll("[data-way]").forEach((b) => b.addEventListener("click", () => setWay(b.dataset.way)));
+
+  /* light snowfall over the ride, off for reduced motion */
+  (() => { const cv = document.getElementById("snow"); if (reduce || !cv) return; const cx = cv.getContext("2d"); let fl = [], w = 0, h = 0, on = true;
+    const size = () => { const d = Math.min(devicePixelRatio, 2); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; cx.setTransform(d, 0, 0, d, 0, 0);
+      fl = Array.from({ length: Math.round(w * h / 9000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .5, s: Math.random() * .5 + .25, o: Math.random() * .5 + .3 })); };
+    size(); addEventListener("resize", size); new IntersectionObserver(([e]) => on = e.isIntersecting).observe(cv);
+    (function f(t) { requestAnimationFrame(f); if (!on) return; cx.clearRect(0, 0, w, h);
+      for (const p of fl) { p.y += p.s; p.x += Math.sin(t / 2200 + p.y * .01) * .25; if (p.y > h) { p.y = -4; p.x = Math.random() * w; } cx.globalAlpha = p.o; cx.fillStyle = "#9bb4c8"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); } })(0); })();
 
   /* captions follow scroll progress */
   const ride = document.getElementById("top"), caps = [...document.querySelectorAll(".cap")];
@@ -486,7 +505,7 @@ const edge = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ep
 
 /* colours from the page's colourway */
 const THEMES = {
-  cream: { paper: "#efe7d6", ink: "#1f3a46", run: "#c8402a", bg: "#f4efe4", base: "#1f3a46", baseLine: "#efe7d6", edge: "#b9b2a4" },
+  cream: { paper: "#fbfcfd", ink: "#3f7fae", run: "#0f4c7f", bg: "#f3f6f9", base: "#0f4c7f", baseLine: "#dbe8f2", edge: "#c2ccd4" },
   ice:   { paper: "#f8f9f9", ink: "#3d8fd1", run: "#0d1114", bg: "#f2f4f5", base: "#f8f9f9", baseLine: "#3d8fd1", edge: "#c3c9cd" },
   night: { paper: "#101417", ink: "#e9e6de", run: "#5fb0ec", bg: "#0b0e10", base: "#101417", baseLine: "#5fb0ec", edge: "#3e464b" },
 };
@@ -565,15 +584,16 @@ r.compile(scene, cam); requestAnimationFrame(frame);
   const bendB = (v) => { const tip = Math.max(0, (.13 - v) / .13), tail = Math.max(0, (v - .87) / .13); return 55 * (tip * tip + tail * tail) + 5 * Math.sin(Math.PI * v); };
   const sheet = (z, flip) => { const g = new THREE.PlaneGeometry(190, 1000, 12, 160); if (flip) g.rotateY(Math.PI); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, z + bendB(.5 - p.getY(i) / 1000)); g.computeVertexNormals(); return g; };
   const gTop = sheet(1.6), gBase = sheet(-1.6, true);
-  const ld = new THREE.TextureLoader(), ring = new THREE.Group(), boards = [];
+  const mgr = new THREE.LoadingManager(), ld = new THREE.TextureLoader(mgr), ring = new THREE.Group(), boards = [];
+  let ready = false, fade = 0; ring.visible = false; mgr.onLoad = () => { ready = true; ring.visible = true; };
   const shc = document.createElement("canvas"); shc.width = shc.height = 64; const shx = shc.getContext("2d"), sgr = shx.createRadialGradient(32, 32, 0, 32, 32, 32); sgr.addColorStop(0, "rgba(20,25,30,.22)"); sgr.addColorStop(1, "rgba(20,25,30,0)"); shx.fillStyle = sgr; shx.fillRect(0, 0, 64, 64);
   const shTex = new THREE.CanvasTexture(shc);
   DATA.forEach(([f], i) => {
     const topM = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .5, roughness: .6 }), baseM = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .5, roughness: .35 });
     ld.load(`nature/${f}.webp`, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; topM.map = t; topM.needsUpdate = true;
       const c = document.createElement("canvas"); c.width = t.image.width; c.height = t.image.height; const x = c.getContext("2d"); x.drawImage(t.image, 0, 0);
-      x.globalCompositeOperation = "source-in"; x.fillStyle = "#15191c"; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-atop"; x.fillStyle = "#cfc8b8";
-      x.fillRect(c.width / 2 - 14, c.height * .05, 5, c.height * .9); x.fillRect(c.width / 2 + 9, c.height * .05, 5, c.height * .9);
+      x.globalCompositeOperation = "source-in"; x.fillStyle = "#0f4c7f"; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-atop"; x.fillStyle = "#dbe8f2";
+      x.fillRect(c.width / 2 - 9, c.height * .05, 3, c.height * .9); x.fillRect(c.width / 2 + 6, c.height * .05, 3, c.height * .9);
       const bt = new THREE.CanvasTexture(c); bt.colorSpace = THREE.SRGBColorSpace; baseM.map = bt; baseM.needsUpdate = true; });
     // a ring: each board stands facing outwards
     const pivot = new THREE.Group(); pivot.rotation.y = i / N * Math.PI * 2;
@@ -583,6 +603,7 @@ r.compile(scene, cam); requestAnimationFrame(frame);
   });
   sc.add(ring);
   const cm = new THREE.PerspectiveCamera(28, 1, 10, 8000);
+  rr.domElement.style.opacity = 0;
   const fit = () => { const w = box.clientWidth, h = (box.querySelector("canvas").clientHeight || box.clientHeight); rr.setSize(w, h, false); cm.aspect = w / h; const half = Math.tan(THREE.MathUtils.degToRad(14)); const narrow = w < 860, d = narrow ? 6400 : Math.max(4300, 3300 / (2 * half * cm.aspect)); cm.position.set(narrow ? 0 : -560, d * .3, RAD + d); cm.lookAt(narrow ? 0 : -560, -60, 0); cm.updateProjectionMatrix(); };
   addEventListener("resize", fit); fit();
   // turning: position in "boards", eased towards a target; drag nudges it, idle drifts on to the next board
@@ -603,6 +624,7 @@ r.compile(scene, cam); requestAnimationFrame(frame);
   new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(box);
   (function tick(now) { requestAnimationFrame(tick); const dt = Math.min(.05, (now - prev) / 1000); prev = now; if (!seen) return;
     if (!drag && !reduce) { idle += dt; if (idle > 4.5) { target = Math.round(target) + 1; idle = 0; } }
+    if (!ready) return; if (!fade) fade = now; rr.domElement.style.opacity = Math.min(1, (now - fade) / 500);
     pos += (target - pos) * (reduce ? 1 : Math.min(1, dt * 3.2));
     ring.rotation.y = -pos / N * Math.PI * 2;   // the board at angle 0 sits at the front, nearest the camera
     boards.forEach((b, i) => { const d = Math.abs(((i - pos) % N + N + N / 2) % N - N / 2), k = Math.max(0, 1 - d), e = k * k * (3 - 2 * k);

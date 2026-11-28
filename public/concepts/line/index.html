@@ -13,10 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <style>
-  /* three colourways; the whole site follows the board */
+  /* one theme: the colours of The Run */
   :root, [data-theme="cream"] { --bg: #f4efe4; --paper: #efe7d6; --paper2: #e6dcc6; --text: #14232b; --ink: #1f3a46; --ink2: rgba(31,58,70,.42); --run: #c8402a; --mute: #6c7578; --line: rgba(31,58,70,.14); --card: #fbf8f1; --wall: #dcdbdb; }
-  [data-theme="ice"] { --bg: #f2f4f5; --paper: #f8f9f9; --paper2: #e7ecef; --text: #0d1114; --ink: #3d8fd1; --ink2: rgba(61,143,209,.42); --run: #0d1114; --mute: #6c757b; --line: rgba(13,17,20,.1); --card: #ffffff; --wall: #dcdbdb; }
-  [data-theme="night"] { --bg: #0b0e10; --paper: #101417; --paper2: #182024; --text: #e9e6de; --ink: #e9e6de; --ink2: rgba(233,230,222,.32); --run: #5fb0ec; --mute: #8d969b; --line: rgba(233,230,222,.13); --card: #141a1d; --wall: #1d2225; }
   :root { --out: cubic-bezier(.16, 1, .3, 1); --gut: clamp(16px, 4vw, 56px); --h2: clamp(36px, 5vw, 72px); --soft: var(--paper2); --grey: var(--mute); --ice: var(--run); }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -53,6 +51,8 @@
   .brand svg { width: 16px; height: 22px; } .brand path { stroke: var(--run); }
   .nav ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
   .nav ul a { display: block; padding: 9px 14px; border-radius: 99px; transition: background .3s; } .nav ul a:hover { background: var(--line); }
+  .tag { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
+  .tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--run); }
   .swatch { display: flex; gap: 6px; padding: 4px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
   .swatch button { width: 30px; height: 30px; border-radius: 50%; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.14); transition: transform .4s var(--out); }
   .swatch button::after { content: ""; position: absolute; inset: 0; margin: auto; width: 6px; height: 16px; border-left: 1.5px solid var(--l); border-right: 1.5px solid var(--l); }
@@ -141,6 +141,19 @@
   .modes button { padding: 10px 22px; border-radius: 99px; font-weight: 500; color: var(--mute); transition: background .4s var(--out), color .3s; }
   .modes button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
 
+  /* the nature ring */
+  .ringstage { position: relative; height: min(92vh, 900px); min-height: 600px; margin-top: -24px; touch-action: pan-y; cursor: grab; }
+  .ringstage:active { cursor: grabbing; }
+  .ringstage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+  .ringflat { position: absolute; inset: 0; margin: auto; height: 74%; display: none; }
+  .no-gl .ringflat, .ringstage.no-gl .ringflat { display: block; }
+  .ringcap { position: absolute; z-index: 2; left: var(--gut); bottom: 10%; width: min(360px, 30vw); transition: opacity .4s; }
+  .ringcap.swap { opacity: 0; }
+  .ringcap h3 { margin: 0; font: 500 clamp(40px, 5vw, 76px)/.95 "Geist", sans-serif; letter-spacing: -.045em; text-transform: uppercase; }
+  .ringcap p:not(.label) { margin: 16px 0 0; color: var(--mute); font-size: 17px; }
+  .ringhint { position: absolute; right: var(--gut); bottom: 6%; margin: 0; color: var(--mute); }
+  @media (max-width: 860px) { .ringstage { height: auto; min-height: 0; } .ringstage canvas { position: relative; height: 62svh !important; } .ringflat { position: relative; height: 60svh; } .ringcap { position: relative; left: auto; bottom: auto; width: auto; padding: 0 var(--gut); } .ringhint { display: none; } }
+
   /* close: the contours again, big and faint */
   .close { position: relative; overflow: hidden; text-align: center; padding: clamp(110px, 14vw, 190px) 0; background: var(--paper2); transition: background .6s; }
   .close .topo { position: absolute; inset: -10% -5%; width: 110%; height: 120%; opacity: .5; pointer-events: none; }
@@ -170,12 +183,8 @@
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="The Run, back to the top"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M5 1c-4 6 4 10 0 20M11 1c-4 6 4 10 0 20" stroke-width="1.6" fill="none"/></svg>The Run</a>
-  <nav aria-label="Sections"><ul class="mono"><li><a href="#top">Ride it</a></li><li><a href="#range">The range</a></li><li><a href="#where">Snow and surf</a></li></ul></nav>
-  <div class="swatch" role="group" aria-label="Colourway">
-    <button data-way="cream" aria-pressed="true" aria-label="Cream" style="background:#efe7d6;--l:#c8402a"></button>
-    <button data-way="ice" aria-pressed="false" aria-label="Ice" style="background:#f6f7f7;--l:#0d1114"></button>
-    <button data-way="night" aria-pressed="false" aria-label="Night" style="background:#101417;--l:#5fb0ec"></button>
-  </div>
+  <nav aria-label="Sections"><ul class="mono"><li><a href="#top">Ride it</a></li><li><a href="#range">Nature Series</a></li><li><a href="#where">Snow and surf</a></li></ul></nav>
+  <span class="tag mono"><i></i>Concept</span>
 </header>
 
 <main id="main">
@@ -189,35 +198,29 @@
       <div class="cap right" data-a=".5" data-b=".62"><h2>Pick<br>your line.</h2></div>
       <div class="cap" data-a=".66" data-b=".77"><h2>Follow it.</h2></div>
       <div class="cap right" data-a=".8" data-b=".89"><h2>Then take<br>it home.</h2></div>
-      <div class="cap" data-a=".91" data-b="1.01"><p class="label mono">Three colourways</p><h2>Cream, Ice<br>or Night.</h2>
-        <div class="ways" role="group" aria-label="Colourway">
-          <button data-way="cream" aria-pressed="true"><i style="background:#efe7d6;--l:#c8402a"></i>Cream</button>
-          <button data-way="ice" aria-pressed="false"><i style="background:#f6f7f7;--l:#0d1114"></i>Ice</button>
-          <button data-way="night" aria-pressed="false"><i style="background:#101417;--l:#5fb0ec"></i>Night</button>
-        </div></div>
+      <div class="cap" data-a=".91" data-b="1.01"><p class="label mono">The Line Series · No. 01</p><h2>The Run.</h2><p class="sub">A snowboard that's a map. Design concept, not for sale.</p></div>
       <div class="hud mono" aria-hidden="true"><span>36°S 148°E</span><span>Elev <b id="hElev">2,020 m</b></span><span class="hide-m">Run <b id="hRun">0.0 km</b></span><span class="bar"><i id="hBar"></i></span><span class="scale hide-m"><i></i>500 m</span></div>
     </div>
   </section>
 
-  <section class="band" id="range" style="padding-top:0">
+  <section class="band nature" id="range">
     <div class="wrap">
       <div class="head rv">
-        <div><p class="label mono"><b>02</b> &nbsp;The rest of the range</p><h2 class="h2">Ten more.<br>Nothing loud.</h2></div>
-        <p class="lede">Flat ink, real wood and a lot of empty space. Pick a board to see it up close.</p>
+        <div><p class="label mono"><b>02</b> &nbsp;The Nature Series</p><h2 class="h2">Eight boards.<br>Drawn from outside.</h2></div>
+        <p class="lede">A tide, a tree, a wind. Each board is one small story from nature, drawn as lines. Drag the ring, or tap a board to bring it round.</p>
       </div>
-      <div class="wall rv" role="listbox" aria-label="Choose a board" id="wall"><div class="rack" id="rack"></div></div>
-      <div class="detail rv" aria-live="polite">
-        <div class="big" id="big3d"><p class="hint3d mono">Drag to turn</p><img id="bigImg" src="boards/21-woodblock-dragon.webp" alt="" /></div>
-        <div>
-          <p class="label mono" id="dN">No. 21</p>
-          <h3 id="dH">Woodblock Dragon</h3>
-          <p class="d" id="dP"></p>
-          <dl class="mono"><div><dt>Ink</dt><dd id="dInk"></dd></div><div><dt>Finish</dt><dd id="dFin"></dd></div><div><dt>Feel</dt><dd id="dFeel"></dd></div></dl>
-          <div class="pager"><button id="prev" aria-label="Previous board"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button><button id="next" aria-label="Next board"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></div>
-        </div>
-      </div>
-      <p class="soon mono">Design concept · Not for sale</p>
     </div>
+    <div class="ringstage rv" id="ring" tabindex="0" role="group" aria-roledescription="carousel" aria-label="The Nature Series">
+      <img class="ringflat" src="nature/tide.webp" alt="" />
+      <div class="ringcap" aria-live="polite">
+        <p class="label mono" id="rN">No. 01 of 08</p>
+        <h3 id="rH">Tide</h3>
+        <p id="rP"></p>
+        <div class="pager"><button id="rPrev" aria-label="Previous board"><svg viewBox="0 0 14 14"><path d="M9 2 4 7l5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button><button id="rNext" aria-label="Next board"><svg viewBox="0 0 14 14"><path d="m5 2 5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></div>
+      </div>
+      <p class="ringhint mono">Drag to turn the ring</p>
+    </div>
+    <div class="wrap"><p class="soon mono">Design concepts · Not for sale</p></div>
   </section>
 
   <section class="band" id="where" style="padding-top:0">
@@ -327,40 +330,6 @@ window.RUN = (() => {
     caps.forEach((c) => c.classList.toggle("on", p >= +c.dataset.a && p < +c.dataset.b));
     const t = clamp((p - .33) / .45); elev.textContent = Math.round(2020 - t * 640).toLocaleString("en-AU") + " m"; run.textContent = (t * 3.1).toFixed(1) + " km"; bar.style.width = (t * 100) + "%"; };
   addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
-
-  /* the range */
-  const B = [
-    ["21", "woodblock-dragon", "Woodblock Dragon", "A single dragon in the style of an old Japanese woodblock print, small and coiled at the tail. The rest of the board is left empty.", "Black, vermilion", "Matte, paper grain", "Quiet"],
-    ["22", "heritage-wood", "Heritage Wood", "Real walnut veneer and two thin cream lines down the centre. Nothing else needed.", "Cream", "Natural wood", "Warm"],
-    ["23", "racing-stripe", "Racing Stripe", "Two stripes, navy and red, tip to tail. Like an old race car.", "Navy, red", "Satin", "Fast"],
-    ["24", "alpine-poster", "Alpine Poster", "A 1950s ski poster: sun, peaks and pines in flat colour across the tail.", "Teal, mustard, green", "Matte", "Sunny"],
-    ["25", "wave", "Wave", "One big wave in navy line work, breaking over the nose.", "Navy", "Matte, paper grain", "Calm"],
-    ["26", "two-tone", "Two-Tone", "Forest green and off-white, split on a diagonal with a thin gold line.", "Green, gold", "Satin", "Classic"],
-    ["27", "pinstripe", "Pinstripe", "Gloss black with hand-painted pinstriping at the tip and tail, hot-rod style.", "Cream, red", "Gloss", "Bold"],
-    ["28", "tartan", "Tartan", "A muted wool tartan in green and navy with one thin red line.", "Green, navy, red", "Fabric texture", "Cosy"],
-    ["29", "retro-sun", "Retro Sun", "Three thick 1970s stripes in burnt orange, mustard and brown.", "Orange, mustard, brown", "Matte", "Easy"],
-    ["30", "line-art-peaks", "Line Art Peaks", "A range of peaks drawn in one thin black line. Almost nothing on it.", "Black", "Matte white", "Minimal"],
-  ];
-  const rack = document.getElementById("rack"), big = document.getElementById("bigImg");
-  const dN = document.getElementById("dN"), dH = document.getElementById("dH"), dP = document.getElementById("dP"), dInk = document.getElementById("dInk"), dFin = document.getElementById("dFin"), dFeel = document.getElementById("dFeel");
-  B.forEach(([n, f, name], i) => {
-    const b = document.createElement("button"); b.className = "board"; b.setAttribute("role", "option"); b.dataset.i = i;
-    b.innerHTML = `<img src="boards/${n}-${f}.webp" alt="" width="165" height="692" loading="lazy"><span class="n mono">${n}</span><span class="sr" style="position:absolute;left:-9999px">${name}</span>`;
-    b.addEventListener("click", () => pick(i)); rack.appendChild(b);
-  });
-  let cur = 0;
-  function pick(i, scroll) {
-    cur = (i + B.length) % B.length; const [n, f, name, desc, ink, fin, feel] = B[cur];
-    [...rack.children].forEach((el, k) => { el.classList.toggle("on", k === cur); el.setAttribute("aria-selected", k === cur); });
-    const set = () => { big.src = `boards/${n}-${f}.webp`; window.dispatchEvent(new CustomEvent("board-pick", { detail: big.src })); big.alt = `${name} snowboard, seen from above.`; big.classList.remove("swap"); };
-    if (reduce) set(); else { big.classList.add("swap"); setTimeout(set, 220); }
-    dN.textContent = `No. ${n}`; dH.textContent = name; dP.textContent = desc; dInk.textContent = ink; dFin.textContent = fin; dFeel.textContent = feel;
-    if (scroll) rack.children[cur].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest", inline: "center" });
-  }
-  document.getElementById("prev").onclick = () => pick(cur - 1, true);
-  document.getElementById("next").onclick = () => pick(cur + 1, true);
-  document.getElementById("wall").addEventListener("keydown", (e) => { if (e.key === "ArrowRight") pick(cur + 1, true); if (e.key === "ArrowLeft") pick(cur - 1, true); });
-  pick(0);
 
   /* the map: same projection as the Oceanalt Australia map; Snow zooms to the south-east, Surf shows the whole coast */
   const D = document.querySelector(".mini path").getAttribute("d");
@@ -575,40 +544,73 @@ function frame(now) {
 }
 r.compile(scene, cam); requestAnimationFrame(frame);
 
-/* the range: whichever board is picked, as a 3D board */
+/* the Nature Series: eight boards standing in a slowly turning ring */
 (() => {
-  const box = document.getElementById("big3d"); if (!box) return;
+  const box = document.getElementById("ring"); if (!box) return;
+  const DATA = [
+    ["tide", "Tide", "A day at the beach. Two high tides and two lows, drawn tip to tail as our two lines, with the hours down the side."],
+    ["rings", "Rings", "Every ring is a year. A hundred and twenty of them, counted out from the heart of the tree near the tail."],
+    ["wind", "Wind", "A southerly coming through, drawn as the lines the air takes over the board."],
+    ["ripple", "Ripple", "Two drops on still water. Their rings meet in the middle, the way two lines do."],
+    ["dune", "Dune", "The wind draws on sand too. These are its lines, in the colour of a desert dune."],
+    ["moon", "Moon", "One cycle of the moon, new to new, from the tip of the board to the tail."],
+    ["aurora", "Aurora", "The southern lights, the way you might catch them from the bottom of Tasmania."],
+    ["fern", "Fern", "One tree-fern frond, unrolling from the curl at the top."],
+  ];
+  const N = DATA.length, RAD = 1050;
   const rr = new THREE.WebGLRenderer({ antialias: true, alpha: true }); rr.setPixelRatio(Math.min(devicePixelRatio, 2)); rr.outputColorSpace = THREE.SRGBColorSpace;
-  box.appendChild(rr.domElement); box.classList.add("gl");
-  const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0xb8b0a0, 1.6));
-  const k1 = new THREE.DirectionalLight(0xffffff, 1.5); k1.position.set(-300, 500, 700); sc.add(k1);
-  const k2 = new THREE.DirectionalLight(0xffffff, .6); k2.position.set(400, -100, -500); sc.add(k2);
-  const BW = 165, BL = 692, rise = (v) => { const tip = Math.max(0, (.12 - v) / .12), tail = Math.max(0, (v - .88) / .12); return 34 * (tip * tip + tail * tail) + 3.5 * Math.sin(Math.PI * v); };
-  const sheet = (z, flip) => { const g = new THREE.PlaneGeometry(BW, BL, 16, 180); if (flip) g.rotateY(Math.PI); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, z + rise(.5 - p.getY(i) / BL)); g.computeVertexNormals(); return g; };
-  const topM = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .5, roughness: .55, metalness: 0 });
-  const baseM = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .5, roughness: .35, metalness: 0 });
-  const bd = new THREE.Group(); bd.add(new THREE.Mesh(sheet(1.4), topM), new THREE.Mesh(sheet(-1.4, true), baseM)); sc.add(bd);
-  // the base: the board's own silhouette in dark ink with two thin lines, like The Run
-  const baseTex = (img) => { const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const x = c.getContext("2d");
-    x.drawImage(img, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = "#181c1f"; x.fillRect(0, 0, c.width, c.height);
-    x.globalCompositeOperation = "source-atop"; x.fillStyle = "#c9c2b2"; const w = 2, gap = 9; x.fillRect(c.width / 2 - gap / 2 - w, c.height * .05, w, c.height * .9); x.fillRect(c.width / 2 + gap / 2, c.height * .05, w, c.height * .9);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
-  const ld = new THREE.TextureLoader(), cache = {};
-  const load = (src) => { if (cache[src]) { [topM.map, baseM.map] = cache[src]; topM.needsUpdate = baseM.needsUpdate = true; return; }
-    ld.load(src, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; cache[src] = [t, baseTex(t.image)]; load(src); }); };
-  load(document.getElementById("bigImg").src);
-  addEventListener("board-pick", (e) => { load(e.detail); spin = 0; });
-  const cm = new THREE.PerspectiveCamera(26, 1, 10, 5000);
-  const fit = () => { const w = box.clientWidth, h = box.clientHeight; rr.setSize(w, h, false); cm.aspect = w / h; const half = Math.tan(THREE.MathUtils.degToRad(13)); cm.position.set(0, 0, Math.max(BL / (.84 * 2 * half), BW * 1.6 / (2 * half * cm.aspect))); cm.lookAt(0, 0, 0); cm.updateProjectionMatrix(); };
+  box.prepend(rr.domElement);
+  const sc = new THREE.Scene(); sc.add(new THREE.HemisphereLight(0xffffff, 0xcfc6b6, 1.9));
+  const k1 = new THREE.DirectionalLight(0xffffff, 1.3); k1.position.set(-600, 900, 1400); sc.add(k1);
+  const bendB = (v) => { const tip = Math.max(0, (.13 - v) / .13), tail = Math.max(0, (v - .87) / .13); return 55 * (tip * tip + tail * tail) + 5 * Math.sin(Math.PI * v); };
+  const sheet = (z, flip) => { const g = new THREE.PlaneGeometry(190, 1000, 12, 160); if (flip) g.rotateY(Math.PI); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, z + bendB(.5 - p.getY(i) / 1000)); g.computeVertexNormals(); return g; };
+  const gTop = sheet(1.6), gBase = sheet(-1.6, true);
+  const ld = new THREE.TextureLoader(), ring = new THREE.Group(), boards = [];
+  const shc = document.createElement("canvas"); shc.width = shc.height = 64; const shx = shc.getContext("2d"), sgr = shx.createRadialGradient(32, 32, 0, 32, 32, 32); sgr.addColorStop(0, "rgba(20,25,30,.22)"); sgr.addColorStop(1, "rgba(20,25,30,0)"); shx.fillStyle = sgr; shx.fillRect(0, 0, 64, 64);
+  const shTex = new THREE.CanvasTexture(shc);
+  DATA.forEach(([f], i) => {
+    const topM = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .5, roughness: .6 }), baseM = new THREE.MeshStandardMaterial({ transparent: true, alphaTest: .5, roughness: .35 });
+    ld.load(`nature/${f}.webp`, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; topM.map = t; topM.needsUpdate = true;
+      const c = document.createElement("canvas"); c.width = t.image.width; c.height = t.image.height; const x = c.getContext("2d"); x.drawImage(t.image, 0, 0);
+      x.globalCompositeOperation = "source-in"; x.fillStyle = "#15191c"; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = "source-atop"; x.fillStyle = "#cfc8b8";
+      x.fillRect(c.width / 2 - 14, c.height * .05, 5, c.height * .9); x.fillRect(c.width / 2 + 9, c.height * .05, 5, c.height * .9);
+      const bt = new THREE.CanvasTexture(c); bt.colorSpace = THREE.SRGBColorSpace; baseM.map = bt; baseM.needsUpdate = true; });
+    // a ring: each board stands facing outwards
+    const pivot = new THREE.Group(); pivot.rotation.y = i / N * Math.PI * 2;
+    const b = new THREE.Group(); b.add(new THREE.Mesh(gTop, topM), new THREE.Mesh(gBase, baseM)); b.position.set(0, 0, RAD); b.userData.i = i;   // standing, facing out
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(320, 150), new THREE.MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(0, -540, RAD);
+    pivot.add(b, sh); ring.add(pivot); boards.push(b);
+  });
+  sc.add(ring);
+  const cm = new THREE.PerspectiveCamera(28, 1, 10, 8000);
+  const fit = () => { const w = box.clientWidth, h = (box.querySelector("canvas").clientHeight || box.clientHeight); rr.setSize(w, h, false); cm.aspect = w / h; const half = Math.tan(THREE.MathUtils.degToRad(14)); const narrow = w < 860, d = narrow ? 6400 : Math.max(4300, 3300 / (2 * half * cm.aspect)); cm.position.set(narrow ? 0 : -560, d * .3, RAD + d); cm.lookAt(narrow ? 0 : -560, -60, 0); cm.updateProjectionMatrix(); };
   addEventListener("resize", fit); fit();
-  let spin = 0, vel = 0, drag = false, x0 = 0, seen = false, prev = performance.now();
-  box.addEventListener("pointerdown", (e) => { drag = true; x0 = e.clientX; vel = 0; });
-  addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - x0; x0 = e.clientX; vel = dx * .01; spin += vel; });
-  addEventListener("pointerup", () => drag = false); addEventListener("pointercancel", () => drag = false);
+  // turning: position in "boards", eased towards a target; drag nudges it, idle drifts on to the next board
+  let pos = 0, target = 0, drag = false, x0 = 0, moved = 0, idle = 0, seen = false, prev = performance.now(), shown = -1;
+  const cap = box.querySelector(".ringcap"), rN = document.getElementById("rN"), rH = document.getElementById("rH"), rP = document.getElementById("rP");
+  const show = (i) => { if (i === shown) return; shown = i; const [, name, story] = DATA[i]; const set = () => { rN.textContent = `No. ${String(i + 1).padStart(2, "0")} of ${String(N).padStart(2, "0")}`; rH.textContent = name; rP.textContent = story; cap.classList.remove("swap"); };
+    if (reduce) set(); else { cap.classList.add("swap"); setTimeout(set, 260); } };
+  const go = (d) => { target = Math.round(target) + d; idle = 0; };
+  document.getElementById("rPrev").onclick = () => go(-1); document.getElementById("rNext").onclick = () => go(1);
+  box.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); });
+  box.addEventListener("pointerdown", (e) => { if (e.target.closest("button")) return; drag = true; x0 = e.clientX; moved = 0; idle = 0; });
+  addEventListener("pointermove", (e) => { if (!drag) return; const dx = e.clientX - x0; x0 = e.clientX; moved += Math.abs(dx); target -= dx / 260; });
+  const ray = new THREE.Raycaster(), m2 = new THREE.Vector2();
+  addEventListener("pointerup", (e) => { if (!drag) return; drag = false;
+    if (moved < 6) { const r = rr.domElement.getBoundingClientRect(); m2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); ray.setFromCamera(m2, cm);
+      const hit = ray.intersectObjects(boards, true)[0]; if (hit) { let o = hit.object; while (o && o.userData.i === undefined) o = o.parent; const i = o.userData.i, cur = ((Math.round(target) % N) + N) % N; let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N; go(d); } }
+    else target = Math.round(target); });
   new IntersectionObserver(([e]) => seen = e.isIntersecting).observe(box);
   (function tick(now) { requestAnimationFrame(tick); const dt = Math.min(.05, (now - prev) / 1000); prev = now; if (!seen) return;
-    if (!drag) { vel *= .93; spin += vel + (reduce ? 0 : dt * .5); }
-    bd.rotation.set(-.12, spin, -.06); bd.position.y = reduce ? 0 : Math.sin(now / 1500) * 6; rr.render(sc, cm); })(prev);
+    if (!drag && !reduce) { idle += dt; if (idle > 4.5) { target = Math.round(target) + 1; idle = 0; } }
+    pos += (target - pos) * (reduce ? 1 : Math.min(1, dt * 3.2));
+    ring.rotation.y = -pos / N * Math.PI * 2;   // the board at angle 0 sits at the front, nearest the camera
+    boards.forEach((b, i) => { const d = Math.abs(((i - pos) % N + N + N / 2) % N - N / 2), k = Math.max(0, 1 - d), e = k * k * (3 - 2 * k);
+      b.position.y = e * 60 + (reduce ? 0 : Math.sin(now / 1700 + i) * 8); b.position.z = RAD + e * 160;
+      b.rotation.y = -(i / N * Math.PI * 2 + ring.rotation.y) + (1 - e) * .18;   // every board turns to face you, the front one square on
+    });
+    show(((Math.round(pos) % N) + N) % N);
+    rr.render(sc, cm); })(prev);
 })();
 window.dispatchEvent(new Event("run-ready"));
 </script>

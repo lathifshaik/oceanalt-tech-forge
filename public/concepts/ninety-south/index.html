@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Ninety South · Water from the bottom of the world</title>
+<meta name="description" content="Ninety South: a concept premium bottled water named for the South Pole, in heavy glass cut like a block of ice. A design concept by Oceanalt. Not a real product." />
+<meta property="og:title" content="Ninety South" />
+<meta property="og:description" content="A concept bottled water named for the South Pole. A design concept by Oceanalt." />
+<meta property="og:image" content="https://oceanalt.com.au/concepts/ninety-south/ice.webp" />
+<meta name="theme-color" content="#0b1820" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+  :root { --bg: #f1f4f6; --card: #e4e9ec; --ink: #0b1820; --mute: #5f6e77; --faint: #b8c3ca; --line: rgba(11,24,32,.1); --ice: #9cc7dd; --night: #0b1820; --out: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; z-index: 99; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 99px; }
+  .serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+  .eyebrow { margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+
+  nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(22px, calc(50% - 600px)); color: #f1f4f6; transition: background .5s, color .5s, border-color .5s; border-bottom: 1px solid transparent; font-size: 14px; }
+  nav.solid { background: rgba(241,244,246,.8); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); color: var(--ink); border-color: var(--line); }
+  nav .word { font: 400 24px/1 "Instrument Serif", serif; letter-spacing: -.01em; }
+  nav ul { display: flex; gap: 30px; list-style: none; margin: 0; padding: 0; opacity: .8; }
+  nav .tag { opacity: .7; }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--night); color: #f1f4f6; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform: scale(1.08); animation: settle 2.4s var(--out) forwards; }
+  @keyframes settle { to { transform: scale(1); } }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,24,32,.45) 0%, rgba(11,24,32,0) 30%, rgba(11,24,32,0) 52%, rgba(11,24,32,.78) 100%), linear-gradient(90deg, rgba(11,24,32,.35) 0%, rgba(11,24,32,0) 55%); }
+  .hero h1, .hero p { text-shadow: 0 2px 30px rgba(11,24,32,.35); }
+  .hero .in { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 max(22px, calc(50% - 600px)) 56px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+  .hero h1 { margin: 0; font: 400 clamp(72px, 12vw, 176px)/.86 "Instrument Serif", serif; letter-spacing: -.02em; }
+  .hero p { margin: 0; max-width: 28ch; font-size: 19px; color: rgba(241,244,246,.85); }
+  .hero .coord { position: absolute; z-index: 1; top: 90px; left: max(22px, calc(50% - 600px)); font-size: 13px; letter-spacing: .16em; color: rgba(241,244,246,.75); font-variant-numeric: tabular-nums; }
+  .rise { opacity: 0; transform: translateY(24px); animation: rise 1.4s var(--out) forwards; }
+  .rise.d2 { animation-delay: .25s; } .rise.d3 { animation-delay: .5s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .facts { border-bottom: 1px solid var(--line); }
+  .facts .in { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .facts div { padding: 34px 22px; }
+  .facts div + div { border-left: 1px solid var(--line); }
+  .facts b { display: block; font: 400 38px/1 "Instrument Serif", serif; }
+  .facts span { display: block; margin-top: 8px; color: var(--mute); font-size: 15px; max-width: 30ch; }
+  @media (max-width: 760px) { .facts .in { grid-template-columns: 1fr; } .facts div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+  .say { padding: 160px 22px; }
+  .say p { max-width: 1000px; margin: 0 auto; font: 400 clamp(36px, 5.4vw, 72px)/1.08 "Instrument Serif", serif; letter-spacing: -.01em; text-wrap: balance; }
+  .say p span { color: var(--faint); transition: color .5s; }
+  .say p span.on { color: var(--ink); }
+
+  .bottle { padding: 0 22px 150px; }
+  .bottle .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 76px; align-items: center; }
+  .bottle .pic { border-radius: 6px; overflow: hidden; background: var(--card); aspect-ratio: 1; }
+  .bottle .pic img { width: 100%; height: 100%; object-fit: cover; }
+  h2.big { margin: 10px 0 0; font: 400 clamp(48px, 6vw, 84px)/.95 "Instrument Serif", serif; letter-spacing: -.015em; }
+  h2.big em { color: var(--mute); }
+  .lead { margin: 22px 0 0; font-size: 20px; line-height: 1.5; color: var(--mute); max-width: 34ch; }
+  .spec { margin: 34px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 28px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .spec dt { color: var(--mute); } .spec dd { margin: 0; }
+  @media (max-width: 860px) { .bottle .grid { grid-template-columns: 1fr; gap: 40px; } .say { padding: 110px 22px; } }
+
+  .wide { position: relative; height: 92vh; min-height: 520px; overflow: hidden; background: var(--night); color: #f1f4f6; }
+  .wide img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 75% 50%; will-change: transform; }
+  .wide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,24,32,.62) 0%, rgba(11,24,32,.1) 55%, rgba(11,24,32,0) 100%); }
+  .wide .in { position: absolute; z-index: 1; left: max(22px, calc(50% - 600px)); bottom: 70px; max-width: 460px; }
+  .wide .eyebrow { color: rgba(241,244,246,.7); }
+  .wide h2 { margin: 10px 0 0; font: 400 clamp(44px, 5.4vw, 76px)/.95 "Instrument Serif", serif; }
+  .wide p { margin: 18px 0 0; color: rgba(241,244,246,.85); font-size: 18px; max-width: 34ch; }
+
+  .pair { padding: 140px 22px; }
+  .pair .in { max-width: 1200px; margin: 0 auto; }
+  .pair .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+  .pair .head p { color: var(--mute); max-width: 36ch; margin: 0; font-size: 18px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
+  .two figure { margin: 0; }
+  .two .im { border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--card); }
+  .two img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }
+  .two figure:hover img { transform: scale(1.03); }
+  .two figcaption { margin-top: 16px; display: flex; justify-content: space-between; gap: 18px; }
+  .two figcaption b { font: 400 26px/1.1 "Instrument Serif", serif; }
+  .two figcaption span { color: var(--mute); font-size: 15px; max-width: 34ch; text-align: right; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .two figcaption { flex-direction: column; gap: 6px; } .two figcaption span { text-align: left; } }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s var(--out), transform 1.1s var(--out); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .real { padding: 20px 22px 60px; }
+  .real .in { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; border-top: 1px solid var(--line); padding-top: 44px; }
+  .real h3 { margin: 0; font: 400 40px/1.02 "Instrument Serif", serif; }
+  .real dl { margin: 0; display: grid; gap: 24px; }
+  .real dt { font-weight: 500; } .real dd { margin: 5px 0 0; color: var(--mute); max-width: 62ch; }
+  @media (max-width: 760px) { .real .in { grid-template-columns: 1fr; gap: 28px; } }
+
+  .close { background: var(--night); color: #f1f4f6; padding: 170px 22px 150px; text-align: center; }
+  .close .deg { font-size: 13px; letter-spacing: .2em; color: var(--ice); }
+  .close h2 { margin: 18px 0 0; font: 400 clamp(70px, 13vw, 190px)/.86 "Instrument Serif", serif; letter-spacing: -.02em; }
+  .close p { color: #93a4ae; font-size: 20px; margin: 26px auto 0; max-width: 34ch; }
+  footer { background: var(--night); color: #93a4ae; border-top: 1px solid rgba(241,244,246,.1); padding: 24px max(22px, calc(50% - 600px)) 40px; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+  footer b { color: #f1f4f6; font: 400 20px/1 "Instrument Serif", serif; }
+  footer a { border-bottom: 1px solid rgba(241,244,246,.25); }
+
+  @media (max-width: 700px) {
+    .hero { height: auto; min-height: 0; }
+    .hero img { position: relative; height: 66svh; object-position: 58% 50%; }
+    .hero::after { display: none; }
+    .hero .in { position: relative; padding: 26px 22px 46px; }
+    .wide { height: auto; min-height: 0; }
+    .wide img { position: relative; inset: auto; height: 58svh; transform: none !important; }
+    .wide::after { display: none; }
+    .wide .in { position: relative; left: auto; bottom: auto; padding: 30px 22px 54px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero img, .rise { animation: none; opacity: 1; transform: none; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none; }
+    .wide img { transform: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Ninety South">
+  <a class="word" href="#top">Ninety South</a>
+  <ul>
+    <li><a href="#bottle">The bottle</a></li>
+    <li><a href="#table">At the table</a></li>
+    <li><a href="#real">What's real</a></li>
+  </ul>
+  <span class="tag">Concept</span>
+</nav>
+
+<main id="main">
+  <header class="hero" id="top">
+    <img src="ice.webp" alt="A heavy clear glass bottle of Ninety South water standing on blue Antarctic ice under a low polar sun" width="1280" height="720" fetchpriority="high" />
+    <span class="coord rise">90° 00′ 00″ S</span>
+    <div class="in">
+      <h1 class="rise d2">Ninety<br />South.</h1>
+      <p class="rise d3">Water named for the bottom of the world. A design concept for a still and a sparkling water, in glass cut like ice.</p>
+    </div>
+  </header>
+
+  <section class="facts" aria-label="The South Pole">
+    <div class="in">
+      <div><b>90° S</b><span>The South Pole. Every direction from here is north.</span></div>
+      <div><b>Coldest</b><span>Antarctica is the coldest continent on Earth.</span></div>
+      <div><b>Driest</b><span>And the driest. Most of it is a desert of ice.</span></div>
+    </div>
+  </section>
+
+  <section class="say" aria-label="The idea">
+    <p id="say">Most water tells a story about a spring. Ours tells one about snow that fell before anyone was counting, pressed into ice, and kept cold at the bottom of the world.</p>
+  </section>
+
+  <section class="bottle" id="bottle">
+    <div class="grid">
+      <div class="pic reveal"><img src="hero.webp" alt="The Ninety South bottle: a heavy clear glass block with rounded edges, with frost crystals across the top, 90°S engraved near the base, and a matte white ridged cap" width="720" height="720" /></div>
+      <div class="reveal">
+        <p class="eyebrow">The bottle</p>
+        <h2 class="big">Cut like ice. <em>No label.</em></h2>
+        <p class="lead">Heavy clear glass with soft edges. Frost crystals grow down from the shoulder and stop, leaving the water clear below. The only words are cut into the glass.</p>
+        <dl class="spec">
+          <dt>Glass</dt><dd>Thick and clear, with a heavy base</dd>
+          <dt>Top</dt><dd>Frost crystals etched into the glass</dd>
+          <dt>Label</dt><dd>None. 90°S is engraved near the base</dd>
+          <dt>Cap</dt><dd>Matte white, finely ridged</dd>
+          <dt>Two waters</dt><dd>Still, and sparkling</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide" aria-label="Polar night">
+    <img data-par src="night.webp" alt="The bottle on snow at night under the green and pink southern lights" loading="lazy" width="1280" height="720" />
+    <div class="in reveal">
+      <p class="eyebrow">Polar night</p>
+      <h2>Six months of dark.</h2>
+      <p>At the pole the sun sets once a year. The brand lives in that light: blue ice, long shadows, the southern lights.</p>
+    </div>
+  </section>
+
+  <section class="pair" id="table">
+    <div class="in">
+      <div class="head reveal">
+        <div><p class="eyebrow">At the table</p><h2 class="big">Pour it slowly.</h2></div>
+        <p>Made for the table at a good restaurant, and for the one at home when it counts.</p>
+      </div>
+      <div class="two">
+        <figure class="reveal"><div class="im"><img src="table.webp" alt="A waiter's hand pouring Ninety South into a crystal glass on a white tablecloth in a dim restaurant" loading="lazy" width="1280" height="720" /></div><figcaption><b>The pour</b><span>The heavy base sits well in the hand, and the clear glass shows the water.</span></figcaption></figure>
+        <figure class="reveal"><div class="im"><img src="detail.webp" alt="A close-up of the frost crystals etched into the top of the bottle, with cold condensation beading on the glass" loading="lazy" width="1280" height="720" /></div><figcaption><b>The frost</b><span>The crystals are etched into the glass. The cold drops are real, straight from the fridge.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="real" id="real">
+    <div class="in">
+      <h3>What's real, and what's a stretch.</h3>
+      <dl>
+        <div><dt>Water from Antarctica: not possible, and that's right.</dt><dd>Antarctica is protected by the Antarctic Treaty and its environmental rules. No one bottles it to sell. Ninety South is a name and a mood, not a source.</dd></div>
+        <div><dt>Iceberg water: real, but in the north.</dt><dd>Some brands sell water from Arctic or North Atlantic icebergs. A real Ninety South would have to source its water somewhere like that, or closer to home, and say so on the bottle.</dd></div>
+        <div><dt>Heavy glass: a real cost.</dt><dd>Thick glass looks and feels premium, but it's heavy to ship. A real version would need refill and bottle return to make sense.</dd></div>
+        <div><dt>The engraving: real.</dt><dd>Etched and engraved glass bottles are made today, frost patterns included. Leaving off the paper label is a design choice anyone could make.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close">
+    <p class="deg">90° 00′ 00″ S</p>
+    <h2>Ninety South.</h2>
+    <p>Water named for the quietest place on the map. A design concept by Oceanalt.</p>
+  </section>
+</main>
+
+<footer>
+  <b>Ninety South</b>
+  <span>Design concept by <a href="https://oceanalt.com.au">Oceanalt</a> · Not a real product · Not affiliated with any brand · Not water from Antarctica</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav'), hero = document.querySelector('.hero');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const say = document.getElementById('say');
+  say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+  const words = [...say.children];
+  const pics = [...document.querySelectorAll('[data-par]')];
+  function tick() {
+    const vh = innerHeight;
+    nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < 60);
+    const r = say.getBoundingClientRect();
+    const k = Math.min(1, Math.max(0, (vh * .78 - r.top) / (r.height + vh * .3)));
+    const n = Math.round(k * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', reduce || i < n));
+    if (!reduce) pics.forEach(img => { const b = img.parentElement.getBoundingClientRect(); const t = (b.top + b.height / 2 - vh / 2) / vh; img.style.transform = `translateY(${(t * -6).toFixed(2)}%)`; });
+  }
+  addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
+  addEventListener('resize', tick); tick();
+})();
+</script>
+</body>
+</html>

@@ -4,17 +4,18 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Still · Look up</title>
-<meta name="description" content="Still: an ear piece and a band for a life with fewer screens. A design concept by Oceanalt, inspired by Apple. Not a real product. Not affiliated with Apple Inc." />
+<meta name="description" content="Still: an AI you talk to through one ear, and a band that sees, shoots, pays and goes quiet. No screens. A design concept by Oceanalt, inspired by Apple. Not a real product. Not affiliated with Apple Inc." />
 <meta property="og:title" content="Still · Look up" />
-<meta property="og:description" content="An ear piece and a band. No screens. A design concept by Oceanalt, inspired by Apple." />
+<meta property="og:description" content="An AI in your ear and a band on your wrist. No screens. A design concept by Oceanalt, inspired by Apple." />
 <meta property="og:image" content="https://oceanalt.com.au/concepts/still/pair.webp" />
 <meta name="theme-color" content="#f5f4f1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet" />
-<link rel="preload" href="pair.webp" as="image" type="image/webp" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" />
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <style>
-  :root { --bg: #f5f4f1; --card: #ecebe7; --ink: #1d1d1f; --mute: #6e6e73; --faint: #b8b6b0; --line: rgba(29,29,31,.1); --glow: #fffdf6; --out: cubic-bezier(.22,1,.36,1); }
+  :root { --bg: #f5f4f1; --card: #ecebe7; --ink: #1d1d1f; --mute: #6e6e73; --faint: #c2c0ba; --line: rgba(29,29,31,.1); --glow: #fffdf6; --out: cubic-bezier(.22,1,.36,1); }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Geist", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -31,36 +32,66 @@
   nav ul a:hover { color: var(--ink); }
   nav .tag { color: var(--mute); }
   @media (max-width: 720px) { nav ul { display: none; } }
-
-  .hero { min-height: 100vh; min-height: 100dvh; padding: 120px 22px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .eyebrow { color: var(--mute); font-size: 15px; letter-spacing: .01em; margin: 0; }
-  .hero h1 { margin: 10px 0 0; font: 500 clamp(76px, 15vw, 200px)/.9 "Geist", sans-serif; letter-spacing: -.065em; }
-  .hero p.sub { margin: 18px 0 0; font-size: clamp(21px, 2.4vw, 28px); letter-spacing: -.02em; color: var(--ink); }
-  .hero p.sub span { color: var(--mute); }
-  .hero .shot { width: min(1180px, 100%); margin-top: 48px; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); }
-  .hero .shot img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 2.4s var(--out), opacity 1.4s var(--out); opacity: 0; }
-  .hero .shot img.in { transform: scale(1); opacity: 1; }
-  .hero .rise { opacity: 0; transform: translateY(18px); transition: opacity 1.1s var(--out), transform 1.1s var(--out); }
-  .hero .rise.in { opacity: 1; transform: none; }
 
-  .say { padding: 160px 22px; }
+  /* the 3D tour */
+  .tour { position: relative; height: 760vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+  #gl:active { cursor: grabbing; }
+  .tcap { position: absolute; left: 0; right: 0; text-align: center; padding: 0 22px; pointer-events: none; opacity: 0; transform: translateY(16px); transition: opacity .8s var(--out), transform .8s var(--out); }
+  .tcap.on { opacity: 1; transform: none; }
+  .tcap.top { top: 96px; } .tcap.bot { bottom: 40px; }
+  .said { display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border-radius: 99px; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 40px -12px rgba(29,29,31,.25), inset 0 0 0 1px var(--line); font-size: 17px; letter-spacing: -.01em; text-align: left; }
+  .said i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #fff 0 22%, #9fe7ff 23% 30%, #1d1d1f 31%); box-shadow: 0 0 14px rgba(120,220,255,.7); }
+  .said small { display: block; color: var(--mute); font-size: 12px; }
+  .tcap h1 { margin: 8px 0 0; font: 500 clamp(76px, 14vw, 190px)/.9 "Geist", sans-serif; letter-spacing: -.065em; }
+  .tcap h2 { margin: 6px 0 0; font: 500 clamp(36px, 4.8vw, 64px)/1 "Geist", sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+  .tcap p { margin: 14px auto 0; color: var(--mute); font-size: 19px; max-width: 34ch; letter-spacing: -.01em; }
+  .tcap p.sub { color: var(--ink); font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -.02em; }
+  .tcap p.sub span { color: var(--mute); }
+  .hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); color: var(--mute); font-size: 13px; transition: opacity .6s; }
+  .dots { position: absolute; right: max(22px, calc(50% - 600px)); top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); transition: background .4s, transform .4s; }
+  .dots i.on { background: var(--ink); transform: scale(1.3); }
+  @media (max-width: 640px) { .tcap.top { top: 76px; } .tcap.bot { bottom: 44px; } .tcap p { font-size: 16px; } .dots { display: none; } }
+
+  .say { padding: 150px 22px; }
   .say p { max-width: 980px; margin: 0 auto; font: 500 clamp(34px, 5.2vw, 68px)/1.08 "Geist", sans-serif; letter-spacing: -.045em; text-wrap: balance; }
   .say p span { color: var(--faint); transition: color .5s; }
   .say p span.on { color: var(--ink); }
 
   .prod { padding: 40px 22px 140px; }
   .prod .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 72px; align-items: center; }
-  .prod.flip .grid { grid-template-columns: 1fr 1.25fr; }
-  .prod.flip .pic { order: 2; }
   .prod .pic { border-radius: 28px; overflow: hidden; background: var(--card); aspect-ratio: 4 / 3.4; }
   .prod .pic img { width: 100%; height: 120%; object-fit: cover; will-change: transform; }
-  .prod h2 { margin: 6px 0 0; font: 500 clamp(44px, 5.6vw, 76px)/.98 "Geist", sans-serif; letter-spacing: -.05em; }
-  .prod .lead { margin: 22px 0 0; font-size: 21px; line-height: 1.45; color: var(--mute); max-width: 30ch; letter-spacing: -.01em; }
-  .prod .lead b { color: var(--ink); font-weight: 500; }
-  .prod ul { list-style: none; padding: 0; margin: 34px 0 0; border-top: 1px solid var(--line); }
-  .prod li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-  .prod li span:first-child { color: var(--mute); }
-  @media (max-width: 860px) { .prod .grid, .prod.flip .grid { grid-template-columns: 1fr; gap: 40px; } .prod.flip .pic { order: 0; } .say { padding: 110px 22px; } }
+  h2.big { margin: 6px 0 0; font: 500 clamp(44px, 5.6vw, 76px)/.98 "Geist", sans-serif; letter-spacing: -.05em; }
+  .lead { margin: 22px 0 0; font-size: 21px; line-height: 1.45; color: var(--mute); max-width: 32ch; letter-spacing: -.01em; }
+  .lead b { color: var(--ink); font-weight: 500; }
+  .asks { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 10px; }
+  .asks li { display: inline-flex; width: fit-content; padding: 10px 16px; border-radius: 18px 18px 18px 6px; background: #fff; box-shadow: 0 1px 0 var(--line); font-size: 15px; }
+  @media (max-width: 860px) { .prod .grid { grid-template-columns: 1fr; gap: 40px; } .say { padding: 110px 22px; } }
+
+  .band { padding: 120px 22px 140px; }
+  .band .in { max-width: 1180px; margin: 0 auto; }
+  .band .head { text-align: center; }
+  .band .head h2 { margin: 6px 0 0; font: 500 clamp(52px, 8vw, 112px)/.92 "Geist", sans-serif; letter-spacing: -.06em; }
+  .band .head p { color: var(--mute); font-size: 21px; margin: 20px auto 0; max-width: 36ch; letter-spacing: -.01em; }
+  .moments3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 64px; }
+  .m3 figure { margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--card); }
+  .m3 img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
+  .m3:hover img { transform: scale(1.03); }
+  .m3 b { display: block; margin-top: 18px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .m3 span { display: block; margin-top: 6px; color: var(--mute); font-size: 15px; max-width: 32ch; }
+  @media (max-width: 860px) { .moments3 { grid-template-columns: 1fr; } .m3 figure { aspect-ratio: 4 / 3.2; } }
+  .feats { margin-top: 90px; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+  .feat { padding: 28px 22px 10px 0; }
+  .feat + .feat { padding-left: 22px; border-left: 1px solid var(--line); }
+  .feat .k { font-size: 13px; color: var(--mute); }
+  .feat b { display: block; margin-top: 8px; font-size: 21px; font-weight: 500; letter-spacing: -.02em; }
+  .feat span { display: block; margin-top: 8px; color: var(--mute); font-size: 15px; }
+  @media (max-width: 1000px) { .feats { grid-template-columns: 1fr 1fr; } .feat, .feat + .feat { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); } .feat:nth-child(odd) { padding-right: 18px; } .feat:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); } }
+  @media (max-width: 560px) { .feats { grid-template-columns: 1fr; } .feat:nth-child(even) { padding-left: 0; border-left: 0; } }
 
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--out), transform 1s var(--out); }
   .reveal.in { opacity: 1; transform: none; }
@@ -85,14 +116,19 @@
   .set h2 { margin: 6px 0 0; font: 500 clamp(48px, 7vw, 96px)/.95 "Geist", sans-serif; letter-spacing: -.055em; }
   .set .shot { max-width: 1180px; margin: 56px auto 0; border-radius: 28px; overflow: hidden; background: var(--card); aspect-ratio: 16 / 9; }
   .set .shot img { width: 100%; height: 100%; object-fit: cover; }
-  .three { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); text-align: left; }
-  .three div { padding: 34px 28px 10px 0; }
-  .three div + div { padding-left: 28px; border-left: 1px solid var(--line); }
-  .three b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
-  .three span { color: var(--mute); font-size: 15px; display: block; margin-top: 8px; max-width: 30ch; }
-  @media (max-width: 760px) { .three { grid-template-columns: 1fr; } .three div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .three div { padding: 26px 0; } }
-  .mat { max-width: 1180px; margin: 90px auto 0; display: flex; justify-content: center; gap: 44px; flex-wrap: wrap; color: var(--mute); font-size: 15px; }
-  .mat b { color: var(--ink); font-weight: 500; }
+  .two { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; text-align: left; }
+  .two div { padding: 34px 28px 10px 0; }
+  .two div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+  .two b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .two span { color: var(--mute); font-size: 15px; display: block; margin-top: 8px; max-width: 32ch; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } .two div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } .two div { padding: 26px 0; } }
+
+  .real { padding: 110px 22px 40px; }
+  .real .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .real h3 { margin: 0; font: 500 32px/1.05 "Geist", sans-serif; letter-spacing: -.035em; }
+  .real dl { margin: 0; display: grid; gap: 22px; }
+  .real dt { font-weight: 500; } .real dd { margin: 4px 0 0; color: var(--mute); }
+  @media (max-width: 760px) { .real .in { grid-template-columns: 1fr; gap: 28px; } }
 
   .close { padding: 170px 22px 150px; text-align: center; }
   .close h2 { margin: 0; font: 500 clamp(80px, 16vw, 220px)/.86 "Geist", sans-serif; letter-spacing: -.07em; }
@@ -105,7 +141,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal, .hero .rise, .hero .shot img { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .reveal, .tcap { transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
     .prod .pic img { transform: none !important; height: 100%; }
     .moment .dev i { animation: none; opacity: 1; }
   }
@@ -124,15 +161,49 @@
 </nav>
 
 <main id="top">
-  <section class="hero" aria-labelledby="h1">
-    <p class="eyebrow rise">Ear. Band.</p>
-    <h1 id="h1" class="rise">Still.</h1>
-    <p class="sub rise">Look up. <span>We'll keep you posted.</span></p>
-    <div class="shot"><img src="pair.webp" width="1280" height="720" alt="The Still ear piece, a small white ceramic drop, next to the Still band, a slim white ceramic bangle." /></div>
+  <section class="tour" id="tour" aria-label="Still in 3D. Scroll to turn it.">
+    <div class="stage">
+      <canvas id="gl" aria-hidden="true"></canvas>
+      <div class="tcap top" data-a="-1" data-b=".1">
+        <p class="eyebrow">Ear. Band.</p>
+        <h1>Still.</h1>
+        <p class="sub">Look up. <span>We'll keep you posted.</span></p>
+      </div>
+      <div class="tcap top" data-a=".13" data-b=".3">
+        <p class="eyebrow">Still Ear</p>
+        <h2>The AI you talk to.</h2>
+        <p>Touch it and ask. It answers quietly, in one ear.</p>
+      </div>
+      <div class="tcap top" data-a=".33" data-b=".46">
+        <p class="eyebrow">Still Band</p>
+        <h2>It sees what you see.</h2>
+        <p>A tiny camera inside the band. Point and ask, or just ask. It can look for you.</p>
+      </div>
+      <div class="tcap top" data-a=".5" data-b=".69">
+        <p class="eyebrow">Still Band</p>
+        <h2>Swipe. It reads.</h2>
+        <p>Pass your wrist over the menu. The answer comes in your ear.</p>
+      </div>
+      <div class="tcap bot" data-a=".635" data-b=".69">
+        <span class="said"><i></i><span><small>In your ear</small>"Get the ricotta hotcakes. The mushrooms if you'd rather savoury."</span></span>
+      </div>
+      <div class="tcap top" data-a=".73" data-b=".83">
+        <p class="eyebrow">Still Band</p>
+        <h2>The light tells people.</h2>
+        <p>Whenever the camera is on, the light is on. No exceptions.</p>
+      </div>
+      <div class="tcap top" data-a=".87" data-b="1.1">
+        <p class="eyebrow">Still Band</p>
+        <h2>Twist for quiet.</h2>
+        <p>Turn the band and the AI goes silent until you turn it back.</p>
+      </div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hint" id="hint">Scroll to turn it · drag to spin</div>
+    </div>
   </section>
 
   <section class="say" aria-label="The idea">
-    <p id="say">You don't need a screen to stay close to the people who matter. Ask out loud. Hear it quietly. Feel a tap when it counts. Then get back to your day.</p>
+    <p id="say">You don't need a screen to stay close to the people who matter. Ask out loud. Hear it quietly. Point at the world instead of a phone. Then get back to your day.</p>
   </section>
 
   <section class="prod" id="ear" aria-labelledby="earh">
@@ -140,29 +211,35 @@
       <div class="pic reveal"><img src="ear.webp" alt="The Still ear piece worn in the ear." loading="lazy" data-par style="object-position:52% 50%" /></div>
       <div class="reveal">
         <p class="eyebrow">Still Ear</p>
-        <h2 id="earh">A voice only you can hear.</h2>
-        <p class="lead"><b>Touch it and ask.</b> Messages, directions, a reminder, read quietly in one ear. No stem, nothing to fiddle with.</p>
-        <ul>
-          <li><span>Wear</span><span>Sits in the ear, no stem</span></li>
-          <li><span>Use</span><span>Touch and speak. Touch again to stop.</span></li>
-          <li><span>Shows</span><span>Nothing. It just listens and talks.</span></li>
+        <h2 class="big" id="earh">An AI in your ear.</h2>
+        <p class="lead"><b>Touch it and ask.</b> It reads your messages, sends your replies, finds the way and remembers things for you. Only you hear it.</p>
+        <ul class="asks" aria-label="Things you might ask">
+          <li>"What's on today?"</li>
+          <li>"Tell Sam I'm ten minutes away."</li>
+          <li>"Where did I park?"</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="prod flip" id="band" aria-labelledby="bandh">
-    <div class="grid">
-      <div class="pic reveal"><img src="band.webp" alt="The Still band, a slim white ceramic bangle with an aluminium seam and a tiny light." loading="lazy" data-par /></div>
-      <div class="reveal">
+  <section class="band" id="band" aria-labelledby="bandh">
+    <div class="in">
+      <div class="head reveal">
         <p class="eyebrow">Still Band</p>
-        <h2 id="bandh">A tap on the wrist.</h2>
-        <p class="lead"><b>Only for what matters.</b> You choose the few people and things that can reach you. When one does, the band taps once. Tap it back to hear it.</p>
-        <ul>
-          <li><span>Wear</span><span>A slim ceramic bangle</span></li>
-          <li><span>Use</span><span>Feel the tap. Tap back.</span></li>
-          <li><span>Shows</span><span>One pinhole light. No screen.</span></li>
-        </ul>
+        <h2 id="bandh">Point. Ask.<br>Keep it.</h2>
+        <p>The ear does the talking. The band is the AI's eyes, and does everything you'd normally pull a phone out for.</p>
+      </div>
+      <div class="moments3">
+        <article class="m3 reveal"><figure><img style="object-position:62% 50%" src="menu.webp" alt="A hand wearing the Still band pointing at a café menu." loading="lazy" /></figure><b>Point at it and ask.</b><span>"What's good here?" The band sees the menu. The answer comes in your ear.</span></article>
+        <article class="m3 reveal"><figure><img style="object-position:52% 50%" src="gate.webp" alt="A wrist wearing the Still band tapping a ticket gate at a train station." loading="lazy" /></figure><b>Tap to pay. Tap to ride.</b><span>Coffee, the train, the front door. No phone, no wallet.</span></article>
+        <article class="m3 reveal"><figure><img style="object-position:50% 50%" src="beach.webp" alt="A parent on the beach watching their kids, wearing the Still band and ear piece." loading="lazy" /></figure><b>"Take a few."</b><span>Point loosely and keep watching. It takes the photos so you don't have to.</span></article>
+      </div>
+      <div class="feats reveal">
+        <div class="feat"><span class="k">01</span><b>Sees</b><span>Point and ask, or just ask. "Did I lock the car?" It can look for you.</span></div>
+        <div class="feat"><span class="k">02</span><b>Shoots</b><span>Say "take that" for a photo or a short clip.</span></div>
+        <div class="feat"><span class="k">03</span><b>Pays</b><span>Wrist to the reader. Also unlocks your door.</span></div>
+        <div class="feat"><span class="k">04</span><b>Knows you</b><span>Reads pulse and sleep, holds messages when you're busy, and checks on you after a fall.</span></div>
+        <div class="feat"><span class="k">05</span><b>Goes quiet</b><span>Twist it. Everything waits.</span></div>
       </div>
     </div>
   </section>
@@ -172,10 +249,10 @@
       <p class="eyebrow reveal">A day with Still</p>
       <h2 id="dayh" class="reveal">The phone stays in the drawer.</h2>
       <div class="moments">
-        <article class="moment reveal"><time>7:10</time><div class="what">Out for a walk.<span>"What's on today?" Three things, read in your ear.</span></div><span class="dev"><i></i>Ear</span></article>
-        <article class="moment reveal"><time>12:40</time><div class="what">Lunch with a friend.<span>Nothing gets through. Nobody looks at a screen.</span></div><span class="dev"><i></i>Band, quiet</span></article>
-        <article class="moment reveal"><time>15:05</time><div class="what">One tap.<span>It's school pickup. You tap back and hear it.</span></div><span class="dev"><i></i>Band and Ear</span></article>
-        <article class="moment reveal"><time>18:30</time><div class="what">"Running ten late."<span>Said out loud, sent as a text.</span></div><span class="dev"><i></i>Ear</span></article>
+        <article class="moment reveal"><time>7:10</time><div class="what">Out the door.<span>The band unlocks it. "What's on today?" Three things, read in your ear.</span></div><span class="dev"><i></i>Band and Ear</span></article>
+        <article class="moment reveal"><time>8:05</time><div class="what">Onto the train.<span>Tap the gate. Messages read quietly on the way in.</span></div><span class="dev"><i></i>Band and Ear</span></article>
+        <article class="moment reveal"><time>12:40</time><div class="what">Lunch with a friend.<span>"What's good here?" Then a twist. Nothing gets through.</span></div><span class="dev"><i></i>Band, quiet</span></article>
+        <article class="moment reveal"><time>17:45</time><div class="what">The beach.<span>"Take a few." You watch the kids, not a screen.</span></div><span class="dev"><i></i>Band</span></article>
       </div>
     </div>
   </section>
@@ -183,12 +260,22 @@
   <section class="set" aria-labelledby="seth">
     <p class="eyebrow reveal">The set</p>
     <h2 id="seth" class="reveal">Two things.<br>No screens.</h2>
-    <div class="shot reveal"><img src="duo.webp" alt="The Still ear piece and band together on a light grey surface." loading="lazy" /></div>
-    <div class="three reveal">
-      <div><b>Ear</b><span>Ask out loud. Hear the answer. Only you.</span></div>
-      <div><b>Band</b><span>A tap when it matters. Tap back.</span></div>
+    <div class="shot reveal"><img src="pair.webp" alt="The Still ear piece and band together on a light grey surface." loading="lazy" /></div>
+    <div class="two reveal">
+      <div><b>Ear</b><span>The AI you talk to. Only you hear it.</span></div>
+      <div><b>Band</b><span>Sees, shoots, pays, knows you, goes quiet.</span></div>
     </div>
-    <div class="mat reveal"><span><b>Ceramic</b> faces</span><span><b>Aluminium</b> seams</span><span><b>One</b> light each</span><span><b>Zero</b> screens</span></div>
+  </section>
+
+  <section class="real" aria-labelledby="realh">
+    <div class="in reveal">
+      <h3 id="realh">What's real, and what's a stretch.</h3>
+      <dl>
+        <div><dt>Here today</dt><dd>Paying, transport, unlocking, pulse, sleep and fall checks. Watches already do these.</dd></div>
+        <div><dt>Newer</dt><dd>Pointing a camera at something and asking about it. It works, but aiming from a wrist takes practice.</dd></div>
+        <div><dt>A stretch</dt><dd>Photos as good as a phone's. A wrist camera won't match one, especially at night.</dd></div>
+      </dl>
+    </div>
   </section>
 
   <section class="close" aria-label="Closing">
@@ -207,21 +294,11 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const nav = document.getElementById('nav');
-  // hero in
-  requestAnimationFrame(() => {
-    document.querySelectorAll('.hero .rise').forEach((el, i) => setTimeout(() => el.classList.add('in'), 120 + i * 140));
-    const img = document.querySelector('.hero .shot img');
-    const go = () => setTimeout(() => img.classList.add('in'), 450);
-    img.complete ? go() : img.addEventListener('load', go);
-  });
-  // reveals
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  // the statement lights up word by word as you scroll
   const say = document.getElementById('say');
   say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
   const words = [...say.children];
-  // parallax pictures
   const pics = [...document.querySelectorAll('[data-par]')];
   function tick() {
     nav.classList.toggle('scrolled', scrollY > 8);
@@ -234,6 +311,227 @@
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
   addEventListener('resize', tick); tick();
 })();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const cv = document.getElementById('gl');
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+R.outputColorSpace = THREE.SRGBColorSpace;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(R);
+scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+cam.position.set(0, .35, 7.2); cam.lookAt(0, 0, 0);
+const key = new THREE.DirectionalLight('#ffffff', 1.4); key.position.set(-3, 6, 4); scene.add(key);
+
+const ceramic = new THREE.MeshPhysicalMaterial({ color: '#ece8e1', roughness: .5, clearcoat: .25, clearcoatRoughness: .35, sheen: .4, sheenRoughness: .6, sheenColor: new THREE.Color('#ffffff') });
+const alu = new THREE.MeshStandardMaterial({ color: '#d9dadc', metalness: 1, roughness: .28 });
+const glass = new THREE.MeshPhysicalMaterial({ color: '#0d0f12', roughness: .05, metalness: .3, clearcoat: 1 });
+const glowMat = new THREE.MeshBasicMaterial({ color: '#fffdf4' });
+
+// soft glow sprite
+const gc = document.createElement('canvas'); gc.width = gc.height = 128; const gx = gc.getContext('2d');
+const gg = gx.createRadialGradient(64, 64, 0, 64, 64, 64); gg.addColorStop(0, 'rgba(255,253,240,1)'); gg.addColorStop(.25, 'rgba(255,250,230,.55)'); gg.addColorStop(1, 'rgba(255,250,230,0)');
+gx.fillStyle = gg; gx.fillRect(0, 0, 128, 128);
+const glowTex = new THREE.CanvasTexture(gc);
+function glow(size) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.scale.setScalar(size); return s; }
+// soft contact shadow
+const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d');
+const sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64); sg.addColorStop(0, 'rgba(40,36,30,.32)'); sg.addColorStop(.55, 'rgba(40,36,30,.12)'); sg.addColorStop(1, 'rgba(40,36,30,0)');
+sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128);
+const shadowTex = new THREE.CanvasTexture(sc);
+function shadow(w, d) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.y = -1.05; return m; }
+
+/* ---- the band: a ceramic bangle with a seam, a light outside and a lens inside ---- */
+const RIN = 1, T = .2, H = .36;
+const prof = [];
+for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+  prof.push(new THREE.Vector2(RIN + T / 2 + T / 2 * Math.sign(c) * Math.pow(Math.abs(c), .72), H / 2 * Math.sign(s) * Math.pow(Math.abs(s), .72))); }
+const bandMesh = new THREE.Mesh(new THREE.LatheGeometry(prof, 160), ceramic);
+const bandSpin = new THREE.Group(); bandSpin.add(bandMesh);
+const seamO = new THREE.Mesh(new THREE.TorusGeometry(RIN + T + .001, .0075, 10, 200), alu); seamO.rotation.x = Math.PI / 2; bandSpin.add(seamO);
+// light on the outside, front
+const led = new THREE.Mesh(new THREE.SphereGeometry(.016, 16, 12), glowMat); led.position.set(0, 0, RIN + T + .006); bandSpin.add(led);
+const ledGlow = glow(.22); ledGlow.position.copy(led.position).add(new THREE.Vector3(0, 0, .02)); bandSpin.add(ledGlow);
+// lens on the inside, at the back
+const lens = new THREE.Group();
+const ring = new THREE.Mesh(new THREE.TorusGeometry(.052, .009, 12, 48), alu);
+const disc = new THREE.Mesh(new THREE.CircleGeometry(.05, 40), glass); disc.position.z = -.002;
+const iris = new THREE.Mesh(new THREE.CircleGeometry(.018, 32), new THREE.MeshPhysicalMaterial({ color: '#2b3a52', roughness: 0, metalness: .6, clearcoat: 1 })); iris.position.z = .001;
+lens.add(ring, disc, iris); lens.position.set(0, -.02, -(RIN - .004)); bandSpin.add(lens); // faces +z, into the ring
+const band = new THREE.Group(); band.add(bandSpin); scene.add(band);
+const bandShadow = shadow(3.2, 3.2); scene.add(bandShadow);
+
+/* ---- the ear piece: a ceramic drop with a curved seam ---- */
+const EH = .62;
+const CP = [[0, 0], [.2, 0], [.29, .05], [.3, .13], [.26, .25], [.19, .37], [.12, .48], [.065, .565], [.03, .605], [0, EH]];
+const dp = [];
+for (let k = 0; k < CP.length - 1; k++) { const p0 = CP[Math.max(0, k - 1)], p1 = CP[k], p2 = CP[k + 1], p3 = CP[Math.min(CP.length - 1, k + 2)];
+  for (let q = 0; q < 8; q++) { const u = q / 8, u2 = u * u, u3 = u2 * u;
+    const f = (a, b, c, d) => .5 * ((2 * b) + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3);
+    dp.push(new THREE.Vector2(Math.max(1e-4, f(p0[0], p1[0], p2[0], p3[0])), f(p0[1], p1[1], p2[1], p3[1]))); } }
+dp.push(new THREE.Vector2(1e-4, EH));
+const lean = (v, y) => { const k = Math.pow(Math.max(0, y / EH), 2.2); v.x += .13 * k; v.z += .03 * k; };
+const earGeo = new THREE.LatheGeometry(dp, 120);
+{ const pa = earGeo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); const y = v.y; lean(v, y); v.y -= EH / 2; pa.setXYZ(i, v.x, v.y, v.z); } earGeo.computeVertexNormals(); }
+const earMesh = new THREE.Mesh(earGeo, ceramic);
+const PHI = -.55; // the seam's meridian, on the front-right
+const seamPts = dp.filter((_, i) => i > 3 && i < dp.length - 2 && i % 4 === 0).map(v => { const p = new THREE.Vector3((v.x + .004) * Math.sin(PHI), v.y, (v.x + .004) * Math.cos(PHI)); lean(p, v.y); p.y -= EH / 2; return p; });
+const earSeam = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(seamPts.filter(p => [p.x, p.y, p.z].every(Number.isFinite))), 160, .0075, 8, false), alu);
+const rAt = y => { y += EH / 2; for (let i = 0; i < dp.length - 1; i++) { const a = dp[i], b = dp[i + 1]; if (y >= a.y && y <= b.y) return lerp(a.x, b.x, (y - a.y) / (b.y - a.y || 1)); } return 0; };
+// a tiny touch ring on the face
+const touch = new THREE.Mesh(new THREE.RingGeometry(.06, .066, 48), new THREE.MeshBasicMaterial({ color: '#c8c4bb', transparent: true, opacity: 0 }));
+touch.position.set(0, -.12, rAt(-.12) + .004);
+const ear = new THREE.Group(); ear.add(earMesh, earSeam, touch);
+const earWrap = new THREE.Group(); earWrap.add(ear); scene.add(earWrap);
+const earShadow = shadow(1.1, 1.1); scene.add(earShadow);
+
+/* ---- the menu the band reads ---- */
+const mc = document.createElement('canvas'); mc.width = 900; mc.height = 1200; const mx = mc.getContext('2d');
+const ITEMS = [['Bircher muesli', 'Apple, yoghurt, toasted seeds', '14'], ['Ricotta hotcakes', 'Honeycomb butter, berries', '22'], ['Smashed avocado', 'Sourdough, feta, chilli', '19'], ['Chilli scrambled eggs', 'Spring onion, toast', '18'], ['Mushrooms on toast', 'Thyme, garlic, ricotta', '20']];
+function drawMenu() {
+  mx.fillStyle = '#fbfaf6'; mx.fillRect(0, 0, 900, 1200);
+  mx.fillStyle = '#1d1d1f'; mx.font = '500 34px Geist, sans-serif'; mx.letterSpacing = '6px'; mx.fillText('BREAKFAST', 80, 150);
+  mx.fillStyle = '#9a978f'; mx.font = '400 24px Geist, sans-serif'; mx.letterSpacing = '0px'; mx.fillText('Served until 11:30', 80, 196);
+  mx.fillStyle = 'rgba(29,29,31,.12)'; mx.fillRect(80, 236, 740, 2);
+  ITEMS.forEach(([n, d, pr], i) => { const y = 340 + i * 170;
+    mx.fillStyle = '#1d1d1f'; mx.font = '500 40px Geist, sans-serif'; mx.fillText(n, 80, y);
+    mx.fillStyle = '#8a877f'; mx.font = '400 27px Geist, sans-serif'; mx.fillText(d, 80, y + 46);
+    mx.fillStyle = '#1d1d1f'; mx.font = '400 38px Geist, sans-serif'; mx.textAlign = 'right'; mx.fillText(pr, 820, y); mx.textAlign = 'left'; });
+}
+drawMenu(); document.fonts && document.fonts.ready.then(() => { drawMenu(); menuTex.needsUpdate = true; });
+const menuTex = new THREE.CanvasTexture(mc); menuTex.colorSpace = THREE.SRGBColorSpace; menuTex.anisotropy = 8;
+const MW = 1.5, MH = 2;
+const menuU = { tMap: { value: menuTex }, uScan: { value: -1 }, uPick: { value: 0 }, uA: { value: 0 }, uT: { value: 0 } };
+const menu = new THREE.Mesh(new THREE.PlaneGeometry(MW, MH), new THREE.ShaderMaterial({
+  uniforms: menuU, transparent: true, depthWrite: false,
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform sampler2D tMap; uniform float uScan, uPick, uA, uT; varying vec2 vUv;
+    void main(){
+      vec4 c = texture2D(tMap, vUv);
+      float y = 1. - vUv.y;                       // 0 at the top of the menu
+      float read = step(y, uScan);                 // already read
+      float ink = 1. - smoothstep(.2, .75, dot(c.rgb, vec3(.333)));
+      vec3 cyan = vec3(.35, .82, 1.);
+      // read text takes a faint cool tint, and a fine dot grid shows where the band has looked
+      vec2 g = fract(vUv * vec2(60., 80.)) - .5; float dots = smoothstep(.12, .05, length(g)) * read * .18 * (1. - uPick * .7);
+      vec3 col = mix(c.rgb, mix(c.rgb, vec3(.1, .35, .55), .55), ink * read * (1. - uPick));
+      col = mix(col, cyan, dots);
+      // the scan line
+      float d = abs(y - uScan); float line = exp(-d * d * 9000.) * 1.2 + exp(-d * d * 300.) * .35 * step(uScan, 1.);
+      col += cyan * line * step(-.5, uScan);
+      // the pick: the hotcakes row glows
+      float row = smoothstep(.335, .345, y) * smoothstep(.505, .495, y) * smoothstep(.04, .06, vUv.x) * smoothstep(.96, .94, vUv.x);
+      col = mix(col, col * .92 + vec3(.03, .1, .14), row * uPick);
+      float edge = row * (1. - smoothstep(.0, .012, min(min(abs(y - .34), abs(y - .5)), 1.)));
+      col += cyan * edge * uPick * (.7 + .3 * sin(uT * 4.));
+      gl_FragColor = vec4(col, uA);
+    }`,
+}));
+menu.rotation.x = -.78; menu.position.set(0, -.92, 1.3);
+scene.add(menu);
+// the light fan from the band to the scan line
+const beamGeo = new THREE.BufferGeometry(); beamGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); beamGeo.setAttribute('aA', new THREE.BufferAttribute(new Float32Array([1, 0, 0]), 1));
+const beam = new THREE.Mesh(beamGeo, new THREE.ShaderMaterial({ uniforms: { uA: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  vertexShader: `attribute float aA; varying float vA; void main(){ vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+  fragmentShader: `uniform float uA; varying float vA; void main(){ gl_FragColor = vec4(vec3(.25, .7, 1.), (.0 + .16 * pow(1. - vA, 1.5)) * uA); }` }));
+beam.frustumCulled = false; scene.add(beam);
+const _v = new THREE.Vector3(), _l = new THREE.Vector3(), _r = new THREE.Vector3();
+
+/* ---- choreography ---- */
+// each key: ear [x,y,z, rx,ry,rz, s], band [x,y,z, rx,ry,rz, s, spin]
+const KEYS = [
+  { p: 0,   e: [-1.05, -.6, .9, .15, .6, -.35, 1.6], b: [.7, -.5, 0, .55, 0, .16, 1.05, 0] },
+  { p: .22, e: [0, -.1, 3.1, .1, .3, -.25, 1.95],     b: [2.6, -.4, -2.5, .55, 0, .16, 1, .6] },
+  { p: .4,  e: [-2.6, -.4, -2.4, .15, .6, -.35, 1.6], b: [0, -.32, 1.6, .95, 0, 0, 1.25, 0] },
+  { p: .6,  e: [-2.6, -.4, -2.4, .15, .6, -.35, 1.6], b: [0, .2, 1.6, .55, .5, 1.5708, .62, 0] },
+  { p: .78, e: [-2.6, -.4, -2.4, .15, .6, -.35, 1.6], b: [0, -.38, 2.1, .38, 0, -.05, 1.35, 0] },
+  { p: .95, e: [-1.05, -.6, .9, .15, .6, -.35, 1.6], b: [.7, -.5, 0, .55, 0, .16, 1.05, 1.6] },
+  { p: 1,   e: [-1.05, -.6, .9, .15, .6, -.35, 1.6], b: [.7, -.5, 0, .55, 0, .16, 1.05, 1.6] },
+];
+const E = new Array(7), B = new Array(8);
+function sample(p) {
+  let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
+  const a = KEYS[i], b = KEYS[i + 1], t = sstep(a.p + (b.p - a.p) * .15, b.p - (b.p - a.p) * .15, p);
+  for (let k = 0; k < 7; k++) E[k] = lerp(a.e[k], b.e[k], t);
+  for (let k = 0; k < 8; k++) B[k] = lerp(a.b[k], b.b[k], t);
+}
+
+const tour = document.getElementById('tour'), caps = [...document.querySelectorAll('.tcap')], dots = [...document.querySelectorAll('.dots i')], hint = document.getElementById('hint');
+let P = 0, Ps = 0, drag = 0, dragV = 0, down = null;
+function onScroll() { const r = tour.getBoundingClientRect(); P = clamp(-r.top / (r.height - innerHeight)); }
+addEventListener('scroll', onScroll, { passive: true });
+cv.addEventListener('pointerdown', e => { down = e.clientX; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (down === null) return; const d = (e.clientX - down) / 200; down = e.clientX; drag += d; dragV = d; });
+['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { down = null; }));
+function resize() {
+  const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h;
+  cam.fov = w / h < .75 ? 46 : 30; cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize(); onScroll();
+
+const T0 = performance.now();
+function frame(now) {
+  const t = (now - T0) / 1000;
+  Ps += (P - Ps) * (reduce ? 1 : .08);
+  if (down === null) { drag += dragV; dragV *= .92; drag *= .985; }
+  const p = Ps; sample(p);
+  const idle = reduce ? 0 : 1;
+  const nar = cam.aspect < .75, nx = nar ? .5 : 1, ns = nar ? .8 : 1;
+  earWrap.position.set(E[0] * nx, E[1] + Math.sin(t * .9) * .03 * idle, E[2]);
+  earWrap.rotation.set(E[3], E[4] + t * .25 * idle * (1 - sstep(.18, .26, p) * (1 - sstep(.36, .44, p))) + drag, E[5]);
+  earWrap.scale.setScalar(E[6] * .62 * ns);
+  band.position.set(B[0] * nx, B[1] + Math.sin(t * .8 + 1) * .03 * idle, B[2]);
+  band.rotation.set(B[3], B[4] + drag * .6, B[5]);
+  band.scale.setScalar(B[6] * .62 * ns);
+  bandSpin.rotation.y = B[7] + Math.sin(t * .35) * .08 * idle;
+  // the scan: menu in, band sweeps, the line reads, the pick lights up
+  const menuIn = sstep(.47, .53, p) * (1 - sstep(.69, .74, p));
+  const scan = sstep(.535, .625, p), pick = sstep(.625, .645, p) * (1 - sstep(.69, .73, p));
+  menuU.uA.value = menuIn; menuU.uScan.value = menuIn > .01 ? lerp(-.02, 1.02, scan) : -1; menuU.uPick.value = pick; menuU.uT.value = t;
+  menu.position.y = -.92 - (1 - menuIn) * .6;
+  const sw = sstep(.5, .54, p) * (1 - sstep(.65, .7, p));
+  if (sw > 0) {
+    // the band hovers over the menu and follows the scan line, like a wrist passing over it
+    const my = MH / 2 - lerp(-.02, 1.02, scan) * MH;
+    _v.set(.35 + Math.sin(t * 1.3) * .04, my, .55); menu.localToWorld(_v);
+    band.position.lerp(_v, sw);
+    // the fan of light from the lens down to the line
+    const pa = beamGeo.attributes.position;
+    _l.set(-MW / 2 + .06, my, .002); menu.localToWorld(_l); _r.set(MW / 2 - .06, my, .002); menu.localToWorld(_r);
+    pa.setXYZ(0, band.position.x, band.position.y - .08, band.position.z); pa.setXYZ(1, _l.x, _l.y, _l.z); pa.setXYZ(2, _r.x, _r.y, _r.z); pa.needsUpdate = true;
+  }
+  beam.material.uniforms.uA.value = sw * (scan > 0 && scan < 1 ? 1 : 0) * menuIn;
+  // shadows follow
+  earShadow.position.set(E[0] * nx, -1.05, E[2]); earShadow.scale.setScalar(E[6] * .62); earShadow.material.opacity = clamp(1 - (E[1] + .62) * .8);
+  bandShadow.position.set(band.position.x, -1.05, band.position.z); bandShadow.visible = menuIn < .5; bandShadow.scale.setScalar(B[6] * .62 * (.55 + .45 * Math.abs(Math.cos(B[3]))));
+  // the light: on when the camera is "on" (steps 2 and 3), dims for quiet
+  const camOn = sstep(.33, .38, p) * (1 - sstep(.83, .88, p));
+  const quiet = sstep(.9, .95, p);
+  const pulse = .55 + .45 * Math.sin(t * 2.2);
+  const lv = Math.max(.25 + .35 * pulse, camOn) * (1 - quiet * .85);
+  ledGlow.material.opacity = lv; ledGlow.scale.setScalar(.05 + .09 * lv);
+  // the touch ring on the ear pulses while it's the subject
+  touch.material.opacity = sstep(.13, .18, p) * (1 - sstep(.28, .32, p)) * (.35 + .35 * Math.sin(t * 3));
+  // captions + dots
+  caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.a && p < +c.dataset.b));
+  const step = p < .12 ? 0 : p < .32 ? 1 : p < .48 ? 2 : p < .71 ? 3 : p < .85 ? 4 : 5;
+  dots.forEach((d, i) => d.classList.toggle('on', i === step));
+  hint.style.opacity = p < .03 ? 1 : 0;
+  R.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>

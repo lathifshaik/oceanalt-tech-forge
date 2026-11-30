@@ -32,7 +32,7 @@
   @media (max-width: 720px) { nav ul { display: none; } }
 
   .hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--night); color: #f1f4f6; }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform: scale(1.08); animation: settle 2.4s var(--out) forwards; }
+  .hero img, .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transform: scale(1.08); animation: settle 2.4s var(--out) forwards; }
   @keyframes settle { to { transform: scale(1); } }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,24,32,.45) 0%, rgba(11,24,32,0) 30%, rgba(11,24,32,0) 52%, rgba(11,24,32,.78) 100%), linear-gradient(90deg, rgba(11,24,32,.35) 0%, rgba(11,24,32,0) 55%); }
   .hero h1, .hero p { text-shadow: 0 2px 30px rgba(11,24,32,.35); }
@@ -69,7 +69,7 @@
   @media (max-width: 860px) { .bottle .grid { grid-template-columns: 1fr; gap: 40px; } .say { padding: 110px 22px; } }
 
   .wide { position: relative; height: 92vh; min-height: 520px; overflow: hidden; background: var(--night); color: #f1f4f6; }
-  .wide img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 75% 50%; will-change: transform; }
+  .wide img, .wide video { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; object-position: 75% 50%; will-change: transform; }
   .wide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,24,32,.62) 0%, rgba(11,24,32,.1) 55%, rgba(11,24,32,0) 100%); }
   .wide .in { position: absolute; z-index: 1; left: max(22px, calc(50% - 600px)); bottom: 70px; max-width: 460px; }
   .wide .eyebrow { color: rgba(241,244,246,.7); }
@@ -83,8 +83,8 @@
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
   .two figure { margin: 0; }
   .two .im { border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--card); }
-  .two img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }
-  .two figure:hover img { transform: scale(1.03); }
+  .two img, .two video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--out); }
+  .two figure:hover img, .two figure:hover video { transform: scale(1.03); }
   .two figcaption { margin-top: 16px; display: flex; justify-content: space-between; gap: 18px; }
   .two figcaption b { font: 400 26px/1.1 "Instrument Serif", serif; }
   .two figcaption span { color: var(--mute); font-size: 15px; max-width: 34ch; text-align: right; }
@@ -110,19 +110,19 @@
 
   @media (max-width: 700px) {
     .hero { height: auto; min-height: 0; }
-    .hero img { position: relative; height: 66svh; object-position: 58% 50%; }
+    .hero img, .hero video { position: relative; display: block; height: 66svh; object-position: 58% 50%; }
     .hero::after { display: none; }
     .hero .in { position: relative; padding: 26px 22px 46px; }
     .wide { height: auto; min-height: 0; }
-    .wide img { position: relative; inset: auto; height: 58svh; transform: none !important; }
+    .wide img, .wide video { position: relative; display: block; inset: auto; height: 58svh; transform: none !important; }
     .wide::after { display: none; }
     .wide .in { position: relative; left: auto; bottom: auto; padding: 30px 22px 54px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .hero img, .rise { animation: none; opacity: 1; transform: none; }
+    .hero img, .hero video, .rise { animation: none; opacity: 1; transform: none; }
     .reveal { opacity: 1 !important; transform: none !important; transition: none; }
-    .wide img { transform: none !important; }
+    .wide img, .wide video { transform: none !important; }
   }
 </style>
 </head>
@@ -140,7 +140,7 @@
 
 <main id="main">
   <header class="hero" id="top">
-    <img src="ice.webp" alt="A heavy clear glass bottle of Ninety South water standing on blue Antarctic ice under a low polar sun" width="1280" height="720" fetchpriority="high" />
+    <video class="vid" src="ice.mp4" poster="ice.webp" autoplay muted loop playsinline preload="auto" aria-label="A heavy clear glass bottle of Ninety South water standing on blue Antarctic ice under a low polar sun, snow drifting past"></video>
     <span class="coord rise">90° 00′ 00″ S</span>
     <div class="in">
       <h1 class="rise d2">Ninety<br />South.</h1>
@@ -179,7 +179,7 @@
   </section>
 
   <section class="wide" aria-label="Polar night">
-    <img data-par src="night.webp" alt="The bottle on snow at night under the green and pink southern lights" loading="lazy" width="1280" height="720" />
+    <video class="vid" data-par src="night.mp4" poster="night.webp" muted loop playsinline preload="metadata" aria-label="The bottle on snow at night as the green and pink southern lights ripple across the sky"></video>
     <div class="in reveal">
       <p class="eyebrow">Polar night</p>
       <h2>Six months of dark.</h2>
@@ -194,7 +194,7 @@
         <p>Made for the table at a good restaurant, and for the one at home when it counts.</p>
       </div>
       <div class="two">
-        <figure class="reveal"><div class="im"><img src="table.webp" alt="A waiter's hand pouring Ninety South into a crystal glass on a white tablecloth in a dim restaurant" loading="lazy" width="1280" height="720" /></div><figcaption><b>The pour</b><span>The heavy base sits well in the hand, and the clear glass shows the water.</span></figcaption></figure>
+        <figure class="reveal"><div class="im"><video class="vid" src="table.mp4" poster="table.webp" muted playsinline preload="metadata" aria-label="A waiter's hand pouring Ninety South into a crystal glass on a white tablecloth in a dim restaurant"></video></div><figcaption><b>The pour</b><span>The heavy base sits well in the hand, and the clear glass shows the water.</span></figcaption></figure>
         <figure class="reveal"><div class="im"><img src="detail.webp" alt="A close-up of the frost crystals etched into the top of the bottle, with cold condensation beading on the glass" loading="lazy" width="1280" height="720" /></div><figcaption><b>The frost</b><span>The crystals are etched into the glass. The cold drops are real, straight from the fridge.</span></figcaption></figure>
       </div>
     </div>
@@ -242,6 +242,12 @@
     const n = Math.round(k * words.length);
     words.forEach((w, i) => w.classList.toggle('on', reduce || i < n));
     if (!reduce) pics.forEach(img => { const b = img.parentElement.getBoundingClientRect(); const t = (b.top + b.height / 2 - vh / 2) / vh; img.style.transform = `translateY(${(t * -6).toFixed(2)}%)`; });
+  }
+  const vids = [...document.querySelectorAll('video.vid')];
+  if (reduce) vids.forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+  else {
+    const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (v.ended) v.currentTime = 0; const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .15 });
+    vids.forEach(v => vo.observe(v));
   }
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
   addEventListener('resize', tick); tick();

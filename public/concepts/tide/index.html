@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Tide · Know your level</title>
+<meta name="description" content="Tide: a water bottle that shows how much water is left as a soft line of light at the water level. Twist the cap to count a refill. A design concept by Oceanalt. Not a real product." />
+<meta property="og:title" content="Tide · Know your level" />
+<meta property="og:description" content="A water bottle with a line of light where the water is. A design concept by Oceanalt." />
+<meta property="og:image" content="https://oceanalt.com.au/concepts/tide/hero.webp" />
+<meta name="theme-color" content="#eef0ee" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&display=swap" rel="stylesheet" />
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" />
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+  :root { --bg: #eef0ee; --card: #e2e6e4; --ink: #141a1a; --mute: #677170; --faint: #bcc4c2; --line: rgba(20,26,26,.1); --tide: #4fc9df; --deep: #0f1d21; --out: cubic-bezier(.22,1,.36,1); }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Geist", system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 12px; z-index: 99; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 99px; }
+
+  nav { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(22px, calc(50% - 560px)); background: rgba(238,240,238,.72); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); border-bottom: 1px solid transparent; transition: border-color .4s; font-size: 14px; }
+  nav.scrolled { border-color: var(--line); }
+  nav .word { font-weight: 500; font-size: 17px; letter-spacing: -.02em; display: flex; align-items: center; gap: 9px; }
+  nav .word i { width: 18px; height: 2px; border-radius: 2px; background: var(--tide); box-shadow: 0 0 8px 1px rgba(79,201,223,.7); }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; color: var(--mute); }
+  nav ul a:hover { color: var(--ink); }
+  nav .tag { color: var(--mute); }
+  @media (max-width: 720px) { nav ul { display: none; } }
+  .eyebrow { color: var(--mute); font-size: 15px; letter-spacing: .01em; margin: 0; }
+
+  /* the 3D tour */
+  .tour { position: relative; height: 720vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+  #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; }
+  #gl:active { cursor: grabbing; }
+  .tcap { position: absolute; left: 0; right: 0; text-align: center; padding: 0 22px; pointer-events: none; opacity: 0; transform: translateY(16px); transition: opacity .8s var(--out), transform .8s var(--out); }
+  .tcap.on { opacity: 1; transform: none; }
+  .tcap.top { top: 92px; } .tcap.bot { bottom: 40px; }
+  .tcap h1 { margin: 8px 0 0; font: 500 clamp(76px, 13vw, 180px)/.9 "Geist", sans-serif; letter-spacing: -.065em; }
+  .tcap h2 { margin: 6px 0 0; font: 500 clamp(34px, 4.4vw, 60px)/1 "Geist", sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+  .tcap p { margin: 12px auto 0; color: var(--mute); font-size: 18px; max-width: 36ch; letter-spacing: -.01em; text-wrap: pretty; }
+  .tcap.left, .tcap.right { top: 50%; transform: translateY(calc(-50% + 16px)); text-align: left; max-width: 400px; }
+  .tcap.left { left: max(22px, calc(50% - 560px)); right: auto; }
+  .tcap.right { right: max(22px, calc(50% - 560px)); left: auto; }
+  .tcap.left.on, .tcap.right.on { transform: translateY(-50%); }
+  .tcap.left p, .tcap.right p { margin-left: 0; }
+  .read { display: inline-flex; align-items: baseline; gap: 10px; padding: 12px 20px; border-radius: 99px; background: rgba(255,255,255,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 10px 40px -14px rgba(20,26,26,.25), inset 0 0 0 1px var(--line); font-size: 15px; color: var(--mute); }
+  .read b { color: var(--ink); font-weight: 500; font-size: 22px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .read i { align-self: center; width: 16px; height: 2px; border-radius: 2px; background: var(--tide); box-shadow: 0 0 8px 1px rgba(79,201,223,.7); }
+  .hint { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); color: var(--mute); font-size: 13px; transition: opacity .6s; }
+  .dots { position: absolute; right: max(22px, calc(50% - 600px)); top: 50%; transform: translateY(-50%); display: grid; gap: 10px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--faint); transition: background .4s, transform .4s; }
+  .dots i.on { background: var(--ink); transform: scale(1.3); }
+  .stage.night { background: var(--deep); transition: background 1s; }
+  .stage { transition: background 1s; }
+  .stage.night .tcap h2 { color: #eef0ee; } .stage.night .tcap p { color: #8fa3a3; }
+  @media (max-width: 860px) {
+    .tcap.left, .tcap.right { top: 76px; bottom: auto; left: 0; right: 0; max-width: none; text-align: center; transform: translateY(16px); }
+    .tcap.left.on, .tcap.right.on { transform: none; }
+    .tcap.left p, .tcap.right p { margin-left: auto; }
+  }
+  @media (max-width: 640px) { .tcap.top { top: 76px; } .tcap.bot { bottom: 44px; } .tcap p { font-size: 16px; } .dots { display: none; } }
+
+  .say { padding: 150px 22px; }
+  .say p { max-width: 980px; margin: 0 auto; font: 500 clamp(34px, 5.2vw, 68px)/1.08 "Geist", sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+  .say p span { color: var(--faint); transition: color .5s; }
+  .say p span.on { color: var(--ink); }
+
+  .prod { padding: 20px 22px 140px; }
+  .prod .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr; gap: 72px; align-items: center; }
+  .prod .pic { border-radius: 28px; overflow: hidden; background: var(--card); aspect-ratio: 1; }
+  .prod .pic img { width: 100%; height: 100%; object-fit: cover; }
+  h2.big { margin: 6px 0 0; font: 500 clamp(44px, 5.6vw, 76px)/.98 "Geist", sans-serif; letter-spacing: -.05em; }
+  .lead { margin: 22px 0 0; font-size: 21px; line-height: 1.45; color: var(--mute); max-width: 32ch; letter-spacing: -.01em; }
+  .lead b { color: var(--ink); font-weight: 500; }
+  .spec { margin: 34px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 26px; font-size: 15px; border-top: 1px solid var(--line); padding-top: 22px; }
+  .spec dt { color: var(--mute); } .spec dd { margin: 0; }
+  @media (max-width: 860px) { .prod .grid { grid-template-columns: 1fr; gap: 40px; } .say { padding: 110px 22px; } }
+
+  .life { padding: 60px 22px 140px; }
+  .life .in { max-width: 1180px; margin: 0 auto; }
+  .life .head { text-align: center; }
+  .life .head h2 { margin: 6px 0 0; font: 500 clamp(52px, 8vw, 112px)/.92 "Geist", sans-serif; letter-spacing: -.06em; }
+  .life .head p { color: var(--mute); font-size: 21px; margin: 20px auto 0; max-width: 36ch; letter-spacing: -.01em; }
+  .moments3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 64px; }
+  .m3 figure { margin: 0; border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--card); }
+  .m3 img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--out); }
+  .m3:hover img { transform: scale(1.03); }
+  .m3 time { display: block; margin-top: 18px; font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .m3 b { display: block; margin-top: 4px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .m3 span { display: block; margin-top: 6px; color: var(--mute); font-size: 15px; max-width: 32ch; }
+  @media (max-width: 860px) { .moments3 { grid-template-columns: 1fr; } .m3 figure { aspect-ratio: 4 / 3.4; } }
+  .feats { margin-top: 90px; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+  .feat { padding: 28px 22px 10px 0; }
+  .feat + .feat { padding-left: 22px; border-left: 1px solid var(--line); }
+  .feat .k { font-size: 13px; color: var(--mute); }
+  .feat b { display: block; margin-top: 8px; font-size: 21px; font-weight: 500; letter-spacing: -.02em; }
+  .feat span { display: block; margin-top: 8px; color: var(--mute); font-size: 15px; }
+  @media (max-width: 1000px) { .feats { grid-template-columns: 1fr 1fr; } .feat, .feat + .feat { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--line); } .feat:nth-child(odd) { padding-right: 18px; } .feat:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); } }
+  @media (max-width: 560px) { .feats { grid-template-columns: 1fr; } .feat:nth-child(even) { padding-left: 0; border-left: 0; } }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--out), transform 1s var(--out); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .real { padding: 60px 22px 40px; }
+  .real .in { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; border-top: 1px solid var(--line); padding-top: 40px; }
+  .real h3 { margin: 0; font: 500 32px/1.05 "Geist", sans-serif; letter-spacing: -.035em; }
+  .real dl { margin: 0; display: grid; gap: 22px; }
+  .real dt { font-weight: 500; } .real dd { margin: 4px 0 0; color: var(--mute); max-width: 60ch; }
+  @media (max-width: 760px) { .real .in { grid-template-columns: 1fr; gap: 28px; } }
+
+  .close { padding: 170px 22px 150px; text-align: center; }
+  .close .ln { width: 120px; height: 3px; margin: 0 auto 44px; border-radius: 3px; background: var(--tide); box-shadow: 0 0 22px 4px rgba(79,201,223,.55); animation: breathe 5s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .close h2 { margin: 0; font: 500 clamp(64px, 12vw, 170px)/.88 "Geist", sans-serif; letter-spacing: -.065em; }
+  .close p { color: var(--mute); font-size: 21px; margin: 26px auto 0; max-width: 34ch; letter-spacing: -.01em; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px max(22px, calc(50% - 560px)) 40px; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--mute); }
+  footer b { color: var(--ink); font-weight: 500; }
+  footer a { border-bottom: 1px solid var(--line); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal, .tcap, .stage { transition: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    .prod .pic img { transform: none !important; height: 100%; }
+    .close .ln { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Tide">
+  <a class="word" href="#top"><i aria-hidden="true"></i>Tide</a>
+  <ul>
+    <li><a href="#bottle">The bottle</a></li>
+    <li><a href="#day">A day</a></li>
+    <li><a href="#real">What's real</a></li>
+  </ul>
+  <span class="tag">Concept</span>
+</nav>
+
+<main id="main">
+  <section class="tour" id="tour" aria-label="Tide in 3D">
+    <div class="stage" id="stage">
+      <canvas id="gl" aria-label="A 3D Tide bottle. Scroll to drink from it and refill it; drag to turn it." role="img"></canvas>
+
+      <div class="tcap top" data-a="-1" data-b=".1" id="top">
+        <p class="eyebrow">A water bottle, by Oceanalt</p>
+        <h1>Tide.</h1>
+        <p style="color:var(--ink);margin-top:10px">The water, where you can see it.</p>
+      </div>
+
+      <div class="tcap left" data-a=".13" data-b=".33">
+        <p class="eyebrow">The line</p>
+        <h2>The line is the water.</h2>
+        <p>A soft line of light sits right at the water level, all the way round. Drink, and it goes down with it.</p>
+        <p style="margin-top:22px"><span class="read"><i aria-hidden="true"></i><b id="ml">750</b> ml left</span></p>
+      </div>
+
+      <div class="tcap right" data-a=".36" data-b=".51">
+        <p class="eyebrow">The nudge</p>
+        <h2>It breathes. Once.</h2>
+        <p>Not had a sip in a while? The line slowly brightens and fades, once. No buzzing, no app pinging you.</p>
+      </div>
+
+      <div class="tcap left" data-a=".54" data-b=".73">
+        <p class="eyebrow">The cap</p>
+        <h2>Twist to refill.</h2>
+        <p>Fill it up and twist the cap shut. The line rises with the water, and Tide counts one more bottle.</p>
+      </div>
+
+      <div class="tcap right" data-a=".76" data-b=".88">
+        <p class="eyebrow">The foot</p>
+        <h2>Your day, in dots.</h2>
+        <p>Four small lights at the foot. Each full bottle lights one. You set how many make a day.</p>
+      </div>
+
+      <div class="tcap top" data-a=".91" data-b="1.1">
+        <p class="eyebrow">At night</p>
+        <h2>Dark when you sleep.</h2>
+        <p>After nine, the light goes out. It still keeps count, and it's back in the morning.</p>
+      </div>
+
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hint" id="hint">Scroll to drink · drag to turn</div>
+    </div>
+  </section>
+
+  <section class="say" aria-label="Why Tide">
+    <p id="say">A steel bottle keeps its secrets. You shake it, you guess, you forget. Tide just shows you, with a line of light at the level of the water.</p>
+  </section>
+
+  <section class="prod" id="bottle">
+    <div class="grid">
+      <div class="pic reveal"><img src="hero.webp" alt="The Tide bottle: a slim frosted sea-glass bottle with a soft aqua line of light a third of the way up, a knurled steel cap with a carry loop, and a steel foot with four small lights" width="720" height="720" /></div>
+      <div class="reveal">
+        <p class="eyebrow">The bottle</p>
+        <h2 class="big">Steel inside. Sea glass outside.</h2>
+        <p class="lead">A double-wall steel bottle in a <b>frosted glass sleeve</b>. The light lives in the gap between them, so the line looks like it's in the water.</p>
+        <dl class="spec">
+          <dt>Holds</dt><dd>750 ml</dd>
+          <dt>Inside</dt><dd>Double-wall stainless steel</dd>
+          <dt>Outside</dt><dd>Frosted glass sleeve, sea-glass tint</dd>
+          <dt>Cap</dt><dd>Knurled steel, twist to count, carry loop</dd>
+          <dt>Foot</dt><dd>Four small lights. Charges here too</dd>
+          <dt>Screen</dt><dd>None</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="life" id="day">
+    <div class="in">
+      <div class="head reveal">
+        <p class="eyebrow">A day with Tide</p>
+        <h2>Look, don't count.</h2>
+        <p>You never open an app. A glance at the line tells you where you're at.</p>
+      </div>
+      <div class="moments3">
+        <div class="m3 reveal"><figure><img src="desk.webp" alt="A Tide bottle on a wooden desk beside a laptop and notebook in morning light, its line glowing just over halfway" loading="lazy" width="576" height="720" /></figure><time>10:40</time><b>At the desk</b><span>Halfway down by mid-morning. You can tell without picking it up.</span></div>
+        <div class="m3 reveal"><figure><img src="trail.webp" alt="A Tide bottle in the side pocket of a hiking pack on a coastal bush track, its line glowing low" loading="lazy" width="576" height="720" /></figure><time>14:15</time><b>On the track</b><span>Low line, long walk left. Fill up at the next tap.</span></div>
+        <div class="m3 reveal"><figure><img src="night.webp" alt="A Tide bottle on a bedside table at night, the line dark and three small lights at its foot glowing faintly" loading="lazy" width="576" height="720" /></figure><time>22:30</time><b>By the bed</b><span>The line is off. Three dots at the foot: three bottles today.</span></div>
+      </div>
+      <div class="feats">
+        <div class="feat reveal"><span class="k">01</span><b>Line</b><span>Light at the water level, all the way round.</span></div>
+        <div class="feat reveal"><span class="k">02</span><b>Breathes</b><span>One slow glow if you've gone a while without a sip.</span></div>
+        <div class="feat reveal"><span class="k">03</span><b>Twist</b><span>Twist the cap shut after a fill to count a bottle.</span></div>
+        <div class="feat reveal"><span class="k">04</span><b>Dots</b><span>Four lights at the foot. You set the day's number.</span></div>
+        <div class="feat reveal"><span class="k">05</span><b>Dark</b><span>Lights out at night. No glow on the bedside table.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="real" id="real">
+    <div class="in">
+      <h3>What's real, and what's a stretch.</h3>
+      <dl>
+        <div><dt>Sensing the level: real.</dt><dd>Bottles that sense how full they are already exist, using sensors in the cap or base. Tide's twist is a simpler version of the same idea.</dd></div>
+        <div><dt>A clean line all the way round: the hard part.</dt><dd>A light that sits exactly at the water, evenly round a frosted sleeve, would need a ring of tiny lights and careful light guides. Possible, but it's the bit that would take the most work.</dd></div>
+        <div><dt>The dishwasher: a stretch.</dt><dd>With lights in the sleeve, the outside would be hand wash. The steel inside could come out and go in the dishwasher.</dd></div>
+        <div><dt>Battery: unknown.</dt><dd>It charges through the foot. How long it lasts would depend on how bright the line is, and we haven't built one to measure.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="ln" aria-hidden="true"></div>
+    <h2>Know your level.</h2>
+    <p>Tide is a design concept. No screen, no app, just water and a line of light.</p>
+  </section>
+</main>
+
+<footer>
+  <b>Tide</b>
+  <span>Design concept by <a href="https://oceanalt.com.au">Oceanalt</a> · Not a real product · Not affiliated with any brand</span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const say = document.getElementById('say');
+  say.innerHTML = say.textContent.trim().split(/\s+/).map(w => `<span>${w}</span>`).join(' ');
+  const words = [...say.children];
+  const pics = [...document.querySelectorAll('[data-par]')];
+  function tick() {
+    nav.classList.toggle('scrolled', scrollY > 8);
+    const r = say.getBoundingClientRect(), vh = innerHeight;
+    const k = Math.min(1, Math.max(0, (vh * .78 - r.top) / (r.height + vh * .3)));
+    const n = Math.round(k * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', reduce || i < n));
+    if (!reduce) pics.forEach(img => { const b = img.parentElement.getBoundingClientRect(); const t = (b.top + b.height / 2 - vh / 2) / vh; img.style.transform = `translateY(${(-7 - t * 7).toFixed(2)}%)`; });
+  }
+  addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true });
+  addEventListener('resize', tick); tick();
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const lerp = (a, b, t) => a + (b - a) * t;
+
+const cv = document.getElementById('gl');
+const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+R.outputColorSpace = THREE.SRGBColorSpace;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .94;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(R);
+scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+const cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+cam.position.set(0, .3, 7.4); cam.lookAt(0, 0, 0);
+const key = new THREE.DirectionalLight('#ffffff', 1.3); key.position.set(-3, 6, 4); scene.add(key);
+
+/* ---- the bottle's shape: a slim cylinder with soft shoulders ---- */
+const RB = .42, YS = 1.92, YN = 2.36, RN = .29;           // body radius, shoulder start, neck top, neck radius
+const prof = [];
+const add = (x, y) => prof.push(new THREE.Vector2(Math.max(1e-4, x), y));
+add(0, .03); for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI / 2; add(RB - .05 + .05 * Math.sin(a), .03 + .05 - .05 * Math.cos(a)); }
+add(RB, .2); add(RB, YS);
+for (let i = 1; i <= 20; i++) { const a = i / 20 * Math.PI / 2; add(RN + (RB - RN) * Math.cos(a) ** .9, YS + (YN - .04 - YS) * Math.sin(a)); }
+add(RN, YN);
+add(RN, YN + .02); add(RN - .02, YN + .03); add(0, YN + .03);
+const rAt = y => { for (let i = 0; i < prof.length - 1; i++) { const a = prof[i], b = prof[i + 1]; if (y >= a.y && y <= b.y && b.y > a.y) return lerp(a.x, b.x, (y - a.y) / (b.y - a.y)); } return RB; };
+
+// level 0..1 maps to height in the bottle
+const Y0 = .22, Y1 = 2.02;
+const U = { uLevel: { value: 1.5 }, uLine: { value: 1 }, uWater: { value: new THREE.Color('#8fd0d8') }, uGlow: { value: new THREE.Color('#5fe0f2') } };
+const sleeve = new THREE.MeshPhysicalMaterial({ color: '#bcd8d6', roughness: .55, clearcoat: .2, clearcoatRoughness: .5, sheen: .5, sheenRoughness: .7, sheenColor: new THREE.Color('#f4fffd'), emissive: '#000000' });
+sleeve.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, U);
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position.y;');
+  sh.fragmentShader = sh.fragmentShader
+    .replace('#include <common>', '#include <common>\nvarying float vH; uniform float uLevel; uniform float uLine; uniform vec3 uWater; uniform vec3 uGlow;')
+    .replace('#include <color_fragment>', `#include <color_fragment>
+      float below = 1. - smoothstep(uLevel - .015, uLevel + .015, vH);
+      float body = smoothstep(.17, .2, vH);
+      diffuseColor.rgb = mix(diffuseColor.rgb, uWater, below * body * .62);`)
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      float d = vH - uLevel;
+      totalEmissiveRadiance += uGlow * uLine * (1.6 * exp(-d * d / .00012) + .35 * exp(-d * d / .004) + .08 * below * body);`);
+};
+const steel = new THREE.MeshStandardMaterial({ color: '#e3e6e7', metalness: .78, roughness: .32, envMapIntensity: 1.5 });
+const dark = new THREE.MeshStandardMaterial({ color: '#2a3133', metalness: .6, roughness: .5 });
+
+const bottle = new THREE.Group();          // pivot at the foot
+const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 140), sleeve); bottle.add(body);
+
+// the steel foot ring, with four little lights
+const foot = new THREE.Mesh(new THREE.CylinderGeometry(RB + .008, RB + .004, .17, 120, 1, true), steel); foot.position.y = .105; bottle.add(foot);
+const footBase = new THREE.Mesh(new THREE.CircleGeometry(RB, 60), dark); footBase.rotation.x = Math.PI / 2; footBase.position.y = .02; bottle.add(footBase);
+const footLip = new THREE.Mesh(new THREE.TorusGeometry(RB + .004, .012, 10, 120), steel); footLip.rotation.x = Math.PI / 2; footLip.position.y = .02; bottle.add(footLip);
+const dotOn = new THREE.Color('#7ff0ff'), dotOff = new THREE.Color('#3a4446');
+const dots3d = [-.27, -.09, .09, .27].map(a => {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(.013, 14, 10), new THREE.MeshBasicMaterial({ color: dotOff.clone() }));
+  m.position.set(Math.sin(a) * (RB + .011), .1, Math.cos(a) * (RB + .011)); bottle.add(m); return m;
+});
+
+// the cap: knurled steel with a flat carry loop
+const capGroup = new THREE.Group(); capGroup.position.y = YN + .03; bottle.add(capGroup);
+const capGeo = new THREE.CylinderGeometry(RN + .014, RN + .014, .26, 180, 6);
+{ const pa = capGeo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i); const r = Math.hypot(v.x, v.z); if (r < .1) continue; const th = Math.atan2(v.z, v.x); const band = Math.abs(v.y) < .1 ? 1 : 0; const k = 1 + band * .018 * Math.max(0, Math.cos(th * 60)) ** 2; pa.setXYZ(i, v.x * k, v.y, v.z * k); } capGeo.computeVertexNormals(); }
+const cap = new THREE.Mesh(capGeo, steel); cap.position.y = .13; capGroup.add(cap);
+const capTop = new THREE.Mesh(new THREE.TorusGeometry(RN - .005, .018, 12, 120), steel); capTop.rotation.x = Math.PI / 2; capTop.position.y = .26; capGroup.add(capTop);
+const loopShape = new THREE.Shape(); { const w = .25, h = .3, t = .04; loopShape.moveTo(-w, 0); loopShape.lineTo(-w, h - w * .6); loopShape.absarc(0, h - w * .6, w, Math.PI, 0, true); loopShape.lineTo(w, 0); loopShape.lineTo(w - t, 0); loopShape.lineTo(w - t, h - w * .6); loopShape.absarc(0, h - w * .6, w - t, 0, Math.PI, false); loopShape.lineTo(-w + t, 0); }
+const loop = new THREE.Mesh(new THREE.ExtrudeGeometry(loopShape, { depth: .045, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 3, curveSegments: 24 }), steel);
+loop.position.set(0, .26, -.0225); capGroup.add(loop);
+
+// a soft halo ring hugging the line, for the glow to spill a little
+const haloMat = new THREE.ShaderMaterial({ uniforms: { uA: { value: 1 }, uC: { value: new THREE.Color('#5fe0f2') } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  vertexShader: `varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ vU = uv; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform float uA; uniform vec3 uC; varying vec2 vU; varying vec3 vN; varying vec3 vV; void main(){ float d = vU.y - .5; float f = exp(-d * d / .02); float rim = pow(1. - abs(dot(vN, vV)), 1.5); gl_FragColor = vec4(uC, f * (.1 + .5 * rim) * uA); }` });
+const halo = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 120, 1, true), haloMat); bottle.add(halo);
+
+const wrap = new THREE.Group(); wrap.add(bottle); scene.add(wrap);
+
+// contact shadow
+const sc = document.createElement('canvas'); sc.width = sc.height = 128; const sx = sc.getContext('2d');
+const sg = sx.createRadialGradient(64, 64, 0, 64, 64, 64); sg.addColorStop(0, 'rgba(20,30,30,.38)'); sg.addColorStop(.5, 'rgba(20,30,30,.14)'); sg.addColorStop(1, 'rgba(20,30,30,0)');
+sx.fillStyle = sg; sx.fillRect(0, 0, 128, 128);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+shadow.rotation.x = -Math.PI / 2; scene.add(shadow);
+
+/* ---- choreography: [x, y, rx, ry, s] for the bottle's foot ---- */
+const KEYS = [
+  { p: 0,   k: [0, -1.62, .05, 0, .62] },
+  { p: .2,  k: [.95, -1.75, .06, 0, .82] },
+  { p: .43, k: [-.95, -1.75, .06, 0, .82] },
+  { p: .63, k: [.95, -1.75, .06, 0, .82] },
+  { p: .82, k: [-1.05, -1.4, .16, 0, .9] },
+  { p: .95, k: [0, -1.62, .05, 0, .62] },
+  { p: 1,   k: [0, -1.62, .05, 0, .62] },
+];
+const K = new Array(5);
+function sample(p) {
+  let i = 0; while (i < KEYS.length - 2 && p > KEYS[i + 1].p) i++;
+  const a = KEYS[i], b = KEYS[i + 1], t = sstep(a.p + (b.p - a.p) * .15, b.p - (b.p - a.p) * .15, p);
+  for (let k = 0; k < 5; k++) K[k] = lerp(a.k[k], b.k[k], t);
+}
+// the water level through the tour: full-ish, drink down, refill, then hold
+function level(p) {
+  let L = .72;
+  L = lerp(L, .96, sstep(.1, .15, p));         // start of the drink step: topped up
+  L = lerp(L, .3, sstep(.16, .31, p));          // drink
+  L = lerp(L, 1, sstep(.6, .68, p));            // refill
+  L = lerp(L, .86, sstep(.76, .8, p));          // a sip later
+  return L;
+}
+
+const tour = document.getElementById('tour'), stage = document.getElementById('stage'), caps = [...document.querySelectorAll('.tcap')], dotsUI = [...document.querySelectorAll('.dots i')], hint = document.getElementById('hint'), ml = document.getElementById('ml');
+let P = 0, Ps = 0, drag = 0, dragV = 0, down = null;
+function onScroll() { const r = tour.getBoundingClientRect(); P = clamp(-r.top / (r.height - innerHeight)); }
+addEventListener('scroll', onScroll, { passive: true });
+cv.addEventListener('pointerdown', e => { down = e.clientX; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => { if (down === null) return; const d = (e.clientX - down) / 180; down = e.clientX; drag += d; dragV = d; });
+['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { down = null; }));
+function resize() {
+  const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h;
+  cam.fov = w / h < .75 ? 44 : 30; cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize(); onScroll();
+
+const T0 = performance.now();
+let lastMl = -1;
+function frame(now) {
+  const t = (now - T0) / 1000;
+  Ps += (P - Ps) * (reduce ? 1 : .08);
+  if (down === null) { drag += dragV; dragV *= .92; drag *= .985; }
+  const p = Ps; sample(p);
+  const idle = reduce ? 0 : 1;
+  const nar = cam.aspect < .75, nx = nar ? 0 : 1, ns = nar ? .86 : 1;
+  const ny = nar ? -.2 : 0;
+  wrap.position.set(K[0] * nx, K[1] + ny + Math.sin(t * .8) * .02 * idle, 0);
+  const sway = Math.sin(t * .4) * .35 * idle * (1 - sstep(.74, .78, p) * (1 - sstep(.88, .92, p)));
+  wrap.rotation.set(K[2], K[3] + sway + drag, 0);
+  wrap.scale.setScalar(K[4] * ns);
+
+  // the level and the line
+  const L = level(p);
+  const yL = lerp(Y0, Y1, L);
+  U.uLevel.value = yL;
+  const breathe = Math.exp(-Math.pow((p - .435) / .028, 2));     // one slow breath, mid-step
+  const night = sstep(.89, .93, p);
+  U.uLine.value = (.75 + 1.1 * breathe) * (1 - night);
+  const r = rAt(yL);
+  halo.position.y = yL; halo.scale.set(r + .012, .16 + .1 * breathe, r + .012);
+  haloMat.uniforms.uA.value = (.8 + 1.4 * breathe) * (1 - night);
+
+  // the cap: up and round to refill, then twisted shut
+  const open = sstep(.555, .59, p) * (1 - sstep(.68, .72, p));
+  capGroup.position.y = YN + .03 + open * .42;
+  capGroup.rotation.y = -sstep(.555, .59, p) * Math.PI * 1.2 + sstep(.68, .72, p) * Math.PI * 1.2 * 1.5;
+  // the foot lights: two before the refill, three after it, dimmer at night
+  const count = 2 + sstep(.69, .72, p);
+  dots3d.forEach((d, i) => { const on = clamp(count - i); d.material.color.copy(dotOff).lerp(dotOn, on * (1 - night * .55)); });
+
+  // shadow and night
+  shadow.position.set(wrap.position.x, wrap.position.y - .03, .0); shadow.scale.setScalar(K[4] * ns * (1 + K[2]));
+  shadow.visible = K[1] < -1.1;
+  stage.classList.toggle('night', p > .9);
+  sleeve.envMapIntensity = 1 - night * .7; steel.envMapIntensity = 1.5 - night * 1.1; key.intensity = 1.3 * (1 - night * .75);
+
+  const mlNow = Math.round(750 * L / 10) * 10;
+  if (mlNow !== lastMl) { ml.textContent = mlNow; lastMl = mlNow; }
+  caps.forEach(c => c.classList.toggle('on', p >= +c.dataset.a && p < +c.dataset.b));
+  const step = p < .12 ? 0 : p < .34 ? 1 : p < .52 ? 2 : p < .745 ? 3 : p < .895 ? 4 : 5;
+  dotsUI.forEach((d, i) => d.classList.toggle('on', i === step));
+  hint.style.opacity = p < .03 ? 1 : 0;
+  R.render(scene, cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

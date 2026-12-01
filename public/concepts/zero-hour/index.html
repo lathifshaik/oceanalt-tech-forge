@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Zero Hour · Hold the clock back</title>
+<meta name="description" content="Zero Hour: a small game concept by Oceanalt. The clock is running down to the end of the world. Hold to push it back, and let go before you burn out." />
+<meta name="theme-color" content="#07090a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #07090a; --iron: #2a3033; --iron-hi: #5b6568; --ink: #e9eeea; --dim: #8a9690;
+    --fire: #4dff8c; --fire-deep: #12a64a; --hot: #ffb347; --cold: #cfe9ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
+  body { font: 400 16px/1.5 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .grain { position: fixed; inset: -50%; pointer-events: none; opacity: .07; z-index: 2;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    animation: grain 1.2s steps(6) infinite; }
+  @keyframes grain { 0%{transform:translate(0,0)} 33%{transform:translate(-3%,2%)} 66%{transform:translate(2%,-3%)} 100%{transform:translate(0,0)} }
+
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center;
+    padding: max(16px, env(safe-area-inset-top)) 20px 0; pointer-events: none; }
+  header .mark { font-weight: 600; letter-spacing: .22em; text-transform: uppercase; font-size: 12px; color: var(--dim); }
+  header .mark b { color: var(--ink); font-weight: 600; }
+  header button { pointer-events: auto; }
+  .ghost { font: 500 12px/1 "Geist", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--dim);
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 9px 14px; cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+  .ghost:hover { color: var(--ink); border-color: rgba(255,255,255,.3); }
+  .ghost:focus-visible, .go:focus-visible { outline: 2px solid var(--fire); outline-offset: 3px; }
+
+  .hint { position: fixed; left: 0; right: 0; bottom: max(64px, calc(env(safe-area-inset-bottom) + 52px)); z-index: 4; text-align: center;
+    font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); pointer-events: none; transition: opacity .4s; }
+  .hint[hidden] { display: block; opacity: 0; }
+
+  .screen { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 24px 16px;
+    background: radial-gradient(ellipse at 50% 120%, rgba(30,160,80,.18), transparent 60%), rgba(7,9,10,.72);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); transition: opacity .6s ease, visibility .6s; }
+  .screen.off { opacity: 0; visibility: hidden; pointer-events: none; }
+  .card { max-width: 34rem; text-align: center; }
+  .kicker { font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--fire); margin: 0 0 18px; }
+  h1, h2 { font-weight: 600; text-transform: uppercase; letter-spacing: -.02em; line-height: .9; margin: 0 0 22px; text-wrap: balance; }
+  h1 { font-size: clamp(56px, 14vw, 132px); }
+  h2 { font-size: clamp(48px, 12vw, 104px); }
+  .lede { color: #c3ccc6; font-size: clamp(16px, 2.2vw, 19px); margin: 0 auto 30px; max-width: 28rem; text-wrap: pretty; }
+  .rules { list-style: none; padding: 0; margin: 0 auto 34px; display: grid; gap: 10px; max-width: 26rem; text-align: left; }
+  .rules li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; color: #b5beb8; font-size: 15px; }
+  .rules li span { font-family: "Geist Mono", monospace; color: var(--fire); font-size: 12px; padding-top: 3px; }
+  .go { display: inline-flex; align-items: center; gap: 14px; font: 600 15px/1 "Geist", sans-serif; letter-spacing: .04em;
+    color: #04130a; background: var(--fire); border: 0; border-radius: 999px; padding: 8px 8px 8px 24px; cursor: pointer;
+    box-shadow: 0 0 0 0 rgba(77,255,140,.5), 0 10px 40px -10px rgba(77,255,140,.6); transition: transform .2s, box-shadow .3s; }
+  .go i { width: 38px; height: 38px; border-radius: 50%; background: #04130a; color: var(--fire); display: grid; place-items: center; font-style: normal; font-size: 18px; }
+  .go:hover { transform: translateY(-1px); box-shadow: 0 0 0 6px rgba(77,255,140,.12), 0 14px 50px -10px rgba(77,255,140,.7); }
+  .go:active { transform: scale(.98); }
+  .result { font-family: "Geist Mono", monospace; font-size: clamp(34px, 8vw, 60px); color: var(--fire); margin: 0 0 6px; font-variant-numeric: tabular-nums; }
+  .sub { color: var(--dim); margin: 0 0 30px; font-size: 15px; }
+  .line { color: #c3ccc6; margin: 0 auto 30px; max-width: 26rem; font-size: 17px; }
+
+  footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; text-align: center; padding: 0 16px max(14px, env(safe-area-inset-bottom));
+    font-size: 11px; letter-spacing: .08em; color: #5d6762; pointer-events: none; }
+  .ghost { white-space: nowrap; }
+  @media (max-width: 520px) { .sub-mark { display: none; } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) { .grain { animation: none; } .screen { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="The clock. Hold anywhere to push it back."></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="mark"><b>Zero Hour</b><span class="sub-mark"> &nbsp;· a game concept</span></div>
+  <button class="ghost" id="snd" aria-pressed="true">Sound on</button>
+</header>
+
+<p class="hint" id="hint" hidden>Hold anywhere, or hold Space</p>
+
+<section class="screen" id="intro" aria-labelledby="t1">
+  <div class="card">
+    <p class="kicker">00:00:00 · The last minute</p>
+    <h1 id="t1">Zero Hour.</h1>
+    <p class="lede">Something is coming, and the clock is running down to it. You can't stop it. You can only hold it back.</p>
+    <ul class="rules">
+      <li><span>01</span>Hold anywhere, or hold Space, to push the clock back.</li>
+      <li><span>02</span>Holding builds heat. Let go before you burn out, or you lose your grip.</li>
+      <li><span>03</span>When the ring flares, a surge is coming. Save something for it.</li>
+    </ul>
+    <button class="go" id="start">Hold the line <i aria-hidden="true">→</i></button>
+  </div>
+</section>
+
+<section class="screen off" id="end" aria-labelledby="t2" aria-live="polite">
+  <div class="card">
+    <p class="kicker">00:00:00</p>
+    <h2 id="t2">Midnight.</h2>
+    <p class="result" id="held">0:00.0</p>
+    <p class="sub" id="best">Your best: 0:00.0</p>
+    <p class="line" id="verdict"></p>
+    <button class="go" id="again">Again <i aria-hidden="true">↻</i></button>
+  </div>
+</section>
+
+<p class="sr" id="live" aria-live="assertive"></p>
+
+<footer>Game concept by Oceanalt · Original work · Not affiliated with any film, studio or brand</footer>
+
+<script>
+(() => {
+  const cv = document.getElementById('c'), cx = cv.getContext('2d');
+  const intro = document.getElementById('intro'), end = document.getElementById('end');
+  const hint = document.getElementById('hint'), live = document.getElementById('live');
+  const sndBtn = document.getElementById('snd');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W = 0, H = 0, DPR = 1;
+  function size() {
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    W = innerWidth; H = innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  addEventListener('resize', size); size();
+
+  // ---------- tuning ----------
+  const START = .22;            // where the clock starts (fraction of the ring)
+  const PUSH = .30;             // how fast holding pushes it back, per second
+  const HEAT_UP = .38, HEAT_DOWN = .28, UNLOCK = .35;
+  const creep = t => Math.min(.145, .03 + .0016 * t);
+
+  // ---------- state ----------
+  let state = 'intro';          // intro | play | end
+  let d = START, t = 0, heat = 0, locked = false, holding = false;
+  let surge = 0, warn = 0, nextSurge = 10, surges = 0;
+  let shake = 0, pulseT = 0, flash = 0, lastMsg = '';
+  const parts = [], rings = [];
+  let best = 0;
+  try { best = +localStorage.getItem('zero-hour-best') || 0; } catch (e) {}
+
+  // ---------- sound (made in the browser, no files) ----------
+  let ac = null, drone, droneGain, holdOsc, holdGain, master, soundOn = true;
+  function audioInit() {
+    if (ac) return;
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      master = ac.createGain(); master.gain.value = soundOn ? .9 : 0; master.connect(ac.destination);
+      const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220; lp.connect(master);
+      drone = ac.createOscillator(); drone.type = 'sawtooth'; drone.frequency.value = 41;
+      const d2 = ac.createOscillator(); d2.type = 'sawtooth'; d2.frequency.value = 41.6;
+      droneGain = ac.createGain(); droneGain.gain.value = 0;
+      drone.connect(droneGain); d2.connect(droneGain); droneGain.connect(lp);
+      drone.start(); d2.start();
+      holdOsc = ac.createOscillator(); holdOsc.type = 'sine'; holdOsc.frequency.value = 196;
+      holdGain = ac.createGain(); holdGain.gain.value = 0; holdOsc.connect(holdGain); holdGain.connect(master); holdOsc.start();
+    } catch (e) { ac = null; }
+  }
+  function boom(vol = .5, len = 1.4) {
+    if (!ac || !soundOn) return;
+    const n = ac.sampleRate * len, b = ac.createBuffer(1, n, ac.sampleRate), ch = b.getChannelData(0);
+    for (let i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const s = ac.createBufferSource(); s.buffer = b;
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 160;
+    const g = ac.createGain(); g.gain.value = vol;
+    s.connect(f); f.connect(g); g.connect(master); s.start();
+  }
+  function tick() {
+    if (!ac || !soundOn) return;
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.value = 1800;
+    g.gain.setValueAtTime(.035, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .05);
+    o.connect(g); g.connect(master); o.start(); o.stop(ac.currentTime + .06);
+  }
+  sndBtn.addEventListener('click', () => {
+    soundOn = !soundOn;
+    sndBtn.textContent = soundOn ? 'Sound on' : 'Sound off';
+    sndBtn.setAttribute('aria-pressed', soundOn);
+    if (master) master.gain.setTargetAtTime(soundOn ? .9 : 0, ac.currentTime, .05);
+  });
+
+  // ---------- input ----------
+  const down = e => { if (state !== 'play') return; if (e.target.closest && e.target.closest('button')) return; e.preventDefault(); holding = true; };
+  const up = () => { holding = false; };
+  cv.addEventListener('pointerdown', down);
+  addEventListener('pointerup', up); addEventListener('pointercancel', up); addEventListener('blur', up);
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  addEventListener('keydown', e => {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      if (state === 'play') { e.preventDefault(); holding = true; }
+    }
+    if (e.code === 'Escape' && state === 'play') up();
+  });
+  addEventListener('keyup', e => { if (e.code === 'Space' || e.code === 'Enter') holding = false; });
+
+  function begin() {
+    audioInit(); if (ac && ac.state === 'suspended') ac.resume();
+    d = START; t = 0; heat = 0; locked = false; holding = false;
+    surge = 0; warn = 0; nextSurge = 9 + Math.random() * 3; surges = 0;
+    parts.length = 0; rings.length = 0; flash = 0; lastMsg = '';
+    intro.classList.add('off'); end.classList.add('off');
+    hint.hidden = false; setTimeout(() => { hint.hidden = true; }, 4200);
+    state = 'play'; cv.focus && cv.focus();
+  }
+  document.getElementById('start').addEventListener('click', begin);
+  document.getElementById('again').addEventListener('click', begin);
+
+  const fmt = s => { const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (r < 10 ? '0' : '') + r.toFixed(1); };
+
+  function finish() {
+    state = 'end'; holding = false;
+    boom(.9, 2.6); shake = reduce ? 0 : 26; flash = 1;
+    const isBest = t > best; if (isBest) { best = t; try { localStorage.setItem('zero-hour-best', String(best)); } catch (e) {} }
+    document.getElementById('held').textContent = fmt(t);
+    document.getElementById('best').textContent = isBest ? 'Your best yet.' : 'Your best: ' + fmt(best);
+    const v = t < 20 ? 'It came quickly. Let go sooner, and hold in shorter bursts.'
+      : t < 45 ? 'You bought the world ' + Math.round(t) + ' seconds. Save your heat for the surges.'
+      : t < 75 ? 'Most people don’t see a minute. You held through ' + surges + (surges === 1 ? ' surge.' : ' surges.')
+      : 'Nobody holds it forever. You came close.';
+    document.getElementById('verdict').textContent = v;
+    setTimeout(() => { end.classList.remove('off'); document.getElementById('again').focus(); }, reduce ? 300 : 1400);
+    live.textContent = 'Midnight. You held it for ' + fmt(t) + '.';
+  }
+
+  // ---------- update ----------
+  function update(dt) {
+    if (state !== 'play') return;
+    t += dt;
+
+    // surges: a warning flare, then a few seconds of fast creep
+    if (surge <= 0 && warn <= 0 && t >= nextSurge) { warn = 1.6; boom(.35, 1.2); }
+    if (warn > 0) { warn -= dt; if (warn <= 0) { surge = 2.6 + Math.min(1.6, t / 60); surges++; boom(.7, 1.8); shake = reduce ? 0 : 10; } }
+    if (surge > 0) { surge -= dt; if (surge <= 0) nextSurge = t + 8 + Math.random() * 5 - Math.min(3, t / 40); }
+
+    let rate = creep(t) * (surge > 0 ? 3 : 1) * (1 + .15 * Math.sin(t * 1.7));
+    const active = holding && !locked;
+    if (active) {
+      rate -= PUSH;
+      heat += HEAT_UP * dt;
+      pulseT -= dt;
+      if (pulseT <= 0) { pulseT = .22; if (!reduce) rings.push({ r: 0, a: 1 }); }
+      if (heat >= 1) { heat = 1; locked = true; boom(.4, .6); shake = reduce ? 0 : 6; }
+    } else {
+      heat = Math.max(0, heat - HEAT_DOWN * dt);
+      if (locked && heat <= UNLOCK) locked = false;
+    }
+    const prev = d;
+    d = Math.max(0, d + rate * dt);
+    if (Math.floor(prev * 60) !== Math.floor(d * 60)) tick();
+    if (d >= 1) { d = 1; finish(); }
+
+    // embers from the head of the arc
+    const n = reduce ? .3 : (1.5 + d * 4 + (surge > 0 ? 5 : 0));
+    for (let i = 0; i < n; i++) if (Math.random() < n / Math.ceil(n)) {
+      const a = -Math.PI / 2 + d * Math.PI * 2 - Math.random() * .5 * Math.min(1, d * 3);
+      parts.push({ a, rr: 1 + (Math.random() - .5) * .06, vr: .02 + Math.random() * .05, va: (Math.random() - .5) * .3, life: 1, s: 1 + Math.random() * 2.2 });
+    }
+
+    // sound follows the danger
+    if (ac) {
+      droneGain.gain.setTargetAtTime(.05 + d * .22 + (surge > 0 ? .12 : 0), ac.currentTime, .1);
+      drone.frequency.setTargetAtTime(38 + d * 14, ac.currentTime, .2);
+      holdGain.gain.setTargetAtTime(active ? .05 : 0, ac.currentTime, .04);
+      holdOsc.frequency.setTargetAtTime(196 + heat * 196, ac.currentTime, .05);
+    }
+
+    // a few words, as it gets closer
+    const msg = locked ? 'Too hot. Let go.' : warn > 0 ? 'Surge coming.' : surge > 0 ? 'Hold.' : d > .86 ? 'Seconds left.' : heat > .75 && holding ? 'Easy. Let go soon.' : '';
+    if (msg && msg !== lastMsg) live.textContent = msg;
+    lastMsg = msg;
+  }
+
+  // ---------- draw ----------
+  function draw(now) {
+    const R = Math.min(W, H) * (W < 600 ? .36 : .3);
+    let ox = 0, oy = 0;
+    if (shake > 0) { ox = (Math.random() - .5) * shake; oy = (Math.random() - .5) * shake; shake *= .9; if (shake < .3) shake = 0; }
+    const CX = W / 2 + ox, CY = H * .5 + oy;
+
+    // sky: dark iron, with green fire low on the horizon that rises with the clock
+    cx.fillStyle = '#07090a'; cx.fillRect(0, 0, W, H);
+    const glow = cx.createRadialGradient(W / 2, H * 1.15, 0, W / 2, H * 1.15, H * (.7 + d * .5));
+    glow.addColorStop(0, `rgba(40,200,100,${.18 + d * .32})`); glow.addColorStop(.5, `rgba(14,90,45,${.08 + d * .12})`); glow.addColorStop(1, 'rgba(7,9,10,0)');
+    cx.fillStyle = glow; cx.fillRect(0, 0, W, H);
+    const v = cx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .8);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.65)');
+    cx.fillStyle = v; cx.fillRect(0, 0, W, H);
+
+    const top = -Math.PI / 2, head = top + d * Math.PI * 2;
+    const warnPulse = warn > 0 ? .5 + .5 * Math.sin(now / 70) : 0;
+
+    // iron dial
+    const dial = cx.createRadialGradient(CX - R * .3, CY - R * .4, R * .1, CX, CY, R * 1.25);
+    dial.addColorStop(0, '#1d2326'); dial.addColorStop(.7, '#101416'); dial.addColorStop(1, '#0a0d0e');
+    cx.beginPath(); cx.arc(CX, CY, R * 1.18, 0, Math.PI * 2); cx.fillStyle = dial; cx.fill();
+    cx.lineWidth = 2; cx.strokeStyle = 'rgba(120,135,130,.25)'; cx.stroke();
+    // rivets
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * Math.PI * 2 + Math.PI / 12;
+      cx.beginPath(); cx.arc(CX + Math.cos(a) * R * 1.1, CY + Math.sin(a) * R * 1.1, Math.max(1.5, R * .012), 0, Math.PI * 2);
+      cx.fillStyle = '#3a4346'; cx.fill();
+    }
+    // track
+    cx.beginPath(); cx.arc(CX, CY, R, 0, Math.PI * 2);
+    cx.lineWidth = R * .11; cx.strokeStyle = '#161b1d'; cx.stroke();
+    // ticks
+    for (let i = 0; i < 60; i++) {
+      const a = top + i / 60 * Math.PI * 2, big = i % 5 === 0, lit = i / 60 < d;
+      const r1 = R * (big ? .8 : .84), r2 = R * .88;
+      cx.beginPath(); cx.moveTo(CX + Math.cos(a) * r1, CY + Math.sin(a) * r1); cx.lineTo(CX + Math.cos(a) * r2, CY + Math.sin(a) * r2);
+      cx.lineWidth = big ? 3 : 1.4; cx.strokeStyle = lit ? `rgba(77,255,140,${big ? .95 : .7})` : (big ? '#5b6568' : '#2f373a'); cx.stroke();
+    }
+    // midnight marker
+    cx.beginPath(); cx.moveTo(CX, CY - R * 1.02); cx.lineTo(CX - R * .045, CY - R * 1.14); cx.lineTo(CX + R * .045, CY - R * 1.14); cx.closePath();
+    cx.fillStyle = d > .8 ? `rgba(255,${120 - d * 80},80,${.7 + .3 * Math.sin(now / 90)})` : '#8a9690'; cx.fill();
+
+    // the fire arc, drawn in soft layers for the glow
+    const hot = surge > 0 ? 1 : 0;
+    const layers = [[R * .34, .05], [R * .22, .09], [R * .14, .16], [R * .08, .5], [R * .035, 1]];
+    for (const [w, a] of layers) {
+      cx.beginPath(); cx.arc(CX, CY, R, top, head);
+      cx.lineWidth = w * (1 + warnPulse * .4 + hot * .25); cx.lineCap = 'round';
+      cx.strokeStyle = w < R * .05 ? `rgba(220,255,230,${a})` : `rgba(77,255,140,${a * (1 + warnPulse + hot * .6)})`;
+      cx.stroke();
+    }
+    // whole ring flares before a surge
+    if (warnPulse) { cx.beginPath(); cx.arc(CX, CY, R, 0, Math.PI * 2); cx.lineWidth = R * .12; cx.strokeStyle = `rgba(77,255,140,${warnPulse * .12})`; cx.stroke(); }
+
+    // the hand: only its outer end shows, the centre is a dark well for the readout
+    cx.beginPath(); cx.moveTo(CX + Math.cos(head) * R * .6, CY + Math.sin(head) * R * .6); cx.lineTo(CX + Math.cos(head) * R * .78, CY + Math.sin(head) * R * .78);
+    cx.lineWidth = Math.max(2.5, R * .022); cx.lineCap = 'round'; cx.strokeStyle = '#c9d2cc'; cx.stroke();
+    const well = cx.createRadialGradient(CX, CY - R * .2, 0, CX, CY, R * .6);
+    well.addColorStop(0, '#11171a'); well.addColorStop(1, '#090c0d');
+    cx.beginPath(); cx.arc(CX, CY, R * .58, 0, Math.PI * 2); cx.fillStyle = well; cx.fill();
+    cx.lineWidth = 1; cx.strokeStyle = 'rgba(120,135,130,.18)'; cx.stroke();
+
+    // embers
+    cx.globalCompositeOperation = 'lighter';
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.rr += p.vr * .016 * (holding && !locked ? -1.5 : 1) + .003; p.a += p.va * .016; p.life -= .016 * (.8 + Math.random() * .4);
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      const x = CX + Math.cos(p.a) * R * p.rr, y = CY + Math.sin(p.a) * R * p.rr - (1 - p.life) * R * .35;
+      cx.beginPath(); cx.arc(x, y, p.s * p.life + .4, 0, Math.PI * 2);
+      cx.fillStyle = `rgba(${p.life > .6 ? 200 : 77},255,${p.life > .6 ? 210 : 140},${p.life * .8})`; cx.fill();
+    }
+    // the push: cold rings going out from the centre
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const g = rings[i]; g.r += .028; g.a -= .03;
+      if (g.a <= 0) { rings.splice(i, 1); continue; }
+      cx.beginPath(); cx.arc(CX, CY, R * (.6 + g.r * .6), 0, Math.PI * 2);
+      cx.lineWidth = 2 + 6 * g.a; cx.strokeStyle = `rgba(207,233,255,${g.a * .35})`; cx.stroke();
+    }
+    cx.globalCompositeOperation = 'source-over';
+
+    // centre readout: time held, and the heat bar
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    const big = Math.max(26, R * .2);
+    cx.font = `500 ${big}px "Geist Mono", monospace`;
+    cx.fillStyle = '#e9eeea'; cx.fillText(fmt(t), CX, CY + R * .02);
+    cx.font = `600 ${Math.max(10, R * .045)}px "Geist", sans-serif`;
+    cx.fillStyle = '#8a9690';
+    const label = locked ? 'TOO HOT · LET GO' : warn > 0 ? 'SURGE COMING' : surge > 0 ? 'SURGE' : 'HELD';
+    cx.fillStyle = locked ? '#ffb347' : (warn > 0 || surge > 0) ? '#4dff8c' : '#8a9690';
+    cx.fillText(label.split('').join(' '), CX, CY + R * .48);
+    const bw = R * .56, bh = Math.max(4, R * .022), bx = CX - bw / 2, by = CY - R * .26;
+    cx.fillStyle = '#1c2224'; cx.fillRect(bx, by, bw, bh);
+    const hc = locked ? '#ffb347' : heat > .75 ? `rgb(255,${200 - (heat - .75) * 300},90)` : '#cfe9ff';
+    cx.fillStyle = hc; cx.fillRect(bx, by, bw * heat, bh);
+    cx.font = `600 ${Math.max(10, R * .038)}px "Geist", sans-serif`; cx.fillStyle = '#7d8983';
+    cx.fillText('H E A T', CX, by - bh * 2.4);
+
+    // final flash
+    if (flash > 0) { cx.fillStyle = `rgba(150,255,190,${flash * .55})`; cx.fillRect(0, 0, W, H); flash -= .02; }
+  }
+
+  // idle intro: the clock creeps on its own behind the title
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (state === 'intro') { d = START + .04 * Math.sin(now / 2400); }
+    update(dt);
+    if (state === 'end' && ac) { droneGain.gain.setTargetAtTime(0, ac.currentTime, .6); holdGain.gain.setTargetAtTime(0, ac.currentTime, .05); }
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GenZscout identity · Logo, motion, colour, type and icons (concept)</title>
+<meta name="description" content="The new GenZscout identity: a one-line logo that animates, a custom icon set, colour and type. A concept redesign by Oceanalt, not commissioned by GenZscout." />
+<meta name="theme-color" content="#fafaf7" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../gz.css" />
+<style>
+  section { padding: clamp(72px, 10vw, 130px) 0; }
+  .h2 { font-size: clamp(38px, 5vw, 68px); line-height: .95; letter-spacing: -.04em; font-weight: 700; font-variation-settings: "wdth" 82; margin: 0 0 18px; max-width: 16ch; text-wrap: balance; }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 38rem; margin: 0; text-wrap: pretty; }
+  .split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 36px; } }
+
+  /* hero */
+  .hero { min-height: calc(100svh - 110px); display: grid; place-items: center; text-align: center; padding: 40px 16px 72px; position: relative; }
+  .big { display: inline-flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); color: var(--ink); }
+  .big .gz-mark { width: clamp(96px, 17vw, 210px); height: auto; aspect-ratio: 1; }
+  .big .gz-word { font-size: clamp(56px, 11vw, 150px); }
+  .hero .sub { margin: 36px auto 26px; font-size: clamp(17px, 1.8vw, 21px); color: var(--ink-2); max-width: 36rem; }
+  .hero .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .btn-soft { background: var(--mist); color: var(--ink); }
+  .btn-soft:hover { background: var(--blue); color: #fff; }
+
+  /* idea / construction */
+  .grid-card { background: #fff; border-radius: var(--r-lg); padding: clamp(18px, 3vw, 36px); box-shadow: inset 0 0 0 1px var(--line); }
+  .grid-card svg { width: 100%; height: auto; }
+  .notes { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .notes li { display: grid; grid-template-columns: 22px 1fr; gap: 12px; color: var(--ink-2); }
+  .notes li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--marigold); margin-top: 8px; }
+  .notes b { color: var(--ink); font-weight: 600; }
+
+  /* motion */
+  .motion { background: var(--ink); color: #fff; border-radius: var(--r-lg); margin: 0 16px; }
+  .motion .lede { color: #b8bccb; }
+  .stage { background: var(--blue); border-radius: var(--r-lg); aspect-ratio: 16 / 10; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .stage .gz-mark { width: 38%; height: auto; color: #fff; }
+  .stage .ping { opacity: 0; }
+  .stage .label { position: absolute; left: 20px; bottom: 16px; font-size: 15px; font-weight: 500; color: #dfe4ff; }
+  .scrub { display: flex; gap: 14px; align-items: center; margin-top: 18px; }
+  .scrub input { flex: 1; accent-color: var(--marigold); }
+  .scrub .btn { padding: 12px 18px; font-size: 15px; }
+  .beats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 28px; list-style: none; padding: 0; }
+  .beats li { background: #1d2030; border-radius: var(--r-md); padding: 16px; font-size: 15px; color: #b8bccb; transition: background .3s, color .3s; }
+  .beats li b { display: block; color: #fff; font-weight: 600; margin-bottom: 2px; }
+  .beats li.on { background: #fff; color: var(--ink-2); } .beats li.on b { color: var(--ink); }
+  @media (max-width: 700px) { .beats { grid-template-columns: 1fr 1fr; } }
+
+  /* lockups */
+  .locks { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 48px; }
+  .lock { border-radius: var(--r-lg); min-height: 240px; display: grid; place-items: center; position: relative; grid-column: span 2; }
+  .lock .gz-logo { transform: scale(1.35); }
+  .lock small { position: absolute; left: 18px; bottom: 14px; font-size: 13px; opacity: .7; }
+  .lock.paper { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .lock.ink { background: var(--ink); color: #fff; }
+  .lock.blue { background: var(--blue); color: #fff; }
+  .lock.mari { background: var(--marigold); color: var(--ink); } .lock.mari .dot { fill: #fff; } .lock.mari .ping { stroke: #fff; }
+  .lock.app, .lock.fav { background: var(--mist); }
+  .appicon { width: 120px; height: 120px; border-radius: 30px; background: var(--blue); display: grid; place-items: center; box-shadow: 0 24px 40px -18px rgba(31,51,196,.7); }
+  .appicon .gz-mark { width: 74px; height: 74px; color: #fff; }
+  .favs { display: flex; gap: 26px; align-items: end; }
+  .favs img { image-rendering: auto; }
+  .favs span { display: grid; gap: 8px; justify-items: center; font-size: 12px; color: var(--ink-2); }
+  @media (max-width: 900px) { .locks { grid-template-columns: 1fr 1fr; } .lock, .lock.app, .lock.fav { grid-column: span 1; min-height: 180px; } .lock .gz-logo { transform: scale(1.05); } }
+  @media (max-width: 520px) { .locks { grid-template-columns: 1fr; } }
+
+  /* colour */
+  .swatches { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr 1fr; gap: 12px; margin-top: 48px; }
+  .sw { border-radius: var(--r-lg); min-height: 280px; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; border: 0; text-align: left; font: inherit; cursor: pointer; position: relative; transition: transform .5s var(--ease); }
+  .sw:hover { transform: translateY(-6px); }
+  .sw b { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+  .sw span { font-size: 14px; opacity: .75; }
+  .sw .copied { position: absolute; top: 18px; right: 18px; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--ink); opacity: 0; transform: translateY(-4px); transition: .3s var(--ease); }
+  .sw.done .copied { opacity: 1; transform: none; }
+  @media (max-width: 900px) { .swatches { grid-template-columns: 1fr 1fr; } .sw { min-height: 160px; } .sw:first-child { grid-column: span 2; } }
+
+  /* type */
+  .spec { background: #fff; border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--line); padding: clamp(22px, 4vw, 48px); margin-top: 48px; overflow: hidden; }
+  .spec .sample { font-size: clamp(54px, 10vw, 150px); line-height: .9; letter-spacing: -.045em; font-weight: 700; margin: 0 0 30px; outline: none; transition: font-variation-settings .2s; word-break: break-word; }
+  .ctrl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
+  .ctrl label { display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+  .ctrl input { accent-color: var(--blue); width: 100%; }
+  .scale { display: grid; gap: 14px; margin-top: 40px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .scale div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: baseline; }
+  .scale small { color: var(--ink-2); font-size: 13px; }
+  @media (max-width: 640px) { .ctrl { grid-template-columns: 1fr; } .scale div { grid-template-columns: 1fr; gap: 2px; } }
+
+  /* icons */
+  .ibar { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; margin-top: 40px; }
+  .ibar label { display: flex; gap: 12px; align-items: center; font-size: 15px; color: var(--ink-2); }
+  .ibar input { accent-color: var(--blue); width: 160px; }
+  .igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 26px; }
+  .ic { background: #fff; box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-md); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; cursor: default; transition: background .3s, color .3s, box-shadow .3s, transform .5s var(--ease); }
+  .ic .gzi { width: 44px; height: 44px; color: var(--ink); stroke-width: var(--sw, 1.75); transition: color .3s; }
+  .ic small { font-size: 13px; color: var(--ink-2); transition: color .3s; }
+  .ic:hover { background: var(--blue); box-shadow: none; transform: translateY(-4px); }
+  .ic:hover .gzi { color: #fff; } .ic:hover .gzi .m { fill: var(--marigold); } .ic:hover small { color: #dfe4ff; }
+  .rules2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+  .rules2 div { background: var(--mist); border-radius: var(--r-md); padding: 20px; font-size: 15px; color: var(--ink-2); }
+  .rules2 b { display: block; color: var(--ink); margin-bottom: 4px; font-size: 17px; }
+  @media (max-width: 760px) { .rules2 { grid-template-columns: 1fr; } .igrid { grid-template-columns: repeat(3, 1fr); } .ic .gzi { width: 34px; height: 34px; } }
+
+  .concept { background: var(--marigold); color: var(--ink); font-size: 14px; text-align: center; padding: 9px 16px; font-weight: 500; }
+  .concept a { font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept">Concept redesign by Oceanalt, not commissioned by GenZscout. <a href="../">See the new site</a></div>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="gz-logo gz-anim" href="../" aria-label="GenZscout site">
+      <svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" pathLength="1" d="M11 13.5h25L13 34.5h16.5"/><circle class="ping" cx="36.5" cy="34.5" r="3.6"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg>
+      <span class="gz-word">genzscout</span>
+    </a>
+    <ul>
+      <li><a href="#idea">Logo</a></li>
+      <li><a href="#motion">Motion</a></li>
+      <li><a href="#colour">Colour</a></li>
+      <li><a href="#type">Type</a></li>
+      <li><a href="#icons">Icons</a></li>
+    </ul>
+    <a class="btn btn-ink" href="../">See the site</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div>
+    <div class="big gz-anim" id="big">
+      <svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" pathLength="1" d="M11 13.5h25L13 34.5h16.5"/><circle class="ping" cx="36.5" cy="34.5" r="3.6"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg>
+      <span class="gz-word">genzscout</span>
+    </div>
+    <h1 class="sub">One line, one dot. A new identity for GenZscout: the logo, how it moves, the colours, the type and the icons.</h1>
+    <div class="acts">
+      <button class="btn btn-ink" id="replay" type="button">Play it again</button>
+      <a class="btn btn-soft" href="#icons">Go to the icons</a>
+    </div>
+  </div>
+</header>
+
+<section id="idea" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">A Z is a path. The dot is who you find.</h2>
+      <p class="lede">A scout walks the field and stops at the right person. The mark draws that walk in one stroke, and the dot lands where it ends.</p>
+      <ul class="notes">
+        <li><span><b>One stroke.</b> The Z is a single line with round ends, the same weight as the wordmark.</span></li>
+        <li><span><b>A gap before the dot.</b> The line stops short. The space says "found", not "joined".</span></li>
+        <li><span><b>Lowercase.</b> The old G, gradient and script tagline are gone. The name does the work.</span></li>
+      </ul>
+    </div>
+    <div class="grid-card">
+      <svg viewBox="0 0 48 48" role="img" aria-label="The mark drawn on a 48 unit grid, with its stroke width and the dot marked">
+        <defs><pattern id="g" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="#e4e4de" stroke-width=".15"/></pattern></defs>
+        <rect width="48" height="48" fill="url(#g)"/>
+        <path d="M0 13.5h48M0 34.5h48M11 0v48M36 0v48" stroke="#2f4bff" stroke-width=".18" stroke-dasharray=".8 .8" opacity=".6"/>
+        <circle cx="36.5" cy="34.5" r="8" fill="none" stroke="#ffb000" stroke-width=".2" stroke-dasharray=".8 .8"/>
+        <path d="M11 13.5h25L13 34.5h16.5" fill="none" stroke="#14161f" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="36.5" cy="34.5" r="3.6" fill="#ffb000"/>
+        <g font-family="Bricolage Grotesque, sans-serif" font-size="1.7" fill="#4a4e5c">
+          <text x="12" y="9.6">Stroke 5.2</text>
+          <text x="31.4" y="44.8">Dot 1.4 × stroke</text>
+          <text x="20.6" y="39.4">Gap 1 stroke</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="motion" id="motion">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">It moves the way it reads.</h2>
+      <p class="lede">The line draws, the dot drops in, then it pings now and then, like a signal. Drag the slider to step through it.</p>
+      <ul class="beats" id="beats">
+        <li><b>Walk</b>The line draws</li>
+        <li><b>Land</b>The dot drops</li>
+        <li><b>Find</b>One ping</li>
+        <li><b>Rest</b>A ping every few seconds</li>
+      </ul>
+    </div>
+    <div>
+      <div class="stage">
+        <svg class="gz-mark" id="sm" viewBox="0 0 48 48" aria-hidden="true"><path class="z" pathLength="1" d="M11 13.5h25L13 34.5h16.5"/><circle class="ping" cx="36.5" cy="34.5" r="3.6"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg>
+        <span class="label" id="slabel">Walk</span>
+      </div>
+      <div class="scrub">
+        <button class="btn btn-white" id="play" type="button">Play</button>
+        <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Step through the logo animation" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="lockups">
+  <div class="wrap">
+    <h2 class="h2">On anything.</h2>
+    <p class="lede">The mark keeps its marigold dot everywhere except on marigold, where the dot turns white.</p>
+    <div class="locks">
+      <div class="lock paper"><span class="gz-logo"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></span><small>On paper</small></div>
+      <div class="lock ink"><span class="gz-logo"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></span><small>On ink</small></div>
+      <div class="lock blue"><span class="gz-logo"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></span><small>On scout blue</small></div>
+      <div class="lock mari"><span class="gz-logo"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></span><small>On marigold</small></div>
+      <div class="lock app"><div class="appicon"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg></div><small>App and social icon</small></div>
+      <div class="lock fav"><div class="favs"><span><img src="../favicon.svg" width="16" height="16" alt="Favicon at 16 pixels" />16</span><span><img src="../favicon.svg" width="32" height="32" alt="Favicon at 32 pixels" />32</span><span><img src="../favicon.svg" width="64" height="64" alt="Favicon at 64 pixels" />64</span></div><small>Browser tab</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="colour" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2">Blue to lead, marigold to find.</h2>
+    <p class="lede">One loud colour and one small one. Marigold is only ever the dot, a highlight or a button you're hovering on. Tap a colour to copy it.</p>
+    <div class="swatches">
+      <button class="sw" style="background:#2f4bff;color:#fff" data-hex="#2F4BFF" type="button"><span class="copied">Copied</span><b>Scout blue</b><span>#2F4BFF</span></button>
+      <button class="sw" style="background:#14161f;color:#fff" data-hex="#14161F" type="button"><span class="copied">Copied</span><b>Ink</b><span>#14161F</span></button>
+      <button class="sw" style="background:#ffb000;color:#14161f" data-hex="#FFB000" type="button"><span class="copied">Copied</span><b>Marigold</b><span>#FFB000</span></button>
+      <button class="sw" style="background:#eef0ff;color:#14161f" data-hex="#EEF0FF" type="button"><span class="copied">Copied</span><b>Mist</b><span>#EEF0FF</span></button>
+      <button class="sw" style="background:#fafaf7;color:#14161f;box-shadow:inset 0 0 0 1px #e4e4de" data-hex="#FAFAF7" type="button"><span class="copied">Copied</span><b>Paper</b><span>#FAFAF7</span></button>
+    </div>
+  </div>
+</section>
+
+<section id="type" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2">One typeface, many voices.</h2>
+    <p class="lede">Bricolage Grotesque, a free variable font. Squeezed and heavy for headlines, open and light for reading. Try it: type in the box.</p>
+    <div class="spec">
+      <p class="sample" id="sample" contenteditable="true" spellcheck="false" aria-label="Type to try the font">Right people, right time.</p>
+      <div class="ctrl">
+        <label>Width <input type="range" id="wdth" min="75" max="100" value="80" /></label>
+        <label>Weight <input type="range" id="wght" min="300" max="800" value="700" /></label>
+      </div>
+      <div class="scale">
+        <div><small>Headline, 700, narrow</small><span style="font-size:40px;font-weight:700;letter-spacing:-.04em;font-variation-settings:'wdth' 80;line-height:1">Hire for keeps.</span></div>
+        <div><small>Title, 600</small><span style="font-size:26px;font-weight:600;letter-spacing:-.02em">Recruitment process outsourcing</span></div>
+        <div><small>Body, 400</small><span style="font-size:17px;color:#4a4e5c">We find, screen and place people you plan to keep, from first jobs to the leadership team.</span></div>
+        <div><small>Small, 500</small><span style="font-size:14px;font-weight:500">Shortlisted for interview</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="icons" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="h2">Twenty-four icons, drawn for GenZscout.</h2>
+    <p class="lede">The old site used a stock icon pack. These are drawn on the same 24 grid with the same round ends as the logo, and they draw themselves in. Hover one, or move the slider.</p>
+    <div class="ibar">
+      <label>Stroke <input type="range" id="sw" min="1.25" max="2.5" step=".05" value="1.75" /> <output id="swv">1.75</output></label>
+      <button class="btn btn-soft" id="drawall" type="button">Draw them all</button>
+    </div>
+    <div class="igrid draw" id="igrid"></div>
+    <div class="rules2">
+      <div><b>24 grid, 2 padding</b>Every icon fits a 20 unit live area.</div>
+      <div><b>Round ends and joins</b>The same as the Z in the logo.</div>
+      <div><b>One marigold dot, at most</b>Only where something is found or central.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="gz-logo" href="../" aria-label="GenZscout site"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></a>
+        <p style="max-width:22rem;margin:18px 0 0">The identity, in one page.</p>
+      </div>
+      <div><h3>This page</h3><ul><li><a href="#idea">Logo</a></li><li><a href="#motion">Motion</a></li><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#icons">Icons</a></li></ul></div>
+      <div><h3>The site</h3><ul><li><a href="../">Homepage</a></li><li><a href="../#services">Services</a></li><li><a href="../#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="note"><span>Logo, icons and layouts by Oceanalt. Bricolage Grotesque is by Mathieu Triay, under the SIL Open Font License.</span><span>Concept redesign. Not commissioned by GenZscout.</span></div>
+  </div>
+</footer>
+
+<script src="../icons.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+  // replay the big logo
+  const big = document.getElementById('big');
+  document.getElementById('replay').addEventListener('click', () => { big.classList.remove('gz-anim'); void big.offsetWidth; big.classList.add('gz-anim'); });
+
+  // motion scrubber: 0-400 walk, 400-600 land, 600-850 find, 850-1000 rest
+  const sm = document.getElementById('sm'), z = sm.querySelector('.z'), dot = sm.querySelector('.dot'), ping = sm.querySelector('.ping');
+  const scrub = document.getElementById('scrub'), label = document.getElementById('slabel'), beats = [...document.querySelectorAll('#beats li')];
+  const ease = t => 1 - Math.pow(1 - t, 3), back = t => { const c = 2.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const clamp = v => Math.max(0, Math.min(1, v));
+  function setT(v) {
+    const w = clamp(v / 400), l = clamp((v - 400) / 200), f = clamp((v - 600) / 250), r = clamp((v - 850) / 150);
+    z.style.strokeDashoffset = 1 - ease(w);
+    const s = l > 0 ? back(l) : 0;
+    dot.style.transform = `translateY(${(1 - Math.min(1, l * 1.4)) * -14}px) scale(${s})`;
+    const pf = f > 0 && f < 1 ? f : (r > 0 ? (r * 1.5) % 1 : 0);
+    ping.style.opacity = pf ? (1 - pf) * .9 : 0; ping.style.transform = `scale(${1 + pf * 2.4})`;
+    const idx = v < 400 ? 0 : v < 600 ? 1 : v < 850 ? 2 : 3;
+    beats.forEach((b, i) => b.classList.toggle('on', i === idx));
+    label.textContent = beats[idx].querySelector('b').textContent;
+  }
+  scrub.addEventListener('input', () => { stop(); setT(+scrub.value); });
+  let raf = 0, t0 = 0;
+  function stop() { cancelAnimationFrame(raf); raf = 0; playBtn.textContent = 'Play'; }
+  const playBtn = document.getElementById('play');
+  playBtn.addEventListener('click', () => {
+    if (raf) return stop();
+    t0 = performance.now(); playBtn.textContent = 'Pause';
+    const tick = now => { const v = Math.min(1000, (now - t0) / 2.6); scrub.value = v; setT(v); if (v < 1000) raf = requestAnimationFrame(tick); else stop(); };
+    raf = requestAnimationFrame(tick);
+  });
+  setT(1000);
+  // play once when it scrolls into view
+  if (!reduce) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { playBtn.click(); o.disconnect(); } }), { threshold: .5 }).observe(document.querySelector('.stage'));
+
+  // colours: copy on tap
+  document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.hex); } catch (e) {}
+    b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1400);
+  }));
+
+  // type tester
+  const sample = document.getElementById('sample'), wd = document.getElementById('wdth'), wg = document.getElementById('wght');
+  const setType = () => { sample.style.fontVariationSettings = `"wdth" ${wd.value}`; sample.style.fontWeight = wg.value; };
+  wd.addEventListener('input', setType); wg.addEventListener('input', setType); setType();
+
+  // icon grid
+  const names = { 'executive-search': 'Executive search', 'rpo': 'RPO', 'talent-advisory': 'Advisory', 'leadership': 'Leadership', 'digital-transformation': 'Digital tools', 'recruitment': 'Recruitment', 'staffing': 'Staffing', 'ai': 'AI', 'ml': 'Machine learning', 'data': 'Data', 'bfsi': 'Banking', 'telecom': 'Telecom', 'healthcare': 'Healthcare', 'automotive': 'Automotive', 'engineering': 'Engineering', 'digital': 'Digital', 'consulting': 'Consulting', 'chat': 'Message', 'mail': 'Email', 'phone': 'Call', 'pin': 'Office', 'globe': 'Abroad', 'arrow': 'Go', 'plus': 'More' };
+  const grid = document.getElementById('igrid');
+  grid.innerHTML = Object.keys(names).map(k => `<div class="ic redraw" tabindex="0">${gzIcon(k)}<small>${names[k]}</small></div>`).join('');
+  // stagger the draw-in, then clear the delays so hovering redraws at once
+  let clearT = 0;
+  const stagger = () => { clearTimeout(clearT); grid.querySelectorAll('.ic').forEach((c, i) => c.querySelectorAll('.gzi > *').forEach(p => p.style.animationDelay = (i * .04) + 's')); clearT = setTimeout(() => grid.querySelectorAll('.gzi > *').forEach(p => p.style.animationDelay = ''), 2400); };
+  stagger();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { stagger(); e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
+  io.observe(grid);
+  const swIn = document.getElementById('sw'), swv = document.getElementById('swv');
+  swIn.addEventListener('input', () => { grid.style.setProperty('--sw', swIn.value); swv.textContent = (+swIn.value).toFixed(2); });
+  document.getElementById('drawall').addEventListener('click', () => { grid.classList.remove('on'); void grid.offsetWidth; stagger(); grid.classList.add('on'); });
+})();
+</script>
+</body>
+</html>

@@ -255,7 +255,7 @@
 
 <section id="icons" style="padding-top:0">
   <div class="wrap">
-    <h2 class="h2">Twenty-four icons, drawn for GenZscout.</h2>
+    <h2 class="h2">Thirty-one icons, drawn for GenZscout.</h2>
     <p class="lede">The old site used a stock icon pack. These are drawn on the same 24 grid with the same round ends as the logo, and they draw themselves in. Hover one, or move the slider.</p>
     <div class="ibar">
       <label>Stroke <input type="range" id="sw" min="1.25" max="2.5" step=".05" value="1.75" /> <output id="swv">1.75</output></label>
@@ -338,7 +338,7 @@
   wd.addEventListener('input', setType); wg.addEventListener('input', setType); setType();
 
   // icon grid
-  const names = { 'executive-search': 'Executive search', 'rpo': 'RPO', 'talent-advisory': 'Advisory', 'leadership': 'Leadership', 'digital-transformation': 'Digital tools', 'recruitment': 'Recruitment', 'staffing': 'Staffing', 'ai': 'AI', 'ml': 'Machine learning', 'data': 'Data', 'bfsi': 'Banking', 'telecom': 'Telecom', 'healthcare': 'Healthcare', 'automotive': 'Automotive', 'engineering': 'Engineering', 'digital': 'Digital', 'consulting': 'Consulting', 'chat': 'Message', 'mail': 'Email', 'phone': 'Call', 'pin': 'Office', 'globe': 'Abroad', 'arrow': 'Go', 'plus': 'More' };
+  const names = { 'executive-search': 'Executive search', 'rpo': 'RPO', 'talent-advisory': 'Advisory', 'leadership': 'Leadership', 'digital-transformation': 'Digital tools', 'recruitment': 'Recruitment', 'staffing': 'Staffing', 'ai': 'AI', 'ml': 'Machine learning', 'data': 'Data', 'bfsi': 'Banking', 'telecom': 'Telecom', 'healthcare': 'Healthcare', 'automotive': 'Automotive', 'engineering': 'Engineering', 'digital': 'Digital', 'consulting': 'Consulting', 'retail': 'Retail', 'semiconductor': 'Semiconductor', 'products': 'Products', 'solutions': 'Solutions', 'analytics': 'Analytics', 'target': 'Goal', 'article': 'Article', 'chat': 'Message', 'mail': 'Email', 'phone': 'Call', 'pin': 'Office', 'globe': 'Abroad', 'arrow': 'Go', 'plus': 'More' };
   const grid = document.getElementById('igrid');
   grid.innerHTML = Object.keys(names).map(k => `<div class="ic redraw" tabindex="0">${gzIcon(k)}<small>${names[k]}</small></div>`).join('');
   // stagger the draw-in, then clear the delays so hovering redraws at once

@@ -150,6 +150,49 @@
   @media (max-width: 980px) { .cgrid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .cgrid { grid-template-columns: 1fr; } }
 
+  /* about */
+  .about { padding-bottom: 0; }
+  .statement { font-size: clamp(34px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -.04em; font-weight: 700; font-variation-settings: "wdth" 82; margin: 0 0 clamp(56px, 8vw, 96px); max-width: 20ch; text-wrap: balance; }
+  .statement .w { opacity: .14; transition: opacity .25s linear; }
+  .statement .w.lit { opacity: 1; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 20px; align-items: stretch; }
+  .about-grid article { background: var(--mist); border-radius: var(--r-lg); padding: clamp(26px, 3vw, 36px); }
+  .about-grid article .gzi { width: 40px; height: 40px; color: var(--blue); margin-bottom: 28px; }
+  .about-grid h3 { font-size: 26px; letter-spacing: -.03em; margin: 0 0 10px; }
+  .about-grid article p { margin: 0; color: var(--ink-2); }
+  .facts { background: var(--ink); color: #fff; border-radius: var(--r-lg); padding: clamp(26px, 3vw, 36px); display: grid; gap: 22px; align-content: space-between; }
+  .facts div { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 2px 4px; }
+  .facts b { font-size: clamp(52px, 6vw, 76px); font-weight: 700; letter-spacing: -.05em; line-height: .9; font-variant-numeric: tabular-nums; font-variation-settings: "wdth" 80; }
+  .facts div > span { font-size: 40px; font-weight: 700; color: var(--marigold); line-height: 1; }
+  .facts small { grid-column: 1 / -1; color: #b8bccb; font-size: 15px; }
+  .facts p { margin: 0; color: #8d91a0; font-size: 14px; border-top: 1px solid #2a2d3a; padding-top: 16px; }
+  @media (max-width: 980px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* reading */
+  .reading { padding-top: 0; }
+  .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .post { background: #fff; box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-lg); padding: 28px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; text-decoration: none; transition: background .35s, color .35s, box-shadow .35s, transform .6s var(--ease); }
+  .post .gzi { width: 36px; height: 36px; color: var(--blue); transition: color .3s; }
+  .post h3 { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.12; letter-spacing: -.03em; margin: 0; flex: 1; }
+  .post small { font-weight: 600; font-size: 15px; color: var(--blue); transition: color .3s; }
+  .post:hover { background: var(--blue); color: #fff; box-shadow: none; transform: translateY(-6px); }
+  .post:hover .gzi, .post:hover small { color: var(--marigold); }
+  @media (max-width: 900px) { .posts { grid-template-columns: 1fr; } .post { min-height: 0; } }
+
+  /* enquiry form */
+  .enq { margin-top: 12px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-lg); padding: clamp(24px, 4vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  .enq .enq-head, .enq .wide, .enq .err { grid-column: 1 / -1; }
+  .enq h3 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.03em; margin: 0 0 6px; }
+  .enq-head p { margin: 0 0 6px; color: var(--ink-2); }
+  .enq label { display: grid; gap: 8px; font-size: 15px; font-weight: 500; }
+  .enq input, .enq select, .enq textarea { font: inherit; font-size: 17px; color: var(--ink); background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; transition: border-color .25s, background .25s, box-shadow .25s; width: 100%; }
+  .enq textarea { resize: vertical; min-height: 120px; }
+  .enq input:focus, .enq select:focus, .enq textarea:focus { outline: none; border-color: var(--blue); background: #fff; box-shadow: 0 0 0 4px var(--mist); }
+  .enq .bad { border-color: #d6452b; }
+  .enq .err { margin: 0; color: #c23a22; font-size: 15px; min-height: 0; }
+  .enq-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+  @media (max-width: 640px) { .enq { grid-template-columns: 1fr; } .enq-acts .btn { width: 100%; justify-content: center; } }
+
   .concept { background: var(--marigold); color: var(--ink); font-size: 14px; text-align: center; padding: 9px 16px; font-weight: 500; }
   .concept a { font-weight: 600; }
 </style>
@@ -166,11 +209,12 @@
       <span class="gz-word">genzscout</span>
     </a>
     <ul>
+      <li><a href="#about" data-mi="target">About</a></li>
       <li><a href="#services" data-mi="staffing">Services</a></li>
       <li><a href="#domains" data-mi="data">Industries</a></li>
-      <li><a href="#how" data-mi="leadership">How we hire</a></li>
       <li><a href="#candidates" data-mi="recruitment">Find a job</a></li>
       <li><a href="#faq" data-mi="chat">FAQ</a></li>
+      <li><a href="#contact" data-mi="phone">Contact</a></li>
     </ul>
     <div class="nav-right">
     <a class="btn btn-ink" href="#contact">Hire with us</a>
@@ -195,6 +239,21 @@
   </div>
   <span class="field-note">Illustration. Roles shown are examples.</span>
 </header>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <p class="statement" id="statement">Connecting talent with opportunity, across industries. Driven by innovation, powered by people.</p>
+    <div class="about-grid">
+      <article class="reveal draw"><span data-icon="target"></span><h3>Our mission</h3><p>To give every client the highest level of service, with a team of seasoned recruiters who put the client first. Staffing that stands out for its quality, speed and impact.</p></article>
+      <article class="reveal draw"><span data-icon="leadership"></span><h3>Our goal</h3><p>The right talent at the right time, so our clients work better and grow steadily, with a team they can build on.</p></article>
+      <div class="facts reveal">
+        <div><b data-count="20">20</b><span>+</span><small>independent recruiters on the team</small></div>
+        <div><b data-count="1000">1,000</b><span>+</span><small>job seekers and employers helped</small></div>
+        <p>GenZscout Pvt. Ltd. hires across India and supports businesses with global workforce needs.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="ways">
   <div class="wrap">
@@ -232,15 +291,15 @@
         <div class="body"><p>Advice on the team you'll need next year, and how to hire it and keep it.</p></div></details>
       <details class="redraw"><summary><span class="ic" data-icon="leadership"></span><h3>Leadership hiring</h3><span class="pm" data-icon="plus"></span></summary>
         <div class="body"><p>Senior and executive hires, found and assessed by people who have hired for leadership roles before.</p></div></details>
-      <details class="redraw"><summary><span class="ic" data-icon="digital-transformation"></span><h3>Digital hiring tools</h3><span class="pm" data-icon="plus"></span></summary>
-        <div class="body"><p>We use technology to make hiring faster for you and clearer for candidates, so nobody waits wondering where they stand.</p></div></details>
+      <details class="redraw"><summary><span class="ic" data-icon="digital-transformation"></span><h3>Digital transformation</h3><span class="pm" data-icon="plus"></span></summary>
+        <div class="body"><p>We use technology to make hiring simpler and a better experience for candidates. It helps your organisation adapt, scale and keep up as the talent market changes, with hiring that is smarter, faster and more effective.</p></div></details>
     </div>
   </div>
 </section>
 
 <section class="domains" id="domains">
   <div class="wrap">
-    <h2 class="h2 reveal">Ten industries we hire for.</h2>
+    <h2 class="h2 reveal">Fifteen industries we hire for.</h2>
     <p class="lede reveal">From AI teams to factory floors. If yours isn't here, ask anyway.</p>
     <div class="dgrid draw" id="dgrid">
       <div class="dom" data-icon="ai"><h3>Artificial intelligence</h3></div>
@@ -253,6 +312,11 @@
       <div class="dom" data-icon="engineering"><h3>Engineering</h3></div>
       <div class="dom" data-icon="digital"><h3>Digital</h3></div>
       <div class="dom" data-icon="consulting"><h3>Consulting</h3></div>
+      <div class="dom" data-icon="retail"><h3>Retail</h3></div>
+      <div class="dom" data-icon="semiconductor"><h3>Semiconductor</h3></div>
+      <div class="dom" data-icon="products"><h3>Products</h3></div>
+      <div class="dom" data-icon="solutions"><h3>Technology and solutions</h3></div>
+      <div class="dom" data-icon="analytics"><h3>Analytics</h3></div>
     </div>
   </div>
   <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -293,6 +357,20 @@
   </div>
 </section>
 
+<section id="reading" class="reading">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2 class="h2 reveal">Worth a read.</h2>
+      <p class="lede reveal">Short guides from GenZscout on hiring and choosing an agency.</p>
+    </div>
+    <div class="posts">
+      <a class="post reveal redraw" href="https://genzscout.com/choosing-the-right-recruitment-and-staffing-agency-for-your-business-2/" target="_blank" rel="noopener"><span data-icon="article"></span><h3>Choosing the right recruitment and staffing agency for your business</h3><small>Read the article</small></a>
+      <a class="post reveal redraw" href="https://genzscout.com/top-10-advantages-of-recruitment-and-staffing-for-emerging-companies/" target="_blank" rel="noopener"><span data-icon="article"></span><h3>Ten advantages of recruitment and staffing for emerging companies</h3><small>Read the article</small></a>
+      <a class="post reveal redraw" href="https://genzscout.com/finding-the-right-recruitment-staffing-agency-for-your-business/" target="_blank" rel="noopener"><span data-icon="article"></span><h3>Finding the right recruitment and staffing agency for your business</h3><small>Read the article</small></a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap faq">
     <div>
@@ -302,7 +380,7 @@
     <div>
       <details open><summary>What's the difference between recruitment and staffing?<span data-icon="plus"></span></summary><p>Recruitment finds and places permanent people in your company. Staffing gives you people for as long as you need them: temporary, project, contract or permanent.</p></details>
       <details><summary>How long does a hire take?<span data-icon="plus"></span></summary><p>It depends on the role. A common role moves faster than a senior or very specialised one. We give you a realistic timeline once we've written the brief together.</p></details>
-      <details><summary>Which industries do you hire for?<span data-icon="plus"></span></summary><p>The ten above, from AI and data to healthcare, automotive and banking. We also take roles outside them; ask us.</p></details>
+      <details><summary>Which industries do you hire for?<span data-icon="plus"></span></summary><p>The fifteen above, from AI and semiconductors to healthcare, retail and banking. We also take roles outside them; ask us.</p></details>
       <details><summary>Why use an agency at all?<span data-icon="plus"></span></summary><p>Hiring takes time your team rarely has. We do the searching and screening, so your managers only spend time on people worth meeting.</p></details>
       <details><summary>Do you do both permanent and temporary staffing?<span data-icon="plus"></span></summary><p>Yes. Permanent, temporary, contract and project-based, across India, with support for teams hiring abroad.</p></details>
     </div>
@@ -319,6 +397,16 @@
       <a class="cbox redraw reveal" href="mailto:genzscout@gmail.com"><span data-icon="mail"></span><span><small>Email</small><b>genzscout@gmail.com</b></span></a>
       <div class="cbox reveal"><span data-icon="pin"></span><span><small>Office</small><b>3-554 Gandla Street, Greamspet, Chittoor, Andhra Pradesh 517001</b></span></div>
     </div>
+    <form class="enq reveal" id="enq" novalidate>
+      <div class="enq-head"><h3>Or tell us here</h3><p>Fill this in and it opens WhatsApp with your message ready to send. Nothing is stored on this page.</p></div>
+      <label>Your name<input name="name" autocomplete="name" required /></label>
+      <label>Company<input name="company" autocomplete="organization" /></label>
+      <label>Phone<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required /></label>
+      <label>You need<select name="need"><option>Recruitment</option><option>Staffing</option><option>Executive search</option><option>Leadership hiring</option><option>Recruitment process outsourcing</option><option>Talent advisory</option><option>A job</option><option>Something else</option></select></label>
+      <label class="wide">The role, the city and when<textarea name="msg" rows="4" required></textarea></label>
+      <p class="err" id="enq-err" role="alert"></p>
+      <div class="enq-acts wide"><button class="btn btn-ink" type="submit"><span data-icon="chat"></span>Send on WhatsApp</button><button class="btn btn-soft" type="button" id="enq-mail"><span data-icon="mail"></span>Send by email</button></div>
+    </form>
   </div>
 </section>
 </main>
@@ -330,8 +418,8 @@
         <a class="gz-logo" href="#top" aria-label="GenZscout home"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></a>
         <p style="max-width:22rem;margin:18px 0 0">Recruitment and staffing for companies across India.</p>
       </div>
-      <div><h3>Companies</h3><ul><li><a href="#ways">Recruitment</a></li><li><a href="#ways">Staffing</a></li><li><a href="#services">Services</a></li><li><a href="#domains">Industries</a></li></ul></div>
-      <div><h3>People</h3><ul><li><a href="#candidates">Find a job</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="design/">The identity</a></li></ul></div>
+      <div><h3>Companies</h3><ul><li><a href="#about">About</a></li><li><a href="#ways">Recruitment</a></li><li><a href="#ways">Staffing</a></li><li><a href="#services">Services</a></li><li><a href="#domains">Industries</a></li></ul></div>
+      <div><h3>People</h3><ul><li><a href="#candidates">Find a job</a></li><li><a href="#domains">Jobs we offer</a></li><li><a href="#reading">Articles</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="design/">The identity</a></li></ul></div>
     </div>
     <div class="note"><span>GenZscout Pvt. Ltd., Chittoor, Andhra Pradesh</span><span>Concept redesign by Oceanalt. Not commissioned by GenZscout.</span></div>
   </div>
@@ -345,12 +433,46 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // marquee
-  const names = ['AI', 'Machine learning', 'Data', 'Banking', 'Telecom', 'Healthcare', 'Automotive', 'Engineering', 'Digital', 'Consulting'];
+  const names = ['AI', 'Machine learning', 'Data', 'Banking', 'Telecom', 'Healthcare', 'Automotive', 'Engineering', 'Digital', 'Consulting', 'Retail', 'Semiconductor', 'Products', 'Technology', 'Analytics'];
   document.getElementById('track').innerHTML = [...names, ...names].map(n => '<span>' + n + '</span>').join('');
 
   // reveals and icon drawing
   document.querySelectorAll('#dgrid .dom').forEach((d, i) => d.querySelectorAll('.gzi > *').forEach(p => p.style.animationDelay = (i * .07 + .1) + 's'));
 
+
+  // the statement lights up word by word as it scrolls through
+  const st = document.getElementById('statement');
+  st.innerHTML = st.textContent.split(' ').map(w => '<span class="w">' + w + '</span>').join(' ');
+  const words = [...st.querySelectorAll('.w')];
+  function lightWords() {
+    const r = st.getBoundingClientRect();
+    const p = reduce ? 1 : Math.max(0, Math.min(1, (innerHeight * .85 - r.top) / (innerHeight * .55)));
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('lit', i < n));
+  }
+  addEventListener('scroll', lightWords, { passive: true }); lightWords();
+
+  // count the facts up once
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = reduce ? 1 : 1600;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 4))); el.textContent = v.toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0'; cio.observe(el); });
+
+  // enquiry form: builds the message and hands it to WhatsApp or email
+  const form = document.getElementById('enq'), err = document.getElementById('enq-err');
+  function compose() {
+    const f = new FormData(form); let bad = [];
+    ['name', 'phone', 'msg'].forEach(k => { const el = form.elements[k], ok = String(f.get(k) || '').trim().length > (k === 'phone' ? 6 : 1); el.classList.toggle('bad', !ok); if (!ok) bad.push(el); });
+    if (bad.length) { err.textContent = 'Add your ' + bad.map(el => el.name === 'msg' ? 'role and city' : el.name).join(', ') + ' so we can reply.'; bad[0].focus(); return null; }
+    err.textContent = '';
+    return 'Hi GenZscout, I\'m ' + f.get('name') + (f.get('company') ? ' from ' + f.get('company') : '') + '.\nI need: ' + f.get('need') + '\n' + f.get('msg') + '\nPhone: ' + f.get('phone');
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); const m = compose(); if (m) window.open('https://wa.me/919620153452?text=' + encodeURIComponent(m), '_blank', 'noopener'); });
+  document.getElementById('enq-mail').addEventListener('click', () => { const m = compose(); if (m) location.href = 'mailto:genzscout@gmail.com?subject=' + encodeURIComponent('Enquiry from ' + form.elements.name.value) + '&body=' + encodeURIComponent(m); });
+  form.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => el.classList.remove('bad')));
 
   // process: the Z path follows the steps and draws as you scroll
   const proc = document.getElementById('proc'), zp = document.querySelector('#zpath path'), steps = [...proc.querySelectorAll('.step')];

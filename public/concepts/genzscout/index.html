@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GenZscout · Recruitment and staffing across India (concept redesign)</title>
+<meta name="description" content="A concept redesign of GenZscout by Oceanalt. Recruitment and staffing for companies across India. Not commissioned by GenZscout." />
+<meta name="theme-color" content="#2f4bff" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="gz.css" />
+<style>
+  /* hero: the scout field */
+  .hero { position: relative; background: var(--blue); color: #fff; overflow: hidden; border-radius: 0 0 var(--r-lg) var(--r-lg); }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; min-height: min(860px, calc(100svh - 72px)); display: grid; grid-template-columns: 1.15fr .85fr; align-items: end; padding: 56px 0 64px; gap: 32px; pointer-events: none; }
+  .hero .copy { pointer-events: auto; }
+  .hero h1 { font-size: clamp(54px, 8.4vw, 128px); line-height: .88; letter-spacing: -.045em; font-weight: 700; font-variation-settings: "wdth" 80; margin: 0 0 28px; max-width: 9.5ch; }
+  .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+  .hero h1 .ln span { display: block; animation: rise 1.1s var(--ease) both; }
+  .hero h1 .ln:nth-child(2) span { animation-delay: .12s; } .hero h1 .ln:nth-child(3) span { animation-delay: .24s; }
+  @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+  .hero p { font-size: clamp(17px, 1.6vw, 20px); max-width: 32rem; margin: 0 0 32px; color: #e3e7ff; animation: fade 1s var(--ease) .5s both; }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; animation: fade 1s var(--ease) .65s both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .match { position: absolute; z-index: 2; background: #fff; color: var(--ink); border-radius: var(--r-md); padding: 14px 16px 14px 14px; display: flex; gap: 12px; align-items: center; box-shadow: 0 24px 48px -16px rgba(10,20,90,.45); opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .45s var(--ease), transform .45s var(--ease); pointer-events: none; min-width: 230px; }
+  .match.show { opacity: 1; transform: none; }
+  .match .av { width: 40px; height: 40px; border-radius: 12px; background: var(--marigold); display: grid; place-items: center; color: var(--ink); }
+  .match .av .gzi { width: 22px; height: 22px; }
+  .match b { display: block; font-size: 15px; line-height: 1.2; }
+  .match small { color: var(--ink-2); font-size: 13px; }
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding: 290px 0 40px; }
+    .hero h1 { font-size: clamp(46px, 13vw, 72px); }
+    .hero .field-note { bottom: auto; top: 12px; }
+    .match small { white-space: nowrap; font-size: 12px; }
+    .match { min-width: 0; max-width: 200px; padding: 10px 12px 10px 10px; }
+    .match .av { width: 34px; height: 34px; border-radius: 10px; }
+  }
+  .hero .field-note { position: absolute; right: 16px; bottom: 14px; font-size: 12px; color: rgba(255,255,255,.55); }
+
+  section { padding: clamp(80px, 11vw, 150px) 0; }
+  .h2 { font-size: clamp(40px, 5.6vw, 80px); line-height: .95; letter-spacing: -.04em; font-weight: 700; font-variation-settings: "wdth" 82; margin: 0 0 20px; max-width: 14ch; text-wrap: balance; }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 36rem; margin: 0; text-wrap: pretty; }
+
+  /* two ways */
+  .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
+  .way { border-radius: var(--r-lg); padding: clamp(28px, 4vw, 48px); position: relative; overflow: hidden; }
+  .way.rec { background: var(--mist); }
+  .way.sta { background: var(--ink); color: #fff; }
+  .way .gzi { width: 44px; height: 44px; margin-bottom: 36px; }
+  .way.sta .gzi { color: var(--marigold); }
+  .way h3 { font-size: clamp(30px, 3.2vw, 44px); line-height: 1; letter-spacing: -.035em; margin: 0 0 12px; font-weight: 700; }
+  .way > p { margin: 0 0 28px; max-width: 30rem; opacity: .85; }
+  .way ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .way li { font-size: 14.5px; font-weight: 500; padding: 8px 14px; border-radius: 999px; background: #fff; }
+  .way.sta li { background: #23263a; }
+  @media (max-width: 860px) { .ways { grid-template-columns: 1fr; } }
+
+  /* services: an index you open */
+  .svc-head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 48px; }
+  @media (max-width: 860px) { .svc-head { grid-template-columns: 1fr; } }
+  .svc { border-top: 1.5px solid var(--ink); }
+  .svc details { border-bottom: 1px solid var(--line); }
+  .svc summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 16px; padding: 26px 4px; transition: padding .4s var(--ease), color .3s; }
+  .svc summary::-webkit-details-marker { display: none; }
+  .svc summary .ic { width: 56px; height: 56px; border-radius: 16px; background: var(--mist); color: var(--blue); display: grid; place-items: center; transition: background .3s, color .3s, transform .5s var(--ease); }
+  .svc summary .ic .gzi { width: 28px; height: 28px; }
+  .svc summary h3 { margin: 0; font-size: clamp(24px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.05; font-weight: 600; }
+  .svc summary .pm { width: 44px; height: 44px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); display: grid; place-items: center; transition: transform .5s var(--ease), background .3s; }
+  .svc summary .pm .gzi { width: 20px; height: 20px; }
+  .svc summary:hover { padding-left: 14px; color: var(--blue); }
+  .svc summary:hover .ic { background: var(--blue); color: #fff; transform: rotate(-6deg); }
+  .svc details[open] summary .pm { transform: rotate(45deg); background: var(--marigold); box-shadow: none; }
+  .svc .body { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 0 4px 30px; }
+  .svc .body p { grid-column: 2; margin: 0; max-width: 40rem; color: var(--ink-2); font-size: 18px; }
+  .svc details[open] .body { animation: open .5s var(--ease); }
+  @keyframes open { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 560px) { .svc summary { grid-template-columns: 44px 1fr auto; } .svc summary .ic { width: 44px; height: 44px; border-radius: 12px; } .svc .body { grid-template-columns: 1fr; } .svc .body p { grid-column: 1; } }
+
+  /* domains */
+  .domains { background: var(--ink); color: #fff; border-radius: var(--r-lg); margin: 0 16px; }
+  .domains .lede { color: #b8bccb; }
+  .dgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: #2a2d3e; border-radius: var(--r-md); overflow: hidden; margin-top: 56px; }
+  .dom { background: var(--ink); padding: 28px 22px 26px; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; position: relative; transition: background .35s; }
+  .dom .gzi { width: 40px; height: 40px; color: #fff; transition: color .3s, transform .5s var(--ease); }
+  .dom h3 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.2; }
+  .dom:hover { background: var(--blue); }
+  .dom:hover .gzi { color: var(--marigold); transform: translateY(-4px); }
+  @media (max-width: 980px) { .dgrid { grid-template-columns: repeat(2, 1fr); } .dom { min-height: 150px; } }
+  .marquee { overflow: hidden; margin-top: 64px; mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee .track { display: flex; gap: 48px; width: max-content; animation: slide 38s linear infinite; }
+  .marquee span { font-size: clamp(32px, 4.4vw, 60px); font-weight: 700; letter-spacing: -.04em; color: #3a3e55; white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+  .marquee span::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--marigold); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .marquee:hover .track { animation-play-state: paused; }
+
+  /* process: a Z-shaped path */
+  .proc { position: relative; margin-top: 64px; }
+  .proc svg.path { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .proc svg.path path { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 64px 20%; position: relative; list-style: none; margin: 0; padding: 0; }
+  .step { background: var(--paper); position: relative; padding: 8px 0; }
+  .step .n { width: 52px; height: 52px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 2px var(--blue); color: var(--blue); display: grid; place-items: center; font-weight: 700; font-size: 20px; margin-bottom: 18px; transition: background .4s, color .4s; }
+  .step.on .n { background: var(--blue); color: #fff; }
+  .step:last-child.on .n { background: var(--marigold); color: var(--ink); box-shadow: none; }
+  .step h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.03em; margin: 0 0 8px; line-height: 1.1; }
+  .step p { margin: 0; color: var(--ink-2); max-width: 26rem; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: 40px; } .proc svg.path { display: none; } }
+
+  /* candidates */
+  .cand { background: var(--blue); color: #fff; border-radius: var(--r-lg); margin: 0 16px; position: relative; overflow: hidden; }
+  .cand .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .cand .lede { color: #dfe4ff; margin-bottom: 32px; }
+  .cand .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cv { background: #fff; color: var(--ink); border-radius: var(--r-lg); padding: 26px; transform: rotate(2.5deg); box-shadow: 0 40px 80px -30px rgba(5,15,90,.6); transition: transform .7s var(--ease); }
+  .cv:hover { transform: rotate(0) translateY(-6px); }
+  .cv .row { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .cv .row:last-child { border: 0; }
+  .cv .row .gzi { width: 24px; height: 24px; color: var(--blue); flex: none; }
+  .cv .row b { display: block; font-weight: 600; }
+  .cv .row span { color: var(--ink-2); font-size: 15px; }
+  .cv h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.02em; }
+  @media (max-width: 860px) { .cand .wrap { grid-template-columns: 1fr; } .cv { transform: none; } }
+
+  /* faq */
+  .faq { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq details:first-child { border-top: 1.5px solid var(--ink); }
+  .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 0; font-size: 20px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .gzi { width: 22px; height: 22px; flex: none; transition: transform .45s var(--ease); color: var(--blue); }
+  .faq details[open] summary .gzi { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 24px; color: var(--ink-2); max-width: 40rem; }
+  .faq details[open] p { animation: open .45s var(--ease); }
+  @media (max-width: 860px) { .faq { grid-template-columns: 1fr; } }
+
+  /* contact */
+  .contact { padding-top: 0; }
+  .cgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 48px; }
+  .cbox { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 24px; border-radius: var(--r-md); background: var(--mist); text-decoration: none; min-height: 190px; transition: background .3s, color .3s, transform .5s var(--ease); }
+  .cbox .gzi { width: 32px; height: 32px; color: var(--blue); transition: color .3s; }
+  .cbox small { display: block; color: var(--ink-2); font-size: 14px; margin-bottom: 4px; transition: color .3s; }
+  .cbox b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+  a.cbox:hover { background: var(--blue); color: #fff; transform: translateY(-4px); }
+  a.cbox:hover .gzi { color: var(--marigold); } a.cbox:hover small { color: #dfe4ff; }
+  @media (max-width: 980px) { .cgrid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .cgrid { grid-template-columns: 1fr; } }
+
+  .concept { background: var(--marigold); color: var(--ink); font-size: 14px; text-align: center; padding: 9px 16px; font-weight: 500; }
+  .concept a { font-weight: 600; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept">Concept redesign by Oceanalt, not commissioned by GenZscout. <a href="design/">See the new identity</a></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="gz-logo gz-anim" href="#top" aria-label="GenZscout home">
+      <svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" pathLength="1" d="M11 13.5h25L13 34.5h16.5"/><circle class="ping" cx="36.5" cy="34.5" r="3.6"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg>
+      <span class="gz-word">genzscout</span>
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#domains">Industries</a></li>
+      <li><a href="#how">How we hire</a></li>
+      <li><a href="#candidates">Find a job</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-ink" href="#contact">Hire with us</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="match" id="match" aria-hidden="true"><div class="av" id="match-ic"></div><div><b id="match-role">Data analyst</b><small id="match-meta">Shortlisted for interview</small></div></div>
+  <div class="wrap">
+    <div class="copy">
+      <h1><span class="ln"><span>The right</span></span><span class="ln"><span>people, at the</span></span><span class="ln"><span>right time.</span></span></h1>
+      <p>GenZscout finds permanent, contract and leadership talent for companies across India, and supports teams hiring abroad.</p>
+      <div class="ctas">
+        <a class="btn btn-white" href="#contact">Tell us who you need</a>
+        <a class="btn btn-line" href="#candidates">I'm looking for work</a>
+      </div>
+    </div>
+  </div>
+  <span class="field-note">Illustration. Roles shown are examples.</span>
+</header>
+
+<section id="ways">
+  <div class="wrap">
+    <h2 class="h2 reveal">Hire for keeps, or hire for now.</h2>
+    <p class="lede reveal">Two ways to work with us. Most companies use both.</p>
+    <div class="ways">
+      <article class="way rec reveal draw">
+        <span data-icon="recruitment"></span>
+        <h3>Recruitment</h3>
+        <p>We find, screen and place people you plan to keep, from first jobs to the leadership team.</p>
+        <ul><li>Permanent hiring</li><li>Executive search</li><li>Entry-level and experienced</li><li>Screening and assessment</li><li>Interview coordination</li><li>Bulk hiring</li><li>Campus recruitment</li></ul>
+      </article>
+      <article class="way sta reveal draw">
+        <span data-icon="staffing"></span>
+        <h3>Staffing</h3>
+        <p>People when the work needs them: for a season, a contract or a project, without the hiring overhead.</p>
+        <ul><li>Temporary</li><li>Contract</li><li>Permanent</li><li>Project-based</li><li>Workforce management</li><li>Skilled and semi-skilled</li><li>Outsourced manpower</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services" style="padding-top:0">
+  <div class="wrap">
+    <div class="svc-head">
+      <h2 class="h2 reveal">What we do.</h2>
+      <p class="lede reveal">Five services, from one hard-to-fill role to running your whole hiring process.</p>
+    </div>
+    <div class="svc">
+      <details class="redraw"><summary><span class="ic" data-icon="executive-search"></span><h3>Executive search</h3><span class="pm" data-icon="plus"></span></summary>
+        <div class="body"><p>For the roles that matter most. We look for leaders who fit your culture and your plans, and we search quietly.</p></div></details>
+      <details class="redraw"><summary><span class="ic" data-icon="rpo"></span><h3>Recruitment process outsourcing</h3><span class="pm" data-icon="plus"></span></summary>
+        <div class="body"><p>We run your hiring end to end: sourcing, screening, interviews and onboarding. You approve the people.</p></div></details>
+      <details class="redraw"><summary><span class="ic" data-icon="talent-advisory"></span><h3>Talent advisory</h3><span class="pm" data-icon="plus"></span></summary>
+        <div class="body"><p>Advice on the team you'll need next year, and how to hire it and keep it.</p></div></details>
+      <details class="redraw"><summary><span class="ic" data-icon="leadership"></span><h3>Leadership hiring</h3><span class="pm" data-icon="plus"></span></summary>
+        <div class="body"><p>Senior and executive hires, found and assessed by people who have hired for leadership roles before.</p></div></details>
+      <details class="redraw"><summary><span class="ic" data-icon="digital-transformation"></span><h3>Digital hiring tools</h3><span class="pm" data-icon="plus"></span></summary>
+        <div class="body"><p>We use technology to make hiring faster for you and clearer for candidates, so nobody waits wondering where they stand.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="domains" id="domains">
+  <div class="wrap">
+    <h2 class="h2 reveal">Ten industries we hire for.</h2>
+    <p class="lede reveal">From AI teams to factory floors. If yours isn't here, ask anyway.</p>
+    <div class="dgrid draw" id="dgrid">
+      <div class="dom" data-icon="ai"><h3>Artificial intelligence</h3></div>
+      <div class="dom" data-icon="ml"><h3>Machine learning</h3></div>
+      <div class="dom" data-icon="data"><h3>Data science and analytics</h3></div>
+      <div class="dom" data-icon="bfsi"><h3>Banking, financial services and insurance</h3></div>
+      <div class="dom" data-icon="telecom"><h3>Telecom</h3></div>
+      <div class="dom" data-icon="healthcare"><h3>Healthcare</h3></div>
+      <div class="dom" data-icon="automotive"><h3>Automotive</h3></div>
+      <div class="dom" data-icon="engineering"><h3>Engineering</h3></div>
+      <div class="dom" data-icon="digital"><h3>Digital</h3></div>
+      <div class="dom" data-icon="consulting"><h3>Consulting</h3></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="h2 reveal">How a hire runs.</h2>
+    <p class="lede reveal">The same four steps, whether it's one engineer or a hundred new starters.</p>
+    <div class="proc" id="proc">
+      <svg class="path" id="zpath" aria-hidden="true"><path pathLength="1" d=""/></svg>
+      <ol class="steps">
+        <li class="step"><div class="n">1</div><h3>We learn the role</h3><p>A call about the job, the team and what good looks like. We write the brief and you sign it off.</p></li>
+        <li class="step"><div class="n">2</div><h3>We search and screen</h3><p>We source widely, then screen and assess, so you only see people worth meeting.</p></li>
+        <li class="step"><div class="n">3</div><h3>You interview</h3><p>We line up the interviews, collect feedback and keep every candidate in the loop.</p></li>
+        <li class="step"><div class="n">4</div><h3>They start</h3><p>Offer, paperwork and onboarding. We stay in touch through the first weeks.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="cand" id="candidates">
+  <div class="wrap">
+    <div>
+      <h2 class="h2 reveal">Looking for work?</h2>
+      <p class="lede reveal">Send us your CV with the kind of role and the city you want. A recruiter reads every one.</p>
+      <div class="ctas reveal">
+        <a class="btn btn-white" href="https://wa.me/919620153452"><span data-icon="chat"></span>Send it on WhatsApp</a>
+        <a class="btn btn-line" href="mailto:genzscout@gmail.com?subject=My%20CV"><span data-icon="mail"></span>Email your CV</a>
+      </div>
+    </div>
+    <div class="cv reveal" aria-label="What to send us">
+      <h3>What to send</h3>
+      <div class="row" data-icon="recruitment"><div><b>Your CV</b><span>PDF or Word is fine</span></div></div>
+      <div class="row" data-icon="staffing"><div><b>The role you want</b><span>Permanent, contract or either</span></div></div>
+      <div class="row" data-icon="pin"><div><b>Where you'll work</b><span>A city, or remote</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div>
+      <h2 class="h2 reveal">Questions people ask.</h2>
+      <p class="lede reveal">Anything else, call or message us.</p>
+    </div>
+    <div>
+      <details open><summary>What's the difference between recruitment and staffing?<span data-icon="plus"></span></summary><p>Recruitment finds and places permanent people in your company. Staffing gives you people for as long as you need them: temporary, project, contract or permanent.</p></details>
+      <details><summary>How long does a hire take?<span data-icon="plus"></span></summary><p>It depends on the role. A common role moves faster than a senior or very specialised one. We give you a realistic timeline once we've written the brief together.</p></details>
+      <details><summary>Which industries do you hire for?<span data-icon="plus"></span></summary><p>The ten above, from AI and data to healthcare, automotive and banking. We also take roles outside them; ask us.</p></details>
+      <details><summary>Why use an agency at all?<span data-icon="plus"></span></summary><p>Hiring takes time your team rarely has. We do the searching and screening, so your managers only spend time on people worth meeting.</p></details>
+      <details><summary>Do you do both permanent and temporary staffing?<span data-icon="plus"></span></summary><p>Yes. Permanent, temporary, contract and project-based, across India, with support for teams hiring abroad.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="h2 reveal">Tell us who you need.</h2>
+    <p class="lede reveal">Call, message or email. Tell us the role, the city and when you need them.</p>
+    <div class="cgrid">
+      <a class="cbox redraw reveal" href="tel:+919620153452"><span data-icon="phone"></span><span><small>Call</small><b>+91 96201 53452</b></span></a>
+      <a class="cbox redraw reveal" href="https://wa.me/919620153452"><span data-icon="chat"></span><span><small>WhatsApp</small><b>Message us</b></span></a>
+      <a class="cbox redraw reveal" href="mailto:genzscout@gmail.com"><span data-icon="mail"></span><span><small>Email</small><b>genzscout@gmail.com</b></span></a>
+      <div class="cbox reveal"><span data-icon="pin"></span><span><small>Office</small><b>3-554 Gandla Street, Greamspet, Chittoor, Andhra Pradesh 517001</b></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="gz-logo" href="#top" aria-label="GenZscout home"><svg class="gz-mark" viewBox="0 0 48 48" aria-hidden="true"><path class="z" d="M11 13.5h25L13 34.5h16.5"/><circle class="dot" cx="36.5" cy="34.5" r="3.6"/></svg><span class="gz-word">genzscout</span></a>
+        <p style="max-width:22rem;margin:18px 0 0">Recruitment and staffing for companies across India.</p>
+      </div>
+      <div><h3>Companies</h3><ul><li><a href="#ways">Recruitment</a></li><li><a href="#ways">Staffing</a></li><li><a href="#services">Services</a></li><li><a href="#domains">Industries</a></li></ul></div>
+      <div><h3>People</h3><ul><li><a href="#candidates">Find a job</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li><li><a href="design/">The identity</a></li></ul></div>
+    </div>
+    <div class="note"><span>GenZscout Pvt. Ltd., Chittoor, Andhra Pradesh</span><span>Concept redesign by Oceanalt. Not commissioned by GenZscout.</span></div>
+  </div>
+</footer>
+
+<script src="icons.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
+
+  // marquee
+  const names = ['AI', 'Machine learning', 'Data', 'Banking', 'Telecom', 'Healthcare', 'Automotive', 'Engineering', 'Digital', 'Consulting'];
+  document.getElementById('track').innerHTML = [...names, ...names].map(n => '<span>' + n + '</span>').join('');
+
+  // reveals and icon drawing
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .2 });
+  document.querySelectorAll('.reveal, .draw').forEach(el => io.observe(el));
+  document.querySelectorAll('#dgrid .dom').forEach((d, i) => d.querySelectorAll('.gzi > *').forEach(p => p.style.animationDelay = (i * .07 + .1) + 's'));
+
+  // magnetic buttons
+  if (!reduce && matchMedia('(pointer: fine)').matches) document.querySelectorAll('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
+
+  // process: the Z path follows the steps and draws as you scroll
+  const proc = document.getElementById('proc'), zp = document.querySelector('#zpath path'), steps = [...proc.querySelectorAll('.step')];
+  function layoutPath() {
+    const pr = proc.getBoundingClientRect();
+    const pts = steps.map(s => { const n = s.querySelector('.n').getBoundingClientRect(); return [n.left - pr.left + n.width / 2, n.top - pr.top + n.height / 2]; });
+    zp.setAttribute('d', 'M' + pts.map(p => p.join(' ')).join(' L'));
+  }
+  function drawPath() {
+    const r = proc.getBoundingClientRect(), vh = innerHeight;
+    const p = reduce ? 1 : Math.max(0, Math.min(1, (vh * .75 - r.top) / (r.height * .9)));
+    zp.style.strokeDashoffset = 1 - p;
+    steps.forEach((s, i) => s.classList.toggle('on', p >= i / 3 - .02));
+  }
+  layoutPath(); drawPath();
+  addEventListener('resize', () => { layoutPath(); drawPath(); });
+  addEventListener('scroll', drawPath, { passive: true });
+
+  // hero: the scout field
+  const cv = document.getElementById('field'), cx = cv.getContext('2d'), hero = cv.parentElement;
+  const card = document.getElementById('match'), roleEl = document.getElementById('match-role'), icEl = document.getElementById('match-ic');
+  const roles = [['Data analyst', 'data'], ['Plant engineer', 'engineering'], ['ML engineer', 'ml'], ['Network engineer', 'telecom'], ['Staff nurse', 'healthcare'], ['Relationship manager', 'bfsi'], ['Service advisor', 'automotive'], ['Product designer', 'digital']];
+  let W, H, DPR, GAP, dots = [], run = null, ri = 0;
+  function size() {
+    DPR = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    GAP = W < 700 ? 24 : 30; dots = [];
+    for (let y = GAP / 2; y < H; y += GAP) for (let x = GAP / 2; x < W; x += GAP) dots.push({ x, y, g: 0 });
+  }
+  function newRun() {
+    // a Z across the right half of the field, ending on one dot
+    const sm = W < 860;
+    const left = sm ? W * .1 : W * .52, right = W - (sm ? W * .3 : W * .07);
+    const top = sm ? 56 : H * .14, bot = sm ? 200 : H * .62;
+    const snap = v => Math.round((v - GAP / 2) / GAP) * GAP + GAP / 2;
+    const x1 = snap(left + Math.random() * 40), x2 = snap(right - Math.random() * 60), y1 = snap(top + Math.random() * 40), y2 = snap(bot - Math.random() * 40);
+    const xe = snap(x1 + (x2 - x1) * (sm ? .12 + Math.random() * .18 : .55 + Math.random() * .25));
+    const pts = [[x1, y1], [x2, y1], [x1, y2], [xe, y2]];
+    let len = 0; const segs = [];
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); len += l; }
+    const r = roles[ri++ % roles.length];
+    roleEl.textContent = r[0]; icEl.innerHTML = gzIcon(r[1]);
+    run = { pts, segs, len, t: 0, phase: 'scout', hold: 0, fade: 1, target: [xe + GAP, y2] };
+  }
+  function at(d) {
+    let acc = 0;
+    for (let i = 0; i < run.segs.length; i++) {
+      if (d <= acc + run.segs[i]) { const k = (d - acc) / run.segs[i], a = run.pts[i], b = run.pts[i + 1]; return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, i]; }
+      acc += run.segs[i];
+    }
+    const e = run.pts[run.pts.length - 1]; return [e[0], e[1], run.segs.length - 1];
+  }
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    cx.clearRect(0, 0, W, H);
+    if (!run) newRun();
+    const speed = Math.max(420, W * .5);
+    if (run.phase === 'scout') { run.t += speed * dt; if (run.t >= run.len) { run.t = run.len; run.phase = 'found'; run.hold = 0; } }
+    else if (run.phase === 'found') { run.hold += dt; if (run.hold > .35 && !card.classList.contains('show')) showCard(); if (run.hold > 2.8) { run.phase = 'fade'; card.classList.remove('show'); } }
+    else if (run.phase === 'fade') { run.fade -= dt * 1.6; if (run.fade <= 0) { newRun(); } }
+    const head = at(run.t);
+    // dots
+    for (const d of dots) {
+      const dist = Math.hypot(d.x - head[0], d.y - head[1]);
+      if (run.phase === 'scout' && dist < 90) d.g = Math.max(d.g, 1 - dist / 90);
+      d.g = Math.max(0, d.g - dt * .7);
+      cx.beginPath(); cx.arc(d.x, d.y, 1.6 + d.g * 2.2, 0, 6.283);
+      cx.fillStyle = `rgba(255,255,255,${.22 + d.g * .6})`; cx.fill();
+    }
+    // trail
+    cx.globalAlpha = Math.max(0, run.fade);
+    cx.beginPath(); cx.moveTo(run.pts[0][0], run.pts[0][1]);
+    for (let i = 1; i <= head[2]; i++) cx.lineTo(run.pts[i][0], run.pts[i][1]);
+    cx.lineTo(head[0], head[1]);
+    cx.strokeStyle = '#fff'; cx.lineWidth = 4; cx.lineCap = 'round'; cx.lineJoin = 'round'; cx.stroke();
+    // head / found dot
+    const [tx, ty] = run.target;
+    if (run.phase === 'scout') { cx.beginPath(); cx.arc(head[0], head[1], 7, 0, 6.283); cx.fillStyle = '#fff'; cx.fill(); }
+    else {
+      const k = Math.min(1, run.hold * 4), pop = 1 + Math.sin(Math.min(1, run.hold * 3) * Math.PI) * .35;
+      for (let r = 0; r < 2; r++) { const ph = ((run.hold + r * .7) % 1.4) / 1.4; cx.beginPath(); cx.arc(tx, ty, 9 + ph * 34, 0, 6.283); cx.strokeStyle = `rgba(255,176,0,${(1 - ph) * .7 * k})`; cx.lineWidth = 2; cx.stroke(); }
+      cx.beginPath(); cx.arc(tx, ty, 9 * k * pop, 0, 6.283); cx.fillStyle = '#ffb000'; cx.fill();
+    }
+    cx.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  function showCard() {
+    const [tx, ty] = run.target, cw = card.offsetWidth || 230;
+    let x = tx + 22, y = ty - 26;
+    if (x + cw > W - 12) x = tx - cw - 22;
+    if (x < 12) { x = Math.max(12, Math.min(W - cw - 12, tx - cw / 2)); y = ty + 24; }
+    card.style.left = x + 'px'; card.style.top = y + 'px';
+    card.classList.add('show');
+  }
+  size(); addEventListener('resize', () => { size(); run = null; card.classList.remove('show'); if (reduce) staticField(); });
+  function staticField() { newRun(); run.t = run.len; run.phase = 'found'; run.hold = 1; last = performance.now(); frame(last); showCard(); }
+  if (reduce) staticField(); else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

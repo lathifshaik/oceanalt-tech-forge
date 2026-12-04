@@ -1,0 +1,1384 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder House Medical, Paddington</title>
+<meta name="description" content="Sample design by Oceanalt. Alder House Medical is a fictional GP and allied health clinic in Paddington, NSW, with online booking.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lime:#F0F1EC; --lime-2:#E4E7DE; --paper:#FAFAF7;
+  --forest:#1F3D31; --forest-2:#2D5444; --sage:#AEBCA6; --sage-soft:#D6DED0;
+  --oak:#A57A4E; --oak-soft:#E6D8C5; --heather:#6E5468; --heather-soft:#E7DEE4;
+  --ink:#16241D; --muted:#55625A; --line:rgba(31,61,49,.16); --line-strong:rgba(31,61,49,.32);
+  --err:#9B2F2F; --err-soft:#F6E6E4;
+  --serif:"Hedvig Letters Serif", "Iowan Old Style", Georgia, serif;
+  --sans:"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter:16px; --max:1200px;
+  --ease:cubic-bezier(.22,.61,.24,1);
+}
+@media (min-width:760px){:root{--gutter:32px}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--lime);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--forest);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--heather);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;letter-spacing:-.01em;color:var(--forest)}
+h2{font-size:clamp(2rem,4.2vw,3.25rem)}
+h3{font-size:1.45rem}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2*var(--gutter), var(--max));margin-inline:auto}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--forest);color:#fff;padding:10px 16px;border-radius:999px;z-index:100}
+.skip:focus{top:12px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* sample label */
+.label-bar{background:var(--forest);color:#E9EEE7;font-size:13px;line-height:1.4;padding:7px 0;text-align:center}
+.label-bar p{margin:0}
+
+/* chip */
+.chip-row{background:var(--heather-soft)}
+.chip-row[hidden]{display:none}
+.chip{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 0;font-size:14.5px;color:var(--ink);text-align:center}
+.chip a{font-weight:600}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:40;background:rgba(240,241,236,.92);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s var(--ease)}
+.site-head.scrolled{border-bottom-color:var(--line)}
+.head-in{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--forest);margin-right:auto}
+.brand svg{width:30px;height:36px}
+.brand-name{font-family:var(--serif);font-size:1.3rem;line-height:1}
+.brand-name small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.02em;margin-top:3px}
+.nav{display:none}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;gap:26px}
+.nav a{text-decoration:none;color:var(--ink);font-size:15.5px}
+.nav a:hover{color:var(--forest);text-decoration:underline}
+.head-phone{display:none;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-size:15.5px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--forest);background:var(--forest);color:#fff;font:600 16px/1 var(--sans);text-decoration:none;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.btn:hover{background:var(--forest-2);border-color:var(--forest-2)}
+.btn.ghost{background:transparent;color:var(--forest)}
+.btn.ghost:hover{background:var(--sage-soft)}
+.btn.small{min-height:42px;padding:0 18px;font-size:15px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.linkbtn{background:none;border:0;padding:4px 2px;font:inherit;color:var(--forest);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.menu-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;color:var(--forest);font:500 15px var(--sans);cursor:pointer}
+.head-book{display:none}
+.mobile-nav{border-top:1px solid var(--line);background:var(--lime);padding:8px 0 20px}
+.mobile-nav[hidden]{display:none}
+.mobile-nav ul{list-style:none;margin:0;padding:0}
+.mobile-nav li a{display:block;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:1.35rem}
+.mobile-nav .btn{width:100%;margin-top:18px}
+.mobile-nav .m-phone{display:flex;gap:8px;align-items:center;margin-top:14px;justify-content:center;text-decoration:none;color:var(--forest)}
+@media (min-width:1040px){
+  .nav{display:block}.head-phone{display:inline-flex}.menu-btn{display:none}.head-book{display:inline-flex}
+  .mobile-nav{display:none!important}
+}
+@media (min-width:600px) and (max-width:1039px){.head-book{display:inline-flex}}
+
+/* hero */
+.hero{padding:28px 0 56px}
+.hero-grid{display:grid;gap:32px}
+.hero h1{font-size:clamp(2.55rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.02em;max-width:12ch}
+.hero-lede{font-size:1.1rem;color:var(--muted);max-width:42ch;margin:18px 0 24px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.next{margin-top:26px;display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border-left:3px solid var(--oak);background:var(--paper);border-radius:0 14px 14px 0;max-width:440px}
+.next .ico{color:var(--oak);margin-top:3px}
+.next p{margin:0}
+.next-label{font-size:14px;color:var(--muted)}
+.next-when{font-family:var(--serif);font-size:1.35rem;color:var(--forest);line-height:1.25;margin:2px 0}
+.next-who{font-size:15px}
+.next .linkbtn{margin-top:6px;font-weight:600}
+.arch{position:relative;border-radius:1000px 1000px 0 0;overflow:hidden;background:var(--sage)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch img.missing{opacity:0}
+.hero-photo{aspect-ratio:1/1.02}
+.hero-photo img{object-position:55% 50%}
+.hero-caption{font-size:14px;color:var(--muted);margin-top:10px}
+@media (min-width:900px){
+  .hero{padding:56px 0 96px}
+  .hero-grid{grid-template-columns:1.08fr .92fr;gap:64px;align-items:end}
+  .hero-photo{aspect-ratio:4/5}
+}
+/* the one orchestrated moment */
+.reveal-arch img{animation:rise 1.6s var(--ease) both .1s}
+.reveal-arch{animation:archin 1.4s var(--ease) both}
+.hero-copy > *{animation:fade 1s var(--ease) both}
+.hero-copy > :nth-child(2){animation-delay:.12s}.hero-copy > :nth-child(3){animation-delay:.22s}.hero-copy > :nth-child(4){animation-delay:.32s}
+@keyframes archin{from{clip-path:inset(18% 0 0 0 round 1000px 1000px 0 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes rise{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* urgent strip */
+.urgent{background:var(--forest);color:#EEF2EC}
+.urgent-in{display:flex;gap:14px;align-items:flex-start;padding:18px 0}
+.urgent .ico{width:24px;height:24px;color:var(--oak-soft);margin-top:2px}
+.urgent p{margin:0;max-width:75ch}
+.urgent strong{color:#fff;font-weight:600}
+.urgent a{color:#fff}
+
+/* sections */
+.section{padding:80px 0}
+.section.tint{background:var(--lime-2)}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+@media (min-width:900px){.section{padding:120px 0}}
+
+/* services */
+.svc-grid{display:grid;gap:40px}
+.svc-group h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--muted);letter-spacing:.01em;padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
+.svc-list{list-style:none;margin:0;padding:0}
+.svc{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:22px 0;border-bottom:1px solid var(--line)}
+.svc-name{font-family:var(--serif);font-size:1.4rem;color:var(--forest);line-height:1.2}
+.svc-fee{font-family:var(--serif);font-size:1.3rem;color:var(--forest);text-align:right}
+.svc-desc{grid-column:1/-1;margin:0;color:var(--muted);max-width:56ch}
+.svc-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14.5px;color:var(--ink)}
+.svc-meta span{display:inline-flex;gap:6px;align-items:center}
+.svc-meta .ico{width:17px;height:17px;color:var(--oak)}
+.svc-meta .linkbtn{margin-left:auto;font-weight:600}
+@media (min-width:900px){.svc-grid{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* booking */
+.book-sec{background:var(--lime-2)}
+.tabs{display:inline-flex;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:24px;max-width:100%}
+.tab{min-height:42px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:500 15.5px var(--sans);cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--forest);color:#fff}
+.booker{background:var(--paper);border:1px solid var(--line);border-radius:22px;display:grid;overflow:hidden}
+.booker-main{padding:22px 16px 26px;min-width:0}
+.booker-aside{display:none;background:var(--lime);border-left:1px solid var(--line);padding:28px 26px}
+@media (min-width:600px){.booker-main{padding:30px 32px 34px}}
+@media (min-width:980px){.booker{grid-template-columns:minmax(0,1fr) 300px}.booker-aside{display:block}}
+.booker-aside h3{font-size:1.25rem;margin-bottom:16px}
+.sum dl{margin:0}
+.sum div{padding:12px 0;border-top:1px solid var(--line)}
+.sum dt{font-size:13.5px;color:var(--muted)}
+.sum dd{margin:2px 0 0;font-weight:500}
+.sum-empty{color:var(--muted);font-size:15px}
+.aside-note{font-size:14px;color:var(--muted);margin-top:18px}
+
+.progress{list-style:none;margin:0 0 26px;padding:0;display:flex;gap:6px;align-items:center;counter-reset:s}
+.progress li{display:flex;align-items:center;gap:8px;flex:1 1 0;min-width:0;font-size:14px;color:var(--muted)}
+.progress li::after{content:"";flex:1;height:1px;background:var(--line-strong);min-width:6px}
+.progress li:last-child::after{display:none}
+.progress li:last-child{flex:0 0 auto}
+.p-dot{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;border:1px solid var(--line-strong);font-size:13px;font-weight:600;flex:none;background:var(--paper);color:var(--muted)}
+.progress .done .p-dot{background:var(--sage-soft);border-color:var(--sage);color:var(--forest)}
+.progress [aria-current="step"] .p-dot{background:var(--forest);border-color:var(--forest);color:#fff}
+.progress [aria-current="step"]{color:var(--forest);font-weight:600}
+.p-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress button{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.progress button:hover .p-lbl{text-decoration:underline}
+.p-count{font-size:14px;color:var(--muted);margin:-14px 0 18px}
+@media (max-width:759px){.progress .p-lbl{display:none}.progress li{flex:1 1 0}}
+@media (min-width:760px){.p-count{display:none}}
+
+.step[hidden]{display:none}
+.step h3{font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:8px}
+.step h3:focus{outline:none}
+.step-intro{color:var(--muted);margin-bottom:22px}
+.step-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.step-actions .btn{min-width:140px}
+.step-actions .spacer{flex:1}
+
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:10px;font-size:16px}
+.opts{display:grid;gap:10px}
+@media (min-width:760px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line-strong);border-radius:14px;cursor:pointer;background:var(--paper);transition:border-color .25s var(--ease),background .25s var(--ease)}
+.opt:hover{border-color:var(--forest)}
+.opt:has(input:checked){border-color:var(--forest);background:#EEF2EC;box-shadow:inset 0 0 0 1px var(--forest)}
+.opt:has(input:focus-visible){outline:3px solid var(--heather);outline-offset:2px}
+.opt:has(input:disabled){opacity:.5;cursor:not-allowed}
+.opt input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--forest);flex:none}
+.opt input:focus-visible{outline:none}
+.opt-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.opt-title{font-weight:600}
+.opt-meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--muted)}
+.opt-next{font-size:14px;color:var(--forest)}
+.opt .mono{width:44px;height:56px;font-size:1.05rem}
+.modality{margin-top:26px}
+.note{font-size:14.5px;color:var(--muted);margin-top:10px}
+
+.mono{display:inline-grid;place-items:center;flex:none;border-radius:1000px 1000px 0 0;font-family:var(--serif);color:#fff;letter-spacing:.02em}
+.t-forest{background:var(--forest)}.t-sage{background:var(--sage);color:var(--forest)}.t-oak{background:var(--oak)}.t-heather{background:var(--heather)}.t-moss{background:#5B735F}.t-clay{background:#8A6A4C}
+
+.week-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.week-nav p{margin:0;font-weight:600;text-align:center;font-size:15.5px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper);color:var(--forest);font:500 14.5px var(--sans);cursor:pointer}
+.icon-btn[disabled]{opacity:.35;cursor:not-allowed}
+.icon-btn .lbl{display:none}
+@media (min-width:600px){.icon-btn .lbl{display:inline}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:20px}
+@media (min-width:600px){.days{gap:8px}}
+.day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 2px 8px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.day .d-name{font-size:12.5px;color:var(--muted)}
+.day .d-num{font-family:var(--serif);font-size:1.3rem;line-height:1.2}
+.day .d-st{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.day.open .d-st{color:var(--forest)}
+.day[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.day[aria-pressed="true"] .d-name,.day[aria-pressed="true"] .d-st{color:#E3EBE2}
+.day[disabled]{background:transparent;border-style:dashed;cursor:not-allowed;opacity:.6}
+.slot-group h4{font:600 14px var(--sans);color:var(--muted);margin:16px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.slot{min-height:48px;padding:6px 8px;border-radius:10px;border:1px solid var(--line-strong);background:var(--paper);font:500 15px var(--sans);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.slot small{font-size:12px;color:var(--muted);font-weight:400}
+.slot:hover{border-color:var(--forest)}
+.slot[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.slot[aria-pressed="true"] small{color:#E3EBE2}
+.slot[disabled]{opacity:.5;cursor:not-allowed;border-style:dashed}
+.slot-summary{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--sage-soft);color:var(--forest)}
+.slot-summary:empty{display:none}
+.slot-summary p{margin:0}
+.empty{padding:18px;border-radius:12px;border:1px dashed var(--line-strong);color:var(--muted)}
+.notice{padding:14px 16px;border-radius:12px;background:var(--heather-soft);color:var(--ink);margin-bottom:18px}
+.notice:empty{display:none}
+.notice p{margin:0}
+.resched-banner{padding:14px 16px;border-radius:12px;background:var(--oak-soft);margin-bottom:22px}
+.resched-banner[hidden]{display:none}
+.resched-banner p{margin:0}
+
+.form-grid{display:grid;gap:18px}
+@media (min-width:760px){.form-grid.two{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field label,.field .flabel{font-weight:600;font-size:15.5px}
+.field .opt-lbl{font-weight:400;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);margin:0}
+input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font:16px var(--sans);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--heather);outline-offset:1px;border-color:var(--forest)}
+[aria-invalid="true"]{border-color:var(--err)!important;background:#FFFBFA}
+.err{color:var(--err);font-size:14.5px;font-weight:500;margin:0;display:flex;gap:6px;align-items:flex-start}
+.err[hidden]{display:none}
+.dob{display:flex;gap:10px}
+.dob .field{flex:1}
+.dob .field.y{flex:1.5}
+.dob label{font-weight:400;font-size:14px;color:var(--muted)}
+.check{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--forest);flex:none}
+.err-summary{border:2px solid var(--err);background:var(--err-soft);border-radius:12px;padding:14px 18px;margin-bottom:20px}
+.err-summary[hidden]{display:none}
+.err-summary h4{margin:0 0 6px;font:600 16px var(--sans);color:var(--err)}
+.err-summary ul{margin:0;padding-left:18px}
+.err-summary a{color:var(--err)}
+.err-summary:focus{outline:3px solid var(--heather);outline-offset:2px}
+.new-only[hidden]{display:none}
+.privacy{font-size:14px;color:var(--muted);background:var(--lime);padding:10px 12px;border-radius:10px;margin:0}
+.counter{font-size:13px;color:var(--muted);text-align:right;margin:0}
+
+.review{display:grid;gap:0;margin:0}
+.review > div{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.review dt{font-size:14px;color:var(--muted)}
+.review dd{margin:0;grid-column:1;font-weight:500}
+.review .linkbtn{grid-column:2;grid-row:1 / span 2;align-self:center}
+.fee-note{font-size:14.5px;color:var(--muted);margin-top:14px}
+
+.confirm-head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.confirm-tick{width:48px;height:48px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;color:var(--forest);flex:none}
+.confirm-tick .ico{width:26px;height:26px;stroke-width:1.8}
+.ref{font-family:var(--serif);font-size:1.6rem;color:var(--forest);letter-spacing:.02em}
+.ticket{margin:20px 0;border:1px solid var(--line-strong);border-radius:18px;overflow:hidden;background:#fff}
+.ticket-top{padding:18px 20px;background:var(--forest);color:#fff;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.ticket-top .t-when{font-family:var(--serif);font-size:1.45rem;line-height:1.2}
+.ticket-top .t-ref{font-size:14px;color:#DCE5DA}
+.ticket dl{margin:0;padding:6px 20px 14px}
+.ticket dl div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ticket dl div:last-child{border-bottom:0}
+.ticket dt{color:var(--muted);font-size:14.5px}
+.ticket dd{margin:0}
+@media (max-width:480px){.ticket dl div{grid-template-columns:1fr;gap:0}}
+.confirm-cols{display:grid;gap:22px;margin-top:8px}
+@media (min-width:760px){.confirm-cols{grid-template-columns:1fr 1fr}}
+.confirm-cols h4{font:600 16px var(--sans);margin:0 0 8px}
+.confirm-cols ul{margin:0;padding-left:18px}
+.confirm-cols li{margin-bottom:4px}
+.demo-note{font-size:13.5px;color:var(--muted);margin-top:22px}
+.confirm-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+
+.manage-panel[hidden]{display:none}
+.manage-card{margin-top:24px}
+.manage-card[hidden]{display:none}
+.status-pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--sage-soft);color:var(--forest)}
+.status-pill.cancelled{background:var(--err-soft);color:var(--err)}
+.status-pill.past{background:var(--lime-2);color:var(--muted)}
+.confirm-box{margin-top:18px;padding:18px;border-radius:14px;background:var(--err-soft);border:1px solid rgba(155,47,47,.25)}
+.confirm-box[hidden]{display:none}
+.confirm-box p{margin:0 0 12px}
+.btn.danger{background:var(--err);border-color:var(--err)}
+.btn.danger:hover{background:#7f2424}
+.manage-msg{margin-top:14px}
+.manage-msg:empty{display:none}
+
+/* practitioners */
+.team{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.person{display:grid;grid-template-columns:auto 1fr;gap:4px 20px;padding:26px 0;border-top:1px solid var(--line)}
+.person .mono{width:72px;height:92px;font-size:1.6rem;grid-row:1 / span 3}
+.person h3{font-size:1.45rem}
+.p-role{color:var(--muted);margin:0}
+.p-detail{margin:10px 0 0;font-size:15.5px;grid-column:2}
+.p-detail div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:3px 0}
+.p-detail dt{color:var(--muted)}
+.p-detail dd{margin:0}
+.person .linkbtn{grid-column:2;justify-self:start;margin-top:10px;font-weight:600}
+@media (min-width:760px){.team{grid-template-columns:1fr 1fr;column-gap:48px}}
+@media (min-width:1100px){.team{grid-template-columns:1fr 1fr 1fr}}
+
+/* first visit */
+.visit-grid{display:grid;gap:40px}
+.room-photo{aspect-ratio:4/5;max-height:640px}
+.room-photo img{object-position:40% 50%}
+.steps-list{list-style:none;margin:0;padding:0;counter-reset:v}
+.steps-list li{counter-increment:v;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.steps-list li::before{content:counter(v);font-family:var(--serif);font-size:1.6rem;color:var(--oak);line-height:1.1}
+.steps-list h3{font-size:1.3rem;margin-bottom:6px}
+.steps-list p{margin:0;color:var(--muted)}
+.side-notes{display:grid;gap:16px;margin-top:36px}
+.side-note{padding:22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.side-note h3{display:flex;gap:10px;align-items:center;font-size:1.3rem;margin-bottom:8px}
+.side-note h3 .ico{color:var(--oak)}
+.side-note p{margin:0;color:var(--ink)}
+.side-note p + p{margin-top:8px}
+.side-note.urgent-note{background:var(--forest);border-color:var(--forest)}
+.side-note.urgent-note h3,.side-note.urgent-note p{color:#EEF2EC}
+.side-note.urgent-note h3 .ico{color:var(--oak-soft)}
+.side-note.urgent-note a{color:#fff}
+@media (min-width:900px){.visit-grid{grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}.side-notes{grid-template-columns:1fr 1fr}.room-photo{position:sticky;top:100px}}
+
+/* fees */
+.fees-grid{display:grid;gap:40px}
+.fee-table{width:100%;border-collapse:collapse;font-size:16px}
+.fee-table caption{text-align:left;font-weight:600;color:var(--muted);font-size:15px;padding-bottom:10px}
+.fee-table th,.fee-table td{text-align:left;padding:13px 8px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.fee-table thead th{font-size:14px;color:var(--muted);font-weight:500;border-bottom-color:var(--line-strong)}
+.fee-table td:last-child,.fee-table th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.fee-table td:nth-child(2),.fee-table th:nth-child(2){white-space:nowrap;color:var(--muted)}
+.fee-table tbody th{font-weight:500}
+.billing p{max-width:60ch}
+.billing h3{margin:28px 0 10px;font-size:1.35rem}
+.billing h3:first-child{margin-top:0}
+@media (min-width:900px){.fees-grid{grid-template-columns:1.1fr .9fr;gap:72px}}
+
+/* visit us */
+.find-grid{display:grid;gap:40px}
+.map{border-radius:18px;overflow:hidden;background:var(--sage-soft);border:1px solid var(--line)}
+.map svg{display:block;width:100%;height:auto}
+.addr{font-family:var(--serif);font-size:1.5rem;color:var(--forest);line-height:1.3;margin:0 0 12px}
+.hours{margin:0}
+.hours div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hours dt{font-weight:500}
+.hours dd{margin:0;color:var(--muted)}
+.hours .today dt::after{content:" (today)";font-weight:400;color:var(--forest)}
+.info-blocks{display:grid;gap:26px;margin-top:34px}
+.info h3{display:flex;gap:10px;align-items:center;font-size:1.3rem;margin-bottom:8px}
+.info h3 .ico{color:var(--oak)}
+.info p{margin:0;color:var(--muted)}
+.contact-line{display:flex;gap:10px;align-items:center;margin:10px 0}
+.contact-line .ico{color:var(--oak)}
+@media (min-width:900px){.find-grid{grid-template-columns:1fr 1fr;gap:72px}.info-blocks{grid-template-columns:1fr 1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-family:var(--serif);font-size:1.3rem;color:var(--forest)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{width:22px;height:22px;flex:none;position:relative}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.6px;background:var(--oak);transition:transform .35s var(--ease)}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] summary .pm::after{transform:rotate(0)}
+.faq .ans{padding:0 0 22px;color:var(--muted);max-width:66ch}
+.faq .ans p:last-child{margin:0}
+
+/* footer */
+.foot{background:var(--forest);color:#DCE5DA;padding:64px 0 28px}
+.foot a{color:#fff}
+.foot-grid{display:grid;gap:32px}
+.foot .brand{color:#fff}
+.foot .brand-name small{color:#C4D1C2}
+.foot h2{font-family:var(--sans);font-size:15px;font-weight:600;color:#fff;margin-bottom:10px;letter-spacing:0}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin-bottom:6px}
+.foot p{margin:0 0 6px}
+.foot-base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.foot :focus-visible{outline-color:var(--oak-soft)}
+@media (min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.9l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v2.9a2 2 0 0 1-2 2.1A16.5 16.5 0 0 1 4.5 5.6a2 2 0 0 1 2.1-2.1z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6.5" width="12" height="11" rx="2"/><path d="M15 10.5l5.5-3v9l-5.5-3"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4.5 16.5v-4l2-5h11l2 5v4zM6.5 16.5v2M17.5 16.5v2M4.5 12.5h15M7.5 14.5h1M15.5 14.5h1"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24"><circle cx="11" cy="4.5" r="1.6"/><path d="M11 7.5v6h5l2.5 5.5"/><path d="M11 10.5h4.5"/><path d="M8.5 10a5.5 5.5 0 1 0 6.6 8"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.8l9 15.7H3z"/><path d="M12 10v4.5M12 17.2v.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M12 20.5c-4.4 0-7.5-3.5-7.5-8.2S8 4 12 3.5c4 .5 7.5 4.1 7.5 8.8s-3.1 8.2-7.5 8.2zM12 20.5V7.5M12 12l-3-2.5M12 15.5l3.2-2.6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.5v-3.5H6.5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 30 36"><path d="M3 34V15a12 12 0 0 1 24 0v19z"/><path d="M15 29c-3.6 0-6-2.8-6-6.6S11.8 15.5 15 15c3.2.5 6 3.6 6 7.4S18.6 29 15 29zM15 29V19"/></symbol>
+  </defs>
+</svg>
+
+<div class="label-bar"><p>Sample design by Oceanalt. Alder House Medical is a fictional clinic.</p></div>
+<div class="chip-row" id="chip-row" role="status" aria-live="polite" hidden><div class="wrap chip" id="chip"></div></div>
+
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#main" aria-label="Alder House Medical, home">
+      <svg class="ico" viewBox="0 0 30 36" aria-hidden="true" style="width:30px;height:36px;stroke-width:1.5"><use href="#i-mark"/></svg>
+      <span class="brand-name">Alder House<small>Medical, Paddington</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#practitioners">Practitioners</a></li>
+        <li><a href="#first-visit">First visit</a></li>
+        <li><a href="#fees">Fees</a></li>
+        <li><a href="#visit">Find us</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#account" class="acct-link">Sign in</a></li>
+      </ul>
+    </nav>
+    <a class="head-phone" href="tel:+61255504120"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(02) 5550 4120</a>
+    <a class="btn small head-book" href="#book" data-open-book>Book</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span></button>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Main" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#services">Services and fees</a></li>
+        <li><a href="#practitioners">Practitioners</a></li>
+        <li><a href="#first-visit">Your first visit</a></li>
+        <li><a href="#visit">Find us and hours</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#manage" data-open-manage>Manage a booking</a></li>
+        <li><a href="#account" class="acct-link">Sign in</a></li>
+      </ul>
+      <a class="btn" href="#book" data-open-book>Book an appointment</a>
+      <a class="m-phone" href="tel:+61255504120"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call (02) 5550 4120</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="app" id="app" aria-labelledby="app-title" hidden><div class="wrap" id="app-inner"></div></section>
+<div id="site">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title">General practice, with time to talk.</h1>
+        <p class="hero-lede">Doctors, a physio and mental health care in a quiet house on Fenwick Lane, Paddington. Open six days. Book online in a couple of minutes.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#book" data-open-book>Book an appointment</a>
+          <a class="btn ghost" href="tel:+61255504120"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(02) 5550 4120</a>
+        </div>
+        <div class="next" id="next-avail" aria-live="polite">
+          <svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>
+          <div>
+            <p class="next-label">Next available GP appointment</p>
+            <p class="next-when" id="next-when">Checking the book</p>
+            <p class="next-who" id="next-who"></p>
+            <button class="linkbtn" type="button" id="next-book" hidden>Book this time</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="arch hero-photo reveal-arch">
+          <img src="reception.webp" width="1280" height="720" alt="The reception at Alder House: oak counter, forest green armchairs and an olive tree in a stone pot, lit by a tall window." fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="urgent" role="note" aria-label="Emergencies">
+    <div class="wrap urgent-in">
+      <svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>
+      <p><strong>In an emergency call 000.</strong> For something urgent that isn't life-threatening, call us and we'll do our best to see you that day. After hours, call healthdirect on <a href="tel:1800022222">1800 022 222</a>.</p>
+    </div>
+  </div>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="services-title">Services</h2>
+        <p>Every appointment shows its length and private fee up front. Medicare rebates apply to eligible services, and some are bulk billed. <a href="#fees">How billing works</a>.</p>
+      </div>
+      <div class="svc-grid" id="svc-groups"></div>
+    </div>
+  </section>
+
+  <section class="section book-sec" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="book-title">Book an appointment</h2>
+        <p>Choose a service, a practitioner and a time that suits you. If you'd rather talk it through, call reception on <a href="tel:+61255504120">(02) 5550 4120</a>.</p>
+      </div>
+      <span id="manage" style="position:relative;top:-90px;display:block" aria-hidden="true"></span>
+      <div class="tabs" role="tablist" aria-label="Appointments">
+        <button class="tab" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="true" type="button">Book</button>
+        <button class="tab" role="tab" id="tab-manage" aria-controls="panel-manage" aria-selected="false" tabindex="-1" type="button">Manage a booking</button>
+      </div>
+
+      <div class="booker">
+        <div class="booker-main">
+          <!-- BOOK PANEL -->
+          <div id="panel-book" role="tabpanel" aria-labelledby="tab-book">
+            <ol class="progress" id="progress" aria-label="Booking steps"></ol>
+            <p class="p-count" id="p-count"></p>
+            <div class="resched-banner" id="resched-banner" hidden></div>
+
+            <section class="step" id="step-1" aria-labelledby="s1-h">
+              <h3 id="s1-h" tabindex="-1">What do you need?</h3>
+              <p class="step-intro">Not sure which to choose? A standard consultation suits most single concerns.</p>
+              <div class="err-summary" id="s1-err" role="alert" hidden></div>
+              <fieldset>
+                <legend>Service</legend>
+                <div class="opts two" id="svc-options"></div>
+              </fieldset>
+              <fieldset class="modality" id="modality">
+                <legend>How would you like to be seen?</legend>
+                <div class="opts two">
+                  <label class="opt"><input type="radio" name="modality" value="in-person" checked><span class="opt-body"><span class="opt-title">In person</span><span class="opt-meta">At 27 Fenwick Lane, Paddington</span></span></label>
+                  <label class="opt" id="tele-opt"><input type="radio" name="modality" value="telehealth"><span class="opt-body"><span class="opt-title">Telehealth video call</span><span class="opt-meta">We text you a link before your time</span></span></label>
+                </div>
+                <p class="note" id="modality-note"></p>
+              </fieldset>
+              <div class="step-actions"><span class="spacer"></span><button class="btn" type="button" data-next="1">Continue</button></div>
+            </section>
+
+            <section class="step" id="step-2" aria-labelledby="s2-h" hidden>
+              <h3 id="s2-h" tabindex="-1">Who would you like to see?</h3>
+              <p class="step-intro" id="s2-intro"></p>
+              <fieldset>
+                <legend class="vh">Practitioner</legend>
+                <div class="opts" id="prac-options"></div>
+              </fieldset>
+              <div class="step-actions"><button class="btn ghost" type="button" data-back="2">Back</button><button class="btn" type="button" data-next="2">Continue</button></div>
+            </section>
+
+            <section class="step" id="step-3" aria-labelledby="s3-h" hidden>
+              <h3 id="s3-h" tabindex="-1">Choose a time</h3>
+              <p class="step-intro" id="s3-intro"></p>
+              <div class="notice" id="s3-notice" role="status"></div>
+              <div class="week-nav">
+                <button class="icon-btn" type="button" id="wk-prev"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg><span class="lbl">Previous week</span><span class="vh">Previous week</span></button>
+                <p id="week-label" aria-live="polite"></p>
+                <button class="icon-btn" type="button" id="wk-next"><span class="lbl">Next week</span><span class="vh">Next week</span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+              </div>
+              <div class="days" id="days" role="group" aria-label="Days this week"></div>
+              <div id="slot-area"></div>
+              <div class="slot-summary" id="slot-summary" role="status" aria-live="polite"></div>
+              <p class="err" id="s3-err" role="alert" hidden></p>
+              <div class="step-actions"><button class="btn ghost" type="button" data-back="3">Back</button><button class="btn" type="button" data-next="3">Continue</button></div>
+            </section>
+
+            <section class="step" id="step-4" aria-labelledby="s4-h" hidden>
+              <h3 id="s4-h" tabindex="-1">Your details</h3>
+              <p class="step-intro">We use these to confirm your booking and get your file ready. Fields are required unless marked optional.</p>
+              <div class="err-summary" id="s4-err" tabindex="-1" role="alert" hidden></div>
+              <form id="details" novalidate>
+                <fieldset id="for-wrap" style="margin-bottom:22px" hidden><legend>Who is this appointment for?</legend><div class="opts two" id="for-opts"></div></fieldset>
+                <fieldset style="margin-bottom:22px">
+                  <legend>Have you been to Alder House before?</legend>
+                  <div class="opts two">
+                    <label class="opt"><input type="radio" name="ptype" value="new" checked><span class="opt-body"><span class="opt-title">I'm a new patient</span></span></label>
+                    <label class="opt"><input type="radio" name="ptype" value="returning"><span class="opt-body"><span class="opt-title">I've been before</span></span></label>
+                  </div>
+                </fieldset>
+                <div class="form-grid two">
+                  <div class="field"><label for="f-first">First name</label><input id="f-first" name="first" type="text" autocomplete="given-name" aria-describedby="f-first-err"><p class="err" id="f-first-err" hidden></p></div>
+                  <div class="field"><label for="f-last">Last name</label><input id="f-last" name="last" type="text" autocomplete="family-name" aria-describedby="f-last-err"><p class="err" id="f-last-err" hidden></p></div>
+                </div>
+                <fieldset class="field" id="f-dob" style="margin-top:18px" aria-describedby="f-dob-hint f-dob-err">
+                  <legend class="flabel" style="margin-bottom:4px">Date of birth</legend>
+                  <p class="hint" id="f-dob-hint">For example, 27 3 1985</p>
+                  <div class="dob">
+                    <div class="field"><label for="f-dob-d">Day</label><input id="f-dob-d" type="text" inputmode="numeric" maxlength="2" autocomplete="bday-day"></div>
+                    <div class="field"><label for="f-dob-m">Month</label><input id="f-dob-m" type="text" inputmode="numeric" maxlength="2" autocomplete="bday-month"></div>
+                    <div class="field y"><label for="f-dob-y">Year</label><input id="f-dob-y" type="text" inputmode="numeric" maxlength="4" autocomplete="bday-year"></div>
+                  </div>
+                  <p class="err" id="f-dob-err" hidden></p>
+                </fieldset>
+                <div class="form-grid two" style="margin-top:18px">
+                  <div class="field"><label for="f-mobile">Mobile number</label><p class="hint" id="f-mobile-hint">An Australian mobile, like 0412 345 678</p><input id="f-mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-mobile-hint f-mobile-err"><p class="err" id="f-mobile-err" hidden></p></div>
+                  <div class="field"><label for="f-email">Email</label><p class="hint" id="f-email-hint">We send your confirmation here</p><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="f-email-hint f-email-err"><p class="err" id="f-email-err" hidden></p></div>
+                </div>
+                <div class="new-only" id="new-only">
+                  <div class="form-grid" style="margin-top:18px">
+                    <div class="field"><label for="f-street">Street address</label><input id="f-street" type="text" autocomplete="address-line1" aria-describedby="f-street-err"><p class="err" id="f-street-err" hidden></p></div>
+                  </div>
+                  <div class="form-grid two" style="margin-top:18px">
+                    <div class="field"><label for="f-suburb">Suburb</label><input id="f-suburb" type="text" autocomplete="address-level2" aria-describedby="f-suburb-err"><p class="err" id="f-suburb-err" hidden></p></div>
+                    <div class="field"><label for="f-postcode">Postcode</label><input id="f-postcode" type="text" inputmode="numeric" maxlength="4" autocomplete="postal-code" aria-describedby="f-postcode-err"><p class="err" id="f-postcode-err" hidden></p></div>
+                  </div>
+                  <div class="form-grid" style="margin-top:18px">
+                    <div class="field"><label for="f-medicare">Medicare card number <span class="opt-lbl">(optional)</span></label><p class="hint" id="f-medicare-hint">The 10 digits on the front of your card. You can also bring the card on the day.</p><input id="f-medicare" type="text" inputmode="numeric" maxlength="14" autocomplete="off" aria-describedby="f-medicare-hint f-medicare-err f-medicare-privacy"><p class="err" id="f-medicare-err" hidden></p><p class="privacy" id="f-medicare-privacy">This demo doesn't store or send your Medicare number. It is only checked for format, then forgotten.</p></div>
+                  </div>
+                </div>
+                <div class="form-grid" style="margin-top:18px">
+                  <div class="field"><label for="f-reason">Reason for visit <span class="opt-lbl">(optional)</span></label><p class="hint" id="f-reason-hint">A few words help your practitioner prepare. Only they and reception see it.</p><textarea id="f-reason" maxlength="200" aria-describedby="f-reason-hint f-reason-count"></textarea><p class="counter" id="f-reason-count" aria-live="polite">200 characters left</p></div>
+                  <label class="check"><input type="checkbox" id="f-concession"><span>I have a concession card. GP appointments are bulk billed, so there's nothing to pay. Bring the card on the day.</span></label>
+                  <label class="check"><input type="checkbox" id="f-sms" checked><span>Send me an SMS reminder the day before. You can reply STOP at any time.</span></label>
+                </div>
+              </form>
+              <div class="step-actions"><button class="btn ghost" type="button" data-back="4">Back</button><button class="btn" type="button" data-next="4">Review booking</button></div>
+            </section>
+
+            <section class="step" id="step-5" aria-labelledby="s5-h" hidden>
+              <h3 id="s5-h" tabindex="-1">Check and confirm</h3>
+              <p class="step-intro" id="s5-intro">Have a quick look. You can change anything before you confirm.</p>
+              <dl class="review" id="review"></dl>
+              <p class="fee-note" id="fee-note"></p>
+              <div class="step-actions"><button class="btn ghost" type="button" data-back="5">Back</button><button class="btn" type="button" id="confirm-btn">Confirm appointment</button></div>
+            </section>
+
+            <section class="step" id="step-6" aria-labelledby="s6-h" hidden>
+              <div class="confirm-head"><span class="confirm-tick" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><h3 id="s6-h" tabindex="-1">You're booked in</h3></div>
+              <p id="s6-lede"></p>
+              <div id="ticket"></div>
+              <div class="confirm-actions">
+                <button class="btn" type="button" id="ics-btn"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Add to calendar</button>
+                <button class="btn ghost" type="button" id="again-btn">Book another appointment</button>
+              </div>
+              <div class="after-book" id="after-book"></div>
+              <div class="confirm-cols" style="margin-top:28px">
+                <div><h4>What to bring</h4><ul id="bring"></ul></div>
+                <div><h4>Need to change or cancel?</h4><p>Please give us 24 hours notice so someone else can have the time. Use <button class="linkbtn" type="button" id="to-manage">Manage a booking</button> with your reference and mobile, or call <a href="tel:+61255504120">(02) 5550 4120</a>.</p></div>
+              </div>
+              <p class="demo-note">Demo only: no real appointment was made. No real appointment, data or payment is used.</p>
+            </section>
+          </div>
+
+          <!-- MANAGE PANEL -->
+          <div id="panel-manage" class="manage-panel" role="tabpanel" aria-labelledby="tab-manage" hidden>
+            <h3 id="m-h" tabindex="-1" style="font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:8px">Find your appointment</h3>
+            <p class="step-intro">Enter the reference from your confirmation and the mobile you booked with.</p>
+            <form id="manage-form" novalidate>
+              <div class="form-grid two">
+                <div class="field"><label for="m-ref">Booking reference</label><p class="hint" id="m-ref-hint">It starts with AH, for example AH-48271</p><input id="m-ref" type="text" autocomplete="off" autocapitalize="characters" aria-describedby="m-ref-hint m-ref-err"><p class="err" id="m-ref-err" hidden></p></div>
+                <div class="field"><label for="m-mobile">Mobile number</label><p class="hint" id="m-mobile-hint">The one you booked with</p><input id="m-mobile" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="m-mobile-hint m-mobile-err"><p class="err" id="m-mobile-err" hidden></p></div>
+              </div>
+              <div class="step-actions" style="border-top:0;padding-top:0;margin-top:20px"><button class="btn" type="submit">Find my appointment</button></div>
+            </form>
+            <div class="manage-msg" id="m-msg" role="status" aria-live="polite"></div>
+            <div class="manage-card" id="m-card" hidden></div>
+          </div>
+        </div>
+        <aside class="booker-aside" aria-label="Your booking so far">
+          <h3>Your booking</h3>
+          <div class="sum" id="sum"></div>
+          <p class="aside-note">In an emergency call 000. Online booking isn't watched in real time.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="practitioners" aria-labelledby="prac-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="prac-title">Practitioners</h2>
+        <p>Five GPs and a physiotherapist. You're welcome to see the same person each time, and between us we speak eleven languages.</p>
+      </div>
+      <ul class="team" id="team"></ul>
+    </div>
+  </section>
+
+  <section class="section tint" id="first-visit" aria-labelledby="fv-title">
+    <div class="wrap visit-grid">
+      <div class="arch room-photo">
+        <img src="room.webp" width="1280" height="720" loading="lazy" alt="A consult room with an oak desk, a green couch and soft light from a large window.">
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:24px">
+          <h2 id="fv-title">Your first visit</h2>
+          <p>A new practice can feel like a lot of forms. Here's what actually happens.</p>
+        </div>
+        <ol class="steps-list">
+          <li><div><h3>Arrive ten minutes early</h3><p>Reception will check your details and give you a short health history form on a tablet or paper, whichever you prefer.</p></div></li>
+          <li><div><h3>Bring what you have</h3><p>Your Medicare card, any concession card, a list of medicines you take, and recent results or referral letters if you have them.</p></div></li>
+          <li><div><h3>Take your time with the doctor</h3><p>Tell us what matters most to you today. If there's more to cover than one visit allows, we'll book a follow-up rather than rush.</p></div></li>
+          <li><div><h3>Leave with a plan</h3><p>Scripts and referrals are sent to your phone. Results come back to your practitioner, who will contact you if anything needs follow-up.</p></div></li>
+        </ol>
+        <div class="side-notes">
+          <div class="side-note"><h3><svg class="ico" aria-hidden="true"><use href="#i-video"/></svg>Telehealth</h3><p>Many appointments can be done by video. Your practitioner will decide if it suits your concern; some things need an in-person visit.</p><p>Medicare rebates for telehealth have their own rules. Reception can tell you whether yours is eligible before you book.</p></div>
+          <div class="side-note urgent-note"><h3><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg>When it can't wait</h3><p><strong>In an emergency call 000.</strong> For something urgent during opening hours, call us first. After hours, call healthdirect on <a href="tel:1800022222">1800 022 222</a>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fees" aria-labelledby="fees-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fees-title">Fees and billing</h2>
+        <p>Private fees, listed plainly. We claim your Medicare rebate on the spot, so you only pay the difference.</p>
+      </div>
+      <div class="fees-grid">
+        <table class="fee-table">
+          <caption>Private fees, per appointment</caption>
+          <thead><tr><th scope="col">Service</th><th scope="col">Length</th><th scope="col">Fee</th></tr></thead>
+          <tbody id="fee-rows"></tbody>
+        </table>
+        <div class="billing">
+          <h3>Medicare rebates</h3>
+          <p>Medicare rebates apply to eligible services. With your card on file, we process the rebate when you pay and it goes straight back to your account.</p>
+          <h3>Bulk billing</h3>
+          <p>Children under 16 and concession card holders are bulk billed for GP appointments. Bring your concession card each visit.</p>
+          <h3>Physiotherapy</h3>
+          <p>Physio is billed privately. If you have private health extras, we can claim on the spot. If your GP has written you a care plan, bring it along.</p>
+          <h3>Vaccines and procedures</h3>
+          <p>Some travel vaccines and procedures have an extra cost. Your practitioner will tell you before anything is charged.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="visit" aria-labelledby="visit-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="visit-title">Find us</h2>
+      </div>
+      <div class="find-grid">
+        <div>
+          <p class="addr">27 Fenwick Lane<br>Paddington NSW 2021</p>
+          <p class="contact-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+61255504120">(02) 5550 4120</a></p>
+          <p class="contact-line"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><a href="mailto:hello@alderhouse.example">hello@alderhouse.example</a></p>
+          <div class="map" style="margin-top:24px">
+            <svg viewBox="0 0 600 380" role="img" aria-labelledby="map-t">
+              <title id="map-t">Sketch map: Alder House is on Fenwick Lane, a short walk south of Oxford Street, with bus stops on Oxford Street.</title>
+              <rect width="600" height="380" fill="#D6DED0"/>
+              <g fill="#E4E7DE"><rect x="40" y="150" width="150" height="80" rx="6"/><rect x="230" y="150" width="140" height="80" rx="6"/><rect x="410" y="150" width="150" height="80" rx="6"/><rect x="40" y="270" width="150" height="90" rx="6"/><rect x="410" y="270" width="150" height="90" rx="6"/><rect x="40" y="20" width="230" height="70" rx="6"/><rect x="330" y="20" width="230" height="70" rx="6"/></g>
+              <rect x="0" y="100" width="600" height="38" fill="#FAFAF7"/>
+              <rect x="200" y="138" width="20" height="242" fill="#FAFAF7"/>
+              <rect x="380" y="138" width="20" height="242" fill="#FAFAF7"/>
+              <rect x="220" y="240" width="160" height="18" fill="#FAFAF7"/>
+              <rect x="270" y="0" width="60" height="100" fill="#FAFAF7"/>
+              <g fill="#AEBCA6"><circle cx="470" cy="315" r="16"/><circle cx="500" cy="300" r="12"/><circle cx="520" cy="330" r="14"/><circle cx="95" cy="315" r="12"/></g>
+              <text x="30" y="125" font-family="Hanken Grotesk, sans-serif" font-size="15" fill="#55625A">Oxford Street</text>
+              <text x="230" y="278" font-family="Hanken Grotesk, sans-serif" font-size="13" fill="#55625A">Fenwick Lane</text>
+              <g transform="translate(470 104)"><rect width="34" height="28" rx="6" fill="#FAFAF7" stroke="#1F3D31" stroke-width="1.6"/><text x="17" y="19" font-family="Hanken Grotesk, sans-serif" font-size="12" font-weight="600" fill="#1F3D31" text-anchor="middle">Bus</text></g>
+              <g transform="translate(300 236)"><path d="M0 0c-14-16-22-26-22-38a22 22 0 0 1 44 0C22-26 14-16 0 0z" fill="#1F3D31"/><circle cy="-38" r="7" fill="#F0F1EC"/></g>
+              <text x="300" y="312" font-family="Hedvig Letters Serif, Georgia, serif" font-size="18" fill="#1F3D31" text-anchor="middle">Alder House</text>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:1.45rem;margin-bottom:10px">Opening hours</h3>
+          <dl class="hours" id="hours">
+            <div data-d="1"><dt>Monday</dt><dd>8 am to 6 pm</dd></div>
+            <div data-d="2"><dt>Tuesday</dt><dd>8 am to 6 pm</dd></div>
+            <div data-d="3"><dt>Wednesday</dt><dd>8 am to 6 pm</dd></div>
+            <div data-d="4"><dt>Thursday</dt><dd>8 am to 6 pm</dd></div>
+            <div data-d="5"><dt>Friday</dt><dd>8 am to 6 pm</dd></div>
+            <div data-d="6"><dt>Saturday</dt><dd>9 am to 1 pm</dd></div>
+            <div data-d="0"><dt>Sunday and public holidays</dt><dd>Closed</dd></div>
+          </dl>
+          <div class="info-blocks">
+            <div class="info"><h3><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg>Parking and transport</h3><p>Two-hour street parking on Fenwick Lane, plus a drop-off bay at the door. Buses stop on Oxford Street, a two-minute walk away.</p></div>
+            <div class="info"><h3><svg class="ico" aria-hidden="true"><use href="#i-access"/></svg>Accessibility</h3><p>Step-free entry from the lane, wide doors and an accessible toilet. Every consult room is on the ground floor. Assistance animals are welcome.</p></div>
+            <div class="info"><h3><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg>Interpreters</h3><p>We can book a free phone interpreter for your appointment. Let reception know the language when you book.</p></div>
+            <div class="info"><h3><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg>Quiet times</h3><p>If waiting rooms are hard for you, ask for the first appointment of the day or a call when we're ready.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="faq-title">Questions</h2></div>
+      <div class="faq">
+        <details><summary>Do you bulk bill?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>For children under 16 and concession card holders, yes, for GP appointments. Everyone else pays the private fee and gets the Medicare rebate back on the spot.</p></div></details>
+        <details><summary>Do I need a referral for physio?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>No. You can book physio directly. If your GP has given you a care plan, bring it to your first visit.</p></div></details>
+        <details><summary>Can I get a script or referral by telehealth?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Often, yes. Your practitioner will decide what's safe to do by video and will ask you to come in if they need to examine you.</p></div></details>
+        <details><summary>What if I'm running late?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Call us. We'll keep your time if we can, or find you the next one. Being more than ten minutes late usually means a shorter visit.</p></div></details>
+        <details><summary>How do I cancel or change a booking?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Use <a href="#manage" data-open-manage>Manage a booking</a> with your reference and mobile, or call reception. Please give 24 hours notice.</p></div></details>
+        <details><summary>Can I bring someone with me?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Of course. A family member, friend or carer is welcome in the room with you.</p></div></details>
+        <details><summary>Is my information kept private?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Your records are only seen by the people caring for you. Ask reception for a copy of our privacy policy at any time.</p></div></details>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#main" aria-label="Alder House Medical, back to top">
+          <svg class="ico" viewBox="0 0 30 36" aria-hidden="true" style="width:30px;height:36px;stroke-width:1.5"><use href="#i-mark"/></svg>
+          <span class="brand-name">Alder House<small>Medical, Paddington</small></span>
+        </a>
+        <p style="margin-top:18px">27 Fenwick Lane, Paddington NSW 2021</p>
+        <p><a href="tel:+61255504120">(02) 5550 4120</a></p>
+      </div>
+      <div><h2>Hours</h2><p>Monday to Friday, 8 am to 6 pm</p><p>Saturday, 9 am to 1 pm</p><p>Sunday, closed</p></div>
+      <div><h2>Appointments</h2><ul><li><a href="#book" data-open-book>Book an appointment</a></li><li><a href="#manage" data-open-manage>Manage a booking</a></li><li><a href="#fees">Fees and billing</a></li><li><a href="#account">Your account</a></li></ul></div>
+      <div><h2>Urgent help</h2><p>In an emergency call 000.</p><p>healthdirect, after hours: <a href="tel:1800022222">1800 022 222</a></p></div>
+    </div>
+    <div class="foot-base">
+      <p>Sample design by Oceanalt. Alder House Medical is a fictional clinic.</p>
+      <p>Demo only: no real appointment, data or payment is used. Photos are illustrative. <a href="reception/" style="color:#C4D1C2">Staff view (demo)</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="pay-dlg" id="pay-dlg" aria-labelledby="pay-h">
+  <div class="pay">
+    <div class="pay-head"><h2 id="pay-h">Pay for your appointment</h2><button class="icon-btn" type="button" id="pay-close"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg><span class="vh">Close</span></button></div>
+    <p class="test-pill">Test mode. No money moves.</p>
+    <p class="pay-amt" id="pay-amt"></p>
+    <p class="pay-for" id="pay-for"></p>
+    <div id="pay-main">
+      <div class="wallets">
+        <button type="button" class="wallet" data-wallet="Apple Pay">Pay with Apple&nbsp;Pay</button>
+        <button type="button" class="wallet light" data-wallet="Google Pay">Pay with Google&nbsp;Pay</button>
+      </div>
+      <p class="or"><span>or pay by card</span></p>
+      <form id="card-form" novalidate>
+        <div class="err-summary" id="card-err" tabindex="-1" role="alert" hidden></div>
+        <div class="form-grid">
+          <div class="field"><label for="c-name">Name on card</label><input id="c-name" type="text" autocomplete="cc-name" aria-describedby="c-name-err"><p class="err" id="c-name-err" hidden></p></div>
+          <div class="field"><label for="c-number">Card number</label><div class="card-num"><input id="c-number" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="23" aria-describedby="c-brand c-number-err"><span class="card-brand" id="c-brand" aria-live="polite"></span></div><p class="err" id="c-number-err" hidden></p></div>
+        </div>
+        <div class="form-grid two" style="margin-top:16px;grid-template-columns:1fr 1fr">
+          <div class="field"><label for="c-exp">Expiry</label><input id="c-exp" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="cc-exp" maxlength="5" aria-describedby="c-exp-err"><p class="err" id="c-exp-err" hidden></p></div>
+          <div class="field"><label for="c-cvc">Security code</label><input id="c-cvc" type="text" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="c-cvc-err"><p class="err" id="c-cvc-err" hidden></p></div>
+        </div>
+        <p class="hint" style="margin-top:12px">Test cards: 4242 4242 4242 4242 is approved and 4000 0000 0000 0002 is declined. Any future expiry and any security code.</p>
+        <button class="btn" type="submit" id="card-pay" style="width:100%;margin-top:16px"></button>
+      </form>
+    </div>
+    <div id="pay-sheet" class="pay-sheet" hidden aria-live="polite">
+      <div class="ring" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg></div>
+      <p id="pay-sheet-msg"></p>
+    </div>
+    <div id="pay-done" hidden>
+      <p class="pay-ok"><strong>Paid.</strong> <span id="pay-done-msg"></span></p>
+      <div class="confirm-actions"><button class="btn" type="button" id="pay-receipt"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Download receipt</button><button class="btn ghost" type="button" id="pay-finish">Done</button></div>
+    </div>
+    <p class="demo-note">Demo only: no real appointment, data or payment is used.</p>
+  </div>
+</dialog>
+
+<script src="core.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+/* ---------- data ---------- */
+var CLINIC={name:'Alder House Medical',address:'27 Fenwick Lane, Paddington NSW 2021',phone:'(02) 5550 4120'};
+var GPS=['okafor','lindqvist','tan','mehta','haddad'];
+var PRACS=[
+ {id:'okafor',name:'Dr Amara Okafor',short:'Dr Okafor',role:'General practitioner',init:'AO',tone:'t-forest',langs:'English, Igbo',interests:"Women's health, skin checks and long-term conditions",days:{1:[480,960],2:[480,960],4:[480,960],5:[480,960]}},
+ {id:'lindqvist',name:'Dr Hugo Lindqvist',short:'Dr Lindqvist',role:'General practitioner',init:'HL',tone:'t-oak',langs:'English, Swedish',interests:"Travel medicine, men's health and sport",days:{1:[600,1080],3:[600,1080],4:[600,1080],6:[540,780]}},
+ {id:'tan',name:'Dr Mei Lin Tan',short:'Dr Tan',role:'General practitioner',init:'MT',tone:'t-heather',langs:'English, Mandarin, Cantonese',interests:"Children's health, families and mental health",days:{2:[480,1020],3:[480,1020],5:[480,1020],6:[540,780]}},
+ {id:'mehta',name:'Dr Rohan Mehta',short:'Dr Mehta',role:'General practitioner',init:'RM',tone:'t-moss',langs:'English, Hindi, Gujarati',interests:"Skin checks, men's health and travel",days:{1:[540,1080],2:[540,1080],3:[540,1080],5:[540,1080]}},
+ {id:'haddad',name:'Dr Nadia Haddad',short:'Dr Haddad',role:'General practitioner',init:'NH',tone:'t-clay',langs:'English, Arabic, French',interests:"Women's health, pregnancy and mental health",days:{2:[510,930],4:[510,930],5:[510,930]}},
+ {id:'marchetti',name:'Sofia Marchetti',short:'Sofia',role:'Physiotherapist',init:'SM',tone:'t-sage',langs:'English, Italian',interests:'Back and neck pain, running injuries and recovery after surgery',days:{1:[480,1080],3:[480,1080],4:[480,1080],6:[540,780]}}
+];
+var SERVICES=[
+ {id:'gp-standard',name:'Standard GP consultation',dur:15,fee:95,tele:true,group:'gp',desc:'For one straightforward concern, a script review or a follow-up.',pracs:GPS},
+ {id:'gp-long',name:'Long GP consultation',dur:30,fee:165,tele:true,group:'gp',desc:'For more than one concern, something new that needs time, or a full check-up.',pracs:GPS},
+ {id:'skin',name:'Skin check',dur:30,fee:150,tele:false,group:'gp',desc:'A head-to-toe look at your skin with a dermatoscope, and a plan for anything to watch.',pracs:['okafor','mehta']},
+ {id:'women',name:"Women's health",dur:30,fee:165,tele:true,group:'gp',desc:'Cervical screening, contraception, pregnancy planning, menopause and anything else on your mind.',pracs:['okafor','haddad']},
+ {id:'men',name:"Men's health",dur:30,fee:165,tele:true,group:'gp',desc:'Heart, prostate and general health checks, with time to ask questions.',pracs:['lindqvist','mehta']},
+ {id:'children',name:"Children's health",dur:15,fee:95,tele:true,group:'gp',desc:'For babies, children and teenagers, from immunisations to the odd rash. Under 16s are bulk billed.',pracs:['tan','lindqvist']},
+ {id:'travel',name:'Travel and vaccinations',dur:30,fee:150,tele:false,group:'more',desc:'Advice before you go and the vaccines you need. Vaccines are charged separately.',pracs:['lindqvist','mehta']},
+ {id:'physio',name:'Physiotherapy',dur:45,fee:135,tele:false,group:'more',desc:'An assessment and treatment plan for back, neck, joint and sports injuries.',pracs:['marchetti']},
+ {id:'mhcp',name:'Mental health care plan',dur:45,fee:220,tele:true,group:'more',desc:"A longer visit to talk about how you're going and, if it helps, set up a plan and referral to a psychologist.",pracs:['tan','haddad']}
+];
+var PRAC={},SVC={};PRACS.forEach(function(p){PRAC[p.id]=p});SERVICES.forEach(function(s){SVC[s.id]=s});
+var MAX_DAYS=41, MAX_WEEK=5, HOLD_MIN=10;
+
+/* ---------- dates ---------- */
+var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function pad(n){return (n<10?'0':'')+n}
+function midnight(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
+function today(){return midnight(new Date())}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parseKey(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
+function dateAt(k,m){var d=parseKey(k);d.setHours(Math.floor(m/60),m%60,0,0);return d}
+function dayDiff(d){return Math.round((midnight(d)-today())/864e5)}
+function fmtTime(m){var h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+pad(mm)+' '+(h<12?'am':'pm')}
+function fmtShort(k){var d=parseKey(k);return DN[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MN[d.getMonth()].slice(0,3)}
+function fmtLong(k){var d=parseKey(k);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]}
+function fmtRel(k){var n=dayDiff(parseKey(k));return n===0?'Today':n===1?'Tomorrow':fmtLong(k)}
+function money(n){return '$'+n.toFixed(0)}
+function monday(d){var x=midnight(d);var w=x.getDay();x.setDate(x.getDate()-((w+6)%7));return x}
+
+/* ---------- storage ---------- */
+var KEY='alderhouse.appointments.v1', mem=null, storageOk=true;
+function load(){if(mem)return mem;try{var raw=window.localStorage.getItem(KEY);var a=raw?JSON.parse(raw):[];mem=Array.isArray(a)?a:[]}catch(e){storageOk=false;mem=[]}return mem}
+function save(){try{window.localStorage.setItem(KEY,JSON.stringify(mem||[]));storageOk=true}catch(e){storageOk=false}}
+function active(){return load().filter(function(a){return a.status==='booked'})}
+function upcoming(){var now=Date.now();return active().filter(function(a){return dateAt(a.date,a.time).getTime()>now}).sort(function(a,b){return dateAt(a.date,a.time)-dateAt(b.date,b.time)})}
+
+/* ---------- availability (deterministic simulation) ---------- */
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function blockBusy(pid,k,m){var n=dayDiff(parseKey(k));var pct=n<=1?60:n<=7?46:32;return hash(pid+'|'+k+'|'+m)%100<pct}
+var TAKEN={};
+function isPast(k,m){return dateAt(k,m).getTime()<Date.now()+30*60000}
+function slotsFor(svc,pid,k,excl){
+  var p=PRAC[pid],d=parseKey(k),wd=d.getDay(),hrs=p.days[wd],out=[];
+  if(!hrs||wd===0)return out;
+  var n=dayDiff(d);if(n<0||n>MAX_DAYS)return out;
+  var step=svc.dur===15?15:30;
+  var booked=active().filter(function(a){return a.pid===pid&&a.date===k&&a.ref!==excl});
+  for(var t=hrs[0];t+svc.dur<=hrs[1];t+=step){
+    if(wd!==6&&t<810&&t+svc.dur>750)continue;
+    if(isPast(k,t))continue;
+    var ok=true;for(var b=t;b<t+svc.dur;b+=15){if(blockBusy(pid,k,b)){ok=false;break}}
+    if(!ok)continue;
+    if(booked.some(function(a){return t<a.time+SVC[a.serviceId].dur&&a.time<t+svc.dur}))continue;
+    if(TAKEN[pid+'|'+k+'|'+t])continue;
+    out.push(t);
+  }
+  return out;
+}
+function daySlots(svc,sel,k,excl){
+  if(sel!=='any')return slotsFor(svc,sel,k,excl).map(function(t){return {t:t,pid:sel}});
+  var ps=svc.pracs.slice(),r=hash(k)%ps.length;ps=ps.slice(r).concat(ps.slice(0,r));
+  var map={};ps.forEach(function(pid){slotsFor(svc,pid,k,excl).forEach(function(t){if(!(t in map))map[t]=pid})});
+  return Object.keys(map).map(Number).sort(function(a,b){return a-b}).map(function(t){return {t:t,pid:map[t]}});
+}
+function nextAvail(svc,sel,excl){for(var i=0;i<=MAX_DAYS;i++){var k=keyOf(addDays(today(),i));var s=daySlots(svc,sel,k,excl);if(s.length)return {date:k,t:s[0].t,pid:s[0].pid}}return null}
+
+/* ---------- state ---------- */
+var state={step:1,maxStep:1,mode:'book',serviceId:null,modality:'in-person',pid:'any',date:null,time:null,slotPid:null,hold:0,week:0,day:null,reschedRef:null,notice:'',lastBooked:null};
+function svc(){return SVC[state.serviceId]}
+function clearSlot(){state.date=null;state.time=null;state.slotPid=null;state.hold=0}
+
+/* ---------- services section, fees, team ---------- */
+function svcRow(s){
+  return '<li class="svc"><span class="svc-name">'+esc(s.name)+'</span><span class="svc-fee">'+money(s.fee)+'</span><p class="svc-desc">'+esc(s.desc)+'</p><p class="svc-meta"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>'+s.dur+' min</span><span><svg class="ico" aria-hidden="true"><use href="#'+(s.tele?'i-video':'i-pin')+'"/></svg>'+(s.tele?'In person or video':'In person only')+'</span><button class="linkbtn" type="button" data-book-svc="'+s.id+'">Book<span class="vh"> '+esc(s.name)+'</span></button></p></li>';
+}
+$('#svc-groups').innerHTML='<div class="svc-group"><h3>General practice</h3><ul class="svc-list">'+SERVICES.filter(function(s){return s.group==='gp'}).map(svcRow).join('')+'</ul></div><div class="svc-group"><h3>Travel, physio and mental health</h3><ul class="svc-list">'+SERVICES.filter(function(s){return s.group==='more'}).map(svcRow).join('')+'</ul></div>';
+$('#fee-rows').innerHTML=SERVICES.map(function(s){return '<tr><th scope="row">'+esc(s.name)+'</th><td>'+s.dur+' min</td><td>'+money(s.fee)+'</td></tr>'}).join('');
+function daysText(p){var ks=Object.keys(p.days).map(Number).sort();return ks.map(function(d){return DN[d].slice(0,3)}).join(', ')}
+$('#team').innerHTML=PRACS.map(function(p){
+  return '<li class="person"><span class="mono '+p.tone+'" aria-hidden="true">'+p.init+'</span><h3>'+esc(p.name)+'</h3><p class="p-role">'+esc(p.role)+'</p><dl class="p-detail"><div><dt>Interests</dt><dd>'+esc(p.interests)+'</dd></div><div><dt>Languages</dt><dd>'+esc(p.langs)+'</dd></div><div><dt>Days</dt><dd>'+daysText(p)+'</dd></div></dl><button class="linkbtn" type="button" data-book-prac="'+p.id+'">Book with '+esc(p.short)+'</button></li>';
+}).join('');
+(function(){var d=new Date().getDay();var row=$('#hours [data-d="'+d+'"]');if(row)row.classList.add('today')})();
+
+/* ---------- tabs ---------- */
+function showTab(which,focus){
+  var book=which==='book';
+  $('#tab-book').setAttribute('aria-selected',book);$('#tab-manage').setAttribute('aria-selected',!book);
+  $('#tab-book').tabIndex=book?0:-1;$('#tab-manage').tabIndex=book?-1:0;
+  $('#panel-book').hidden=!book;$('#panel-manage').hidden=book;
+  if(focus)(book?$('#tab-book'):$('#tab-manage')).focus();
+}
+$('#tab-book').addEventListener('click',function(){showTab('book')});
+$('#tab-manage').addEventListener('click',function(){showTab('manage')});
+$('.tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End'){e.preventDefault();showTab($('#tab-book').getAttribute('aria-selected')==='true'?'manage':'book',true)}});
+
+function scrollToBook(){var el=$('#book');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+
+/* ---------- progress ---------- */
+var LABELS=['Service','Practitioner','Time','Your details','Review','Done'];
+function renderProgress(){
+  var resched=state.mode==='reschedule';
+  $('#progress').hidden=resched;$('#p-count').hidden=resched;
+  $('#progress').innerHTML=LABELS.map(function(l,i){
+    var n=i+1,cur=n===state.step,done=n<state.step||(state.step===6);
+    var canJump=!cur&&state.step!==6&&n<=state.maxStep&&n<6;
+    var inner='<span class="p-dot" aria-hidden="true">'+(done&&!cur?'<svg class="ico" style="width:14px;height:14px;stroke-width:2.2"><use href="#i-check"/></svg>':n)+'</span><span class="p-lbl">'+l+'</span>';
+    var sr='<span class="vh">'+(cur?' (current step)':done?' (done)':'')+'</span>';
+    return '<li class="'+(done?'done':'')+'"'+(cur?' aria-current="step"':'')+'>'+(canJump?'<button type="button" data-goto="'+n+'" aria-label="Step '+n+': '+l+(done?', done':'')+'">'+inner+'</button>':inner+sr)+'</li>';
+  }).join('');
+  $('#p-count').textContent='Step '+state.step+' of 6: '+LABELS[state.step-1];
+  var b=$('#resched-banner');
+  if(resched){var a=findRef(state.reschedRef);b.hidden=false;b.innerHTML='<p>Moving booking <strong>'+esc(a.ref)+'</strong>, '+esc(SVC[a.serviceId].name)+' with '+esc(PRAC[a.pid].name)+'. Currently '+esc(fmtLong(a.date))+' at '+fmtTime(a.time)+'.</p>'}else b.hidden=true;
+}
+
+/* ---------- summary aside ---------- */
+function renderSummary(){
+  var s=svc(),rows=[];
+  if(s){rows.push(['Service',s.name+', '+s.dur+' min']);rows.push(['How',state.modality==='telehealth'?'Telehealth video':'In person']);}
+  if(s)rows.push(['With',state.slotPid?PRAC[state.slotPid].name:(state.pid==='any'?'First available':PRAC[state.pid].name)]);
+  if(state.date)rows.push(['When',fmtLong(state.date)+', '+fmtTime(state.time)]);
+  if(s)rows.push(['Private fee',money(s.fee)]);
+  $('#sum').innerHTML=rows.length?'<dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl>':'<p class="sum-empty">Choose a service to start. Your choices will show here.</p>';
+}
+
+/* ---------- step 1 ---------- */
+function renderStep1(){
+  $('#svc-options').innerHTML=SERVICES.map(function(s){
+    return '<label class="opt"><input type="radio" name="svc" value="'+s.id+'"'+(state.serviceId===s.id?' checked':'')+'><span class="opt-body"><span class="opt-title">'+esc(s.name)+'</span><span class="opt-meta"><span>'+s.dur+' min</span><span>'+money(s.fee)+'</span><span>'+(s.tele?'In person or video':'In person only')+'</span></span></span></label>';
+  }).join('');
+  updateModality();
+}
+function updateModality(){
+  var s=svc(),tele=$('#tele-opt input');
+  if(s&&!s.tele){tele.disabled=true;if(state.modality==='telehealth')state.modality='in-person';$('#modality-note').textContent=s.name+' needs an in-person visit.'}
+  else{tele.disabled=false;$('#modality-note').textContent=s?'Your practitioner may ask you to come in if they need to examine you.':''}
+  $$('input[name=modality]').forEach(function(i){i.checked=i.value===state.modality});
+}
+$('#svc-options').addEventListener('change',function(e){
+  if(e.target.name!=='svc')return;
+  state.serviceId=e.target.value;var s=svc();
+  if(state.pid!=='any'&&s.pracs.indexOf(state.pid)<0)state.pid='any';
+  clearSlot();state.maxStep=Math.min(state.maxStep,2);
+  $('#s1-err').hidden=true;updateModality();renderSummary();renderProgress();
+});
+$('#modality').addEventListener('change',function(e){if(e.target.name==='modality'){state.modality=e.target.value;renderSummary()}});
+
+/* ---------- step 2 ---------- */
+function renderStep2(){
+  var s=svc();
+  $('#s2-intro').textContent=s.name+' is offered by '+(s.pracs.length===1?PRAC[s.pracs[0]].name+'.':s.pracs.length+' of our practitioners. Pick someone, or take the first time that suits.');
+  var opts=[];
+  if(s.pracs.length>1){var na=nextAvail(s,'any');opts.push('<label class="opt"><input type="radio" name="prac" value="any"'+(state.pid==='any'?' checked':'')+'><span class="mono t-sage" aria-hidden="true" style="font-size:.85rem">Any</span><span class="opt-body"><span class="opt-title">First available</span><span class="opt-meta">The earliest time with any of them</span>'+(na?'<span class="opt-next">Next: '+esc(fmtRel(na.date))+', '+fmtTime(na.t)+'</span>':'')+'</span></label>')}
+  s.pracs.forEach(function(pid){var p=PRAC[pid],na=nextAvail(s,pid);
+    opts.push('<label class="opt"><input type="radio" name="prac" value="'+pid+'"'+(state.pid===pid?' checked':'')+'><span class="mono '+p.tone+'" aria-hidden="true">'+p.init+'</span><span class="opt-body"><span class="opt-title">'+esc(p.name)+'</span><span class="opt-meta"><span>'+esc(p.role)+'</span><span>Speaks '+esc(p.langs)+'</span></span><span class="opt-next">'+(na?'Next: '+esc(fmtRel(na.date))+', '+fmtTime(na.t):'No times in the next six weeks')+'</span></span></label>')});
+  $('#prac-options').innerHTML=opts.join('');
+}
+$('#prac-options').addEventListener('change',function(e){if(e.target.name!=='prac')return;if(state.pid!==e.target.value){state.pid=e.target.value;clearSlot();state.day=null;state.maxStep=Math.min(state.maxStep,3)}renderSummary()});
+
+/* ---------- step 3 ---------- */
+function exclRef(){return state.mode==='reschedule'?state.reschedRef:null}
+function placeWeek(){
+  var s=svc(),target=state.date;
+  if(!target){var na=nextAvail(s,state.pid,exclRef());target=na?na.date:keyOf(today())}
+  var w=Math.round((monday(parseKey(target))-monday(today()))/(7*864e5));
+  state.week=Math.max(0,Math.min(MAX_WEEK,w));state.day=target;
+}
+function renderStep3(restore){
+  var s=svc(),ex=exclRef(),ws=addDays(monday(today()),state.week*7),we=addDays(ws,6);
+  var who=state.pid==='any'?'the first available practitioner':PRAC[state.pid].name;
+  $('#s3-intro').textContent=s.name+' ('+s.dur+' min) with '+who+(state.modality==='telehealth'?', by video.':', in person.');
+  $('#s3-notice').innerHTML=state.notice?'<p>'+esc(state.notice)+'</p>':'';
+  $('#week-label').textContent=ws.getDate()+(ws.getMonth()!==we.getMonth()?' '+MN[ws.getMonth()].slice(0,3):'')+' to '+we.getDate()+' '+MN[we.getMonth()].slice(0,3);
+  $('#wk-prev').disabled=state.week<=0;$('#wk-next').disabled=state.week>=MAX_WEEK;
+  var days=[];
+  for(var i=0;i<7;i++){var d=addDays(ws,i),k=keyOf(d),n=dayDiff(d),st,sl=[];
+    if(n<0)st='past';else if(d.getDay()===0)st='closed';else if(n>MAX_DAYS)st='later';else{sl=daySlots(s,state.pid,k,ex);st=sl.length?'open':'full'}
+    days.push({d:d,k:k,st:st,sl:sl});}
+  var sel=days.filter(function(x){return x.k===state.day&&x.st==='open'})[0];
+  if(!sel){sel=days.filter(function(x){return x.st==='open'})[0];state.day=sel?sel.k:null}
+  var lbl={past:'Past',closed:'Closed',later:'Not yet',full:'Full'};
+  $('#days').innerHTML=days.map(function(x){
+    var stTxt=x.st==='open'?x.sl.length+' free':lbl[x.st];
+    var aria=DN[x.d.getDay()]+' '+x.d.getDate()+' '+MN[x.d.getMonth()]+', '+(x.st==='open'?x.sl.length+' times available':x.st==='closed'?'closed':x.st==='past'?'past':x.st==='later'?'not open for booking yet':'fully booked');
+    return '<button type="button" class="day '+x.st+'" data-day="'+x.k+'" aria-pressed="'+(x.k===state.day)+'" aria-label="'+aria+'"'+(x.st!=='open'?' disabled':'')+'><span class="d-name" aria-hidden="true">'+DN[x.d.getDay()].slice(0,3)+'</span><span class="d-num" aria-hidden="true">'+x.d.getDate()+'</span><span class="d-st" aria-hidden="true">'+stTxt+'</span></button>';
+  }).join('');
+  var area=$('#slot-area');
+  if(!sel){area.innerHTML='<p class="empty">No times left this week. Try the next week'+(state.week<MAX_WEEK?'':' or call reception')+'.</p>'}
+  else{
+    var cur=state.mode==='reschedule'?findRef(state.reschedRef):null;
+    var showWho=state.pid==='any';
+    function btn(x){var isCur=cur&&cur.date===sel.k&&cur.time===x.t&&cur.pid===x.pid;var pressed=state.date===sel.k&&state.time===x.t&&state.slotPid===x.pid;
+      return '<button type="button" class="slot" data-t="'+x.t+'" data-pid="'+x.pid+'" aria-pressed="'+pressed+'"'+(isCur?' disabled':'')+'>'+fmtTime(x.t)+(isCur?'<small>Your current time</small>':showWho?'<small>'+esc(PRAC[x.pid].short)+'</small>':'')+(showWho?'<span class="vh"> with '+esc(PRAC[x.pid].name)+'</span>':'')+'</button>'}
+    var am=sel.sl.filter(function(x){return x.t<720}),pm=sel.sl.filter(function(x){return x.t>=720});
+    var h='';
+    if(am.length)h+='<div class="slot-group" role="group" aria-label="Morning, '+esc(fmtLong(sel.k))+'"><h4 aria-hidden="true">Morning</h4><div class="slots">'+am.map(btn).join('')+'</div></div>';
+    if(pm.length)h+='<div class="slot-group" role="group" aria-label="Afternoon, '+esc(fmtLong(sel.k))+'"><h4 aria-hidden="true">Afternoon</h4><div class="slots">'+pm.map(btn).join('')+'</div></div>';
+    area.innerHTML=h;
+  }
+  renderSlotSummary();
+  if(restore){var el=$(restore);if(el&&!el.disabled)el.focus()}
+}
+function renderSlotSummary(){
+  var el=$('#slot-summary');
+  if(!state.date){el.innerHTML='';return}
+  var until=new Date(state.hold);
+  el.innerHTML='<p><strong>'+esc(fmtLong(state.date))+' at '+fmtTime(state.time)+'</strong> with '+esc(PRAC[state.slotPid].name)+'. We\'ll hold this time for you until '+fmtTime(until.getHours()*60+until.getMinutes())+' while you finish.</p>';
+}
+$('#wk-prev').addEventListener('click',function(){if(state.week>0){state.week--;state.day=null;renderStep3(state.week>0?'#wk-prev':'#wk-next')}});
+$('#wk-next').addEventListener('click',function(){if(state.week<MAX_WEEK){state.week++;state.day=null;renderStep3(state.week<MAX_WEEK?'#wk-next':'#wk-prev')}});
+$('#days').addEventListener('click',function(e){var b=e.target.closest('[data-day]');if(!b||b.disabled)return;state.day=b.getAttribute('data-day');renderStep3('[data-day="'+state.day+'"]')});
+$('#slot-area').addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b||b.disabled)return;
+  state.date=state.day;state.time=+b.getAttribute('data-t');state.slotPid=b.getAttribute('data-pid');state.hold=Date.now()+HOLD_MIN*60000;state.notice='';
+  $('#s3-err').hidden=true;renderStep3('.slot[data-t="'+state.time+'"][data-pid="'+state.slotPid+'"]');renderSummary()});
+
+/* ---------- step 4: details ---------- */
+function normMobile(v){var d=String(v||'').replace(/[\s\-().]/g,'');if(/^\+61/.test(d))d='0'+d.slice(3);else if(/^61\d{9}$/.test(d))d='0'+d.slice(2);return d}
+function prettyMobile(d){return d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7)}
+function isNew(){return $('input[name=ptype]:checked').value==='new'}
+function syncPtype(){$('#new-only').hidden=!isNew()}
+$$('input[name=ptype]').forEach(function(i){i.addEventListener('change',function(){syncPtype();clearErr(['f-street','f-suburb','f-postcode','f-medicare'])})});
+$('#f-reason').addEventListener('input',function(){var left=200-this.value.length;$('#f-reason-count').textContent=left+' character'+(left===1?'':'s')+' left'});
+function setErr(id,msg,inputs){
+  var e=$('#'+id+'-err');e.innerHTML='<svg class="ico" style="width:18px;height:18px;margin-top:2px" aria-hidden="true"><use href="#i-alert"/></svg><span>'+esc(msg)+'</span>';e.hidden=false;
+  (inputs||[id]).forEach(function(x){$('#'+x).setAttribute('aria-invalid','true')});
+}
+function clearErr(ids){ids.forEach(function(id){var e=$('#'+id+'-err');if(e)e.hidden=true;var inp=id==='f-dob'?['f-dob-d','f-dob-m','f-dob-y']:[id];inp.forEach(function(x){var el=$('#'+x);if(el)el.removeAttribute('aria-invalid')})})}
+function checkDetails(){
+  var errs=[],v=function(id){return $('#'+id).value.trim()};
+  if(!v('f-first'))errs.push(['f-first','Enter your first name']);
+  if(!v('f-last'))errs.push(['f-last','Enter your last name']);
+  var dd=v('f-dob-d'),mm=v('f-dob-m'),yy=v('f-dob-y');
+  if(!dd&&!mm&&!yy)errs.push(['f-dob','Enter your date of birth','f-dob-d']);
+  else if(!/^\d{1,2}$/.test(dd)||!/^\d{1,2}$/.test(mm)||!/^\d{4}$/.test(yy))errs.push(['f-dob','Date of birth must be a real date, like 27 3 1985','f-dob-d']);
+  else{var dt=new Date(+yy,+mm-1,+dd);if(dt.getFullYear()!==+yy||dt.getMonth()!==+mm-1||dt.getDate()!==+dd)errs.push(['f-dob','Date of birth must be a real date, like 27 3 1985','f-dob-d']);else if(dt>new Date())errs.push(['f-dob','Date of birth must be in the past','f-dob-d']);else if(+yy<new Date().getFullYear()-120)errs.push(['f-dob','Check the year of birth','f-dob-y'])}
+  var mob=v('f-mobile');
+  if(!mob)errs.push(['f-mobile','Enter your mobile number']);else if(!/^04\d{8}$/.test(normMobile(mob)))errs.push(['f-mobile','Enter an Australian mobile number, like 0412 345 678']);
+  var em=v('f-email');
+  if(!em)errs.push(['f-email','Enter your email address']);else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))errs.push(['f-email','Enter an email address like name@example.com']);
+  if(isNew()){
+    if(!v('f-street'))errs.push(['f-street','Enter your street address']);
+    if(!v('f-suburb'))errs.push(['f-suburb','Enter your suburb']);
+    var pc=v('f-postcode');if(!pc)errs.push(['f-postcode','Enter your postcode']);else if(!/^\d{4}$/.test(pc))errs.push(['f-postcode','Postcode must be 4 digits']);
+    var mc=v('f-medicare').replace(/[\s-]/g,'');if(mc&&!/^\d{10}$/.test(mc))errs.push(['f-medicare','Medicare number must be 10 digits. Leave it blank if you don\'t have it handy']);
+  }
+  return errs;
+}
+var ALL=['f-first','f-last','f-dob','f-mobile','f-email','f-street','f-suburb','f-postcode','f-medicare'];
+function showDetailErrors(errs){
+  clearErr(ALL);
+  var box=$('#s4-err');
+  if(!errs.length){box.hidden=true;return true}
+  errs.forEach(function(e){setErr(e[0],e[1],e[0]==='f-dob'?['f-dob-d','f-dob-m','f-dob-y']:null)});
+  box.innerHTML='<h4>'+(errs.length===1?'There is 1 thing to fix':'There are '+errs.length+' things to fix')+'</h4><ul>'+errs.map(function(e){return '<li><a href="#'+(e[2]||e[0])+'" data-focus="'+(e[2]||e[0])+'">'+esc(e[1])+'</a></li>'}).join('')+'</ul>';
+  box.hidden=false;box.focus();
+  return false;
+}
+$('#s4-err').addEventListener('click',function(e){var a=e.target.closest('[data-focus]');if(!a)return;e.preventDefault();var el=$('#'+a.getAttribute('data-focus'));el.focus();el.scrollIntoView({block:'center'})});
+// re-check a field once it has an error, as the person fixes it
+$('#details').addEventListener('input',function(e){
+  var id=e.target.id.indexOf('f-dob')===0?'f-dob':e.target.id;var er=$('#'+id+'-err');if(!er||er.hidden)return;
+  var still=checkDetails().filter(function(x){return x[0]===id})[0];
+  if(!still)clearErr([id]);
+});
+$('#details').addEventListener('submit',function(e){e.preventDefault();next(4)});
+
+/* ---------- step 5: review ---------- */
+function patient(){var v=function(id){return $('#'+id).value.trim()};return {type:isNew()?'new':'returning',first:v('f-first'),last:v('f-last'),dob:pad(+v('f-dob-d'))+'/'+pad(+v('f-dob-m'))+'/'+v('f-dob-y'),mobile:normMobile(v('f-mobile')),email:v('f-email'),street:v('f-street'),suburb:v('f-suburb'),postcode:v('f-postcode'),hasMedicare:!!v('f-medicare'),reason:v('f-reason'),sms:$('#f-sms').checked}}
+function billingNote(s){return s.id==='physio'?'Physio is billed privately. Private health extras can be claimed on the spot.':'Medicare rebates apply to eligible services. Children under 16 and concession card holders are bulk billed.'}
+function renderStep5(){
+  var s=svc(),p=PRAC[state.slotPid],resched=state.mode==='reschedule';
+  var rows=[];
+  if(resched){var a=findRef(state.reschedRef);
+    rows.push(['Current time',fmtLong(a.date)+' at '+fmtTime(a.time),0]);
+    rows.push(['New time',fmtLong(state.date)+' at '+fmtTime(state.time),3]);
+    rows.push(['Appointment',s.name+' with '+p.name+(a.modality==='telehealth'?', by video':', in person'),0]);
+    $('#s5-intro').textContent='Check the new time, then confirm the move.';
+    $('#confirm-btn').textContent='Move appointment';
+  }else{
+    var pt=patient();
+    rows.push(['Service',s.name+', '+s.dur+' min, '+(state.modality==='telehealth'?'telehealth video call':'in person'),1]);
+    rows.push(['Practitioner',p.name+(state.pid==='any'?' (first available)':''),2]);
+    rows.push(['Date and time',fmtLong(state.date)+' at '+fmtTime(state.time),3]);
+    var det=pt.first+' '+pt.last+', born '+pt.dob+'\n'+prettyMobile(pt.mobile)+', '+pt.email;
+    if(pt.type==='new')det+='\n'+pt.street+', '+pt.suburb+' '+pt.postcode+(pt.hasMedicare?'\nMedicare number given (not stored)':'');
+    det+='\n'+(pt.type==='new'?'New patient':'Returning patient')+(pt.sms?', SMS reminder on':', no SMS reminder');
+    if(pt.reason)det+='\nReason: '+pt.reason;
+    rows.push(['Your details',det,4]);
+    $('#s5-intro').textContent='Have a quick look. You can change anything before you confirm.';
+    $('#confirm-btn').textContent='Confirm appointment';
+  }
+  $('#review').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1]).replace(/\n/g,'<br>')+'</dd>'+(r[2]?'<button class="linkbtn" type="button" data-goto="'+r[2]+'">Edit<span class="vh"> '+r[0].toLowerCase()+'</span></button>':'')+'</div>'}).join('');
+  $('#fee-note').textContent='Private fee '+money(s.fee)+'. '+billingNote(s);
+}
+
+/* ---------- confirm ---------- */
+function newRef(){var r;do{r='AH-'+(10000+Math.floor(Math.random()*90000))}while(findRef(r));return r}
+function findRef(r){r=String(r||'').toUpperCase().replace(/\s/g,'');if(/^\d{5}$/.test(r))r='AH-'+r;if(/^AH\d{5}$/.test(r))r='AH-'+r.slice(2);return load().filter(function(a){return a.ref===r})[0]||null}
+$('#confirm-btn').addEventListener('click',function(){
+  var s=svc(),k=state.slotPid+'|'+state.date+'|'+state.time;
+  var free=slotsFor(s,state.slotPid,state.date,exclRef()).indexOf(state.time)>=0;
+  var forced=window.ALDER_FORCE_TAKEN===true;if(forced)window.ALDER_FORCE_TAKEN=false;
+  var rate=typeof window.ALDER_TAKEN_RATE==='number'?window.ALDER_TAKEN_RATE:0.04;
+  if(!free||forced||Math.random()<rate){
+    TAKEN[k]=1;
+    state.notice='Sorry, '+fmtTime(state.time)+' on '+fmtLong(state.date)+' was booked by someone else just before you confirmed. Everything else is saved. Please choose another time.';
+    clearSlot();state.maxStep=3;placeWeek();go(3);renderSummary();return;
+  }
+  if(state.mode==='reschedule'){
+    var a=findRef(state.reschedRef);a.prev={date:a.date,time:a.time};a.date=state.date;a.time=state.time;a.updated=Date.now();save();
+    state.lastBooked=a.ref;go(6);renderChip();renderHero();return;
+  }
+  var pt=patient();
+  var appt={ref:newRef(),serviceId:s.id,modality:state.modality,pid:state.slotPid,date:state.date,time:state.time,first:pt.first,last:pt.last,mobile:pt.mobile,email:pt.email,type:pt.type,sms:pt.sms,reason:pt.reason,status:'booked',created:Date.now()};
+  load().push(appt);save();state.lastBooked=appt.ref;state.maxStep=6;go(6);renderChip();renderHero();
+});
+
+/* ---------- step 6 ---------- */
+function ticketHTML(a){
+  var s=SVC[a.serviceId],p=PRAC[a.pid];
+  return '<div class="ticket"><div class="ticket-top"><span class="t-when">'+esc(fmtLong(a.date))+', '+fmtTime(a.time)+'</span><span class="t-ref">Reference '+esc(a.ref)+'</span></div><dl>'+
+    '<div><dt>Appointment</dt><dd>'+esc(s.name)+', '+s.dur+' min</dd></div>'+
+    '<div><dt>With</dt><dd>'+esc(p.name)+', '+esc(p.role.toLowerCase())+'</dd></div>'+
+    '<div><dt>Where</dt><dd>'+(a.modality==='telehealth'?'Telehealth video call. We\'ll text a link to '+esc(prettyMobile(a.mobile))+' ten minutes before.':esc(CLINIC.address))+'</dd></div>'+
+    '<div><dt>Patient</dt><dd>'+esc(a.first+' '+a.last)+'</dd></div>'+
+    '<div><dt>Private fee</dt><dd>'+money(s.fee)+'. '+esc(billingNote(s))+'</dd></div></dl></div>';
+}
+function renderStep6(){
+  var a=findRef(state.lastBooked),resched=state.mode==='reschedule';
+  $('#s6-h').textContent=resched?'Your appointment has moved':'You\'re booked in';
+  $('#s6-lede').innerHTML=resched?'We\'ve moved booking <span class="ref">'+esc(a.ref)+'</span> to the new time. The old time is free for someone else.':'Your reference is <span class="ref">'+esc(a.ref)+'</span>. Keep it with your mobile number to change or cancel.'+(storageOk?'':' Your browser blocked storage, so this booking will be forgotten when you leave the page.');
+  $('#ticket').innerHTML=ticketHTML(a);
+  var bring=a.modality==='telehealth'?['A quiet, private spot with good light','Your phone or computer, charged, with the camera on','Your Medicare card and any concession card','A list of the medicines you take']:['Your Medicare card and any concession card','A list of the medicines you take','Recent results or referral letters, if you have them',a.serviceId==='physio'?'Comfortable clothes you can move in':'Arrive ten minutes early if it\'s your first visit'];
+  $('#bring').innerHTML=bring.map(function(b){return '<li>'+esc(b)+'</li>'}).join('');
+}
+
+/* ---------- .ics ---------- */
+function icsFor(a){
+  var s=SVC[a.serviceId],p=PRAC[a.pid],st=dateAt(a.date,a.time),en=new Date(st.getTime()+s.dur*60000);
+  var z=function(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
+  var e=function(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')};
+  var fold=function(l){var out=[];while(l.length>74){out.push(l.slice(0,74));l=' '+l.slice(74)}out.push(l);return out.join('\r\n')};
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alder House Medical//Sample booking//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
+    'UID:'+a.ref+'-'+(a.updated||a.created)+'@alderhouse.example','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),
+    'SUMMARY:'+e(s.name+' with '+p.name),
+    'LOCATION:'+e(a.modality==='telehealth'?'Telehealth video call (link sent by SMS)':CLINIC.name+', '+CLINIC.address),
+    'DESCRIPTION:'+e('Reference '+a.ref+'. To change or cancel, please give 24 hours notice: '+CLINIC.phone+'. Sample design by Oceanalt: no real appointment was made.'),
+    'STATUS:CONFIRMED','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e('Appointment at Alder House'),'TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR'];
+  return lines.map(fold).join('\r\n')+'\r\n';
+}
+function downloadIcs(a){
+  var blob=new Blob([icsFor(a)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),l=document.createElement('a');
+  l.href=url;l.download='alder-house-'+a.ref+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);
+}
+$('#ics-btn').addEventListener('click',function(){var a=findRef(state.lastBooked);if(a)downloadIcs(a)});
+$('#again-btn').addEventListener('click',function(){resetBooking();go(1)});
+$('#to-manage').addEventListener('click',function(){var a=findRef(state.lastBooked);openManage(a)});
+
+/* ---------- navigation ---------- */
+function go(n){
+  state.step=n;if(n>state.maxStep)state.maxStep=n;
+  for(var i=1;i<=6;i++)$('#step-'+i).hidden=i!==n;
+  if(n===1)renderStep1();
+  if(n===2)renderStep2();
+  if(n===3){if(!state.day)placeWeek();renderStep3()}
+  if(n===5)renderStep5();
+  if(n===6)renderStep6();
+  renderProgress();renderSummary();
+  var h=$('#s'+n+'-h');if(h){h.focus({preventScroll:true});var r=$('.booker').getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.5)$('.booker').scrollIntoView({block:'start',behavior:'auto'})}
+}
+function next(n){
+  if(n===1){if(!state.serviceId){var b=$('#s1-err');b.innerHTML='<h4>Choose a service to continue</h4>';b.hidden=false;var f=$('#svc-options input');if(f)f.focus();return}
+    var s=svc();if(s.pracs.length===1){state.pid=s.pracs[0];go(3)}else go(2);return}
+  if(n===2){go(3);return}
+  if(n===3){if(!state.date){var e=$('#s3-err');e.textContent='Choose a time to continue.';e.hidden=false;return}
+    state.notice='';if(state.mode==='reschedule'){go(5)}else go(4);return}
+  if(n===4){if(showDetailErrors(checkDetails()))go(5);return}
+}
+function back(n){
+  if(n===3&&state.mode==='reschedule'){var a=findRef(state.reschedRef);endReschedule();openManage(a);return}
+  if(n===5&&state.mode==='reschedule'){go(3);return}
+  if(n===3&&svc().pracs.length===1){go(1);return}
+  go(n-1);
+}
+$$('[data-next]').forEach(function(b){b.addEventListener('click',function(){next(+b.getAttribute('data-next'))})});
+$$('[data-back]').forEach(function(b){b.addEventListener('click',function(){back(+b.getAttribute('data-back'))})});
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-goto]');if(g){var n=+g.getAttribute('data-goto');if(n===2&&svc().pracs.length===1)n=1;go(n);return}
+  var bs=e.target.closest('[data-book-svc]');if(bs){endReschedule();state.serviceId=bs.getAttribute('data-book-svc');var s=svc();if(state.pid!=='any'&&s.pracs.indexOf(state.pid)<0)state.pid='any';clearSlot();state.day=null;if(!s.tele)state.modality='in-person';showTab('book');state.maxStep=Math.max(state.maxStep,2);if(s.pracs.length===1){state.pid=s.pracs[0];go(3)}else go(2);scrollToBook();return}
+  var bp=e.target.closest('[data-book-prac]');if(bp){endReschedule();var pid=bp.getAttribute('data-book-prac');var cur=svc();state.serviceId=(cur&&cur.pracs.indexOf(pid)>=0)?cur.id:(pid==='marchetti'?'physio':'gp-standard');state.pid=pid;clearSlot();state.day=null;if(!svc().tele)state.modality='in-person';state.maxStep=Math.max(state.maxStep,3);showTab('book');go(3);scrollToBook();return}
+  var ob=e.target.closest('[data-open-book]');if(ob){showTab('book');closeMenu();return}
+  var om=e.target.closest('[data-open-manage]');if(om){e.preventDefault();closeMenu();openManage(null);return}
+});
+function resetBooking(){endReschedule();state.serviceId=null;state.pid='any';state.modality='in-person';clearSlot();state.day=null;state.maxStep=1;state.notice='';$('#details').reset();syncPtype();$('#f-reason-count').textContent='200 characters left';clearErr(ALL);$('#s4-err').hidden=true}
+function endReschedule(){if(state.mode==='reschedule'){state.mode='book';state.reschedRef=null;state.serviceId=null;state.pid='any';clearSlot();state.day=null;state.step=1;state.maxStep=1;for(var i=1;i<=6;i++)$('#step-'+i).hidden=i!==1;renderStep1();renderProgress();renderSummary()}}
+
+/* ---------- manage ---------- */
+function openManage(a){
+  showTab('manage');
+  if(a){$('#m-ref').value=a.ref;$('#m-mobile').value=prettyMobile(a.mobile);lookup()}
+  else{var u=upcoming()[0];if(u&&!$('#m-ref').value){$('#m-ref').value=u.ref;$('#m-mobile').value=prettyMobile(u.mobile)}}
+  var sec=$('#book');sec.scrollIntoView({block:'start',behavior:'auto'});
+  $(a?'#m-h':'#m-ref').focus({preventScroll:true});
+}
+function lookup(){
+  clearErr(['m-ref','m-mobile']);$('#m-msg').textContent='';$('#m-card').hidden=true;
+  var ref=$('#m-ref').value.trim(),mob=$('#m-mobile').value.trim(),bad=false;
+  if(!ref){setErr('m-ref','Enter your booking reference');bad=true}else if(!/^(AH-?)?\d{5}$/i.test(ref.replace(/\s/g,''))){setErr('m-ref','A reference looks like AH-48271');bad=true}
+  if(!mob){setErr('m-mobile','Enter your mobile number');bad=true}else if(!/^04\d{8}$/.test(normMobile(mob))){setErr('m-mobile','Enter an Australian mobile number, like 0412 345 678');bad=true}
+  if(bad){var f=$('#manage-form [aria-invalid="true"]');if(f)f.focus();return}
+  mem=null;var a=findRef(ref);
+  if(!a||a.mobile!==normMobile(mob)){$('#m-msg').innerHTML='<p class="notice" style="margin:0">We couldn\'t find a booking with that reference and mobile. Check both and try again, or call <a href="tel:+61255504120">(02) 5550 4120</a>.</p>';return}
+  renderManageCard(a);
+}
+function renderManageCard(a,msg){
+  var past=dateAt(a.date,a.time).getTime()<Date.now(),st=a.status==='cancelled'?'cancelled':past?'past':'booked';
+  var pill={booked:'Booked',cancelled:'Cancelled',past:'Past appointment'}[st];
+  var h='<p><span class="status-pill '+(st!=='booked'?st:'')+'">'+pill+'</span></p>'+ticketHTML(a);
+  if(st==='booked')h+='<div class="confirm-actions"><button class="btn" type="button" id="m-resched">Reschedule</button><button class="btn ghost" type="button" id="m-ics"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Add to calendar</button><button class="btn ghost" type="button" id="m-cancel">Cancel appointment</button></div>'+
+    '<div class="confirm-box" id="m-confirm" hidden><p id="m-confirm-q"><strong>Cancel your '+esc(SVC[a.serviceId].name.toLowerCase())+' on '+esc(fmtLong(a.date))+' at '+fmtTime(a.time)+'?</strong> '+(dateAt(a.date,a.time).getTime()-Date.now()<864e5?'It\'s less than 24 hours away, so please also call us if you can.':'The time will go back to the book for someone else.')+'</p><div class="confirm-actions"><button class="btn danger" type="button" id="m-yes">Yes, cancel it</button><button class="btn ghost" type="button" id="m-no">Keep my appointment</button></div></div>';
+  else if(st==='cancelled')h+='<div class="confirm-actions"><button class="btn" type="button" id="m-rebook">Book a new time</button></div>';
+  var c=$('#m-card');c.innerHTML=h;c.hidden=false;c.setAttribute('data-ref',a.ref);
+  if(msg)$('#m-msg').innerHTML='<p class="notice" style="margin:0;background:var(--sage-soft)">'+esc(msg)+'</p>';
+}
+$('#manage-form').addEventListener('submit',function(e){e.preventDefault();lookup()});
+$('#m-card').addEventListener('click',function(e){
+  var a=findRef($('#m-card').getAttribute('data-ref'));if(!a)return;
+  var id=e.target.closest('button')&&e.target.closest('button').id;
+  if(id==='m-ics')downloadIcs(a);
+  if(id==='m-cancel'){$('#m-confirm').hidden=false;$('#m-yes').focus()}
+  if(id==='m-no'){$('#m-confirm').hidden=true;$('#m-cancel').focus()}
+  if(id==='m-yes'){a.status='cancelled';a.cancelledAt=Date.now();save();renderManageCard(a,'Cancelled. Booking '+a.ref+' is cancelled and the time is free for someone else.');$('#m-h').focus();refreshAll()}
+  if(id==='m-resched'){
+    state.mode='reschedule';state.reschedRef=a.ref;state.serviceId=a.serviceId;state.pid=a.pid;state.modality=a.modality;clearSlot();state.day=null;state.notice='';state.maxStep=3;
+    showTab('book');placeWeek();go(3);
+  }
+  if(id==='m-rebook'){resetBooking();state.serviceId=a.serviceId;state.modality=a.modality;state.pid=a.pid;showTab('book');go(3)}
+});
+
+/* ---------- chip and hero ---------- */
+function renderChip(){
+  var u=upcoming()[0],row=$('#chip-row');
+  if(!u){row.hidden=true;return}
+  row.hidden=false;
+  $('#chip').innerHTML='<span>Your next appointment: <strong>'+esc(fmtShort(u.date))+', '+fmtTime(u.time)+'</strong> with '+esc(PRAC[u.pid].short)+'</span><a href="#manage" data-chip-ref="'+u.ref+'">Manage</a>';
+}
+$('#chip').addEventListener('click',function(e){var l=e.target.closest('[data-chip-ref]');if(!l)return;e.preventDefault();openManage(findRef(l.getAttribute('data-chip-ref')))});
+var heroSlot=null;
+function renderHero(){
+  heroSlot=nextAvail(SVC['gp-standard'],'any');
+  if(!heroSlot){$('#next-when').textContent='Call us for the next time';$('#next-who').textContent='';$('#next-book').hidden=true;return}
+  $('#next-when').textContent=fmtRel(heroSlot.date)+', '+fmtTime(heroSlot.t);
+  $('#next-who').textContent='Standard consultation with '+PRAC[heroSlot.pid].name;
+  $('#next-book').hidden=false;
+}
+$('#next-book').addEventListener('click',function(){
+  renderHero();if(!heroSlot)return;
+  endReschedule();state.serviceId='gp-standard';state.modality='in-person';state.pid='any';state.date=heroSlot.date;state.time=heroSlot.t;state.slotPid=heroSlot.pid;state.hold=Date.now()+HOLD_MIN*60000;state.day=heroSlot.date;placeWeek();
+  state.maxStep=4;showTab('book');go(4);
+});
+function refreshAll(){mem=null;renderChip();renderHero();if(state.step===3&&!$('#step-3').hidden)renderStep3()}
+
+/* ---------- menu, header ---------- */
+var menuBtn=$('#menu-btn'),mnav=$('#mobile-nav');
+function closeMenu(){if(!mnav.hidden){mnav.hidden=true;menuBtn.setAttribute('aria-expanded','false');menuBtn.querySelector('span').textContent='Menu';menuBtn.querySelector('use').setAttribute('href','#i-menu')}}
+menuBtn.addEventListener('click',function(){var open=mnav.hidden;mnav.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));menuBtn.querySelector('span').textContent=open?'Close':'Menu';menuBtn.querySelector('use').setAttribute('href',open?'#i-close':'#i-menu');if(open){var f=mnav.querySelector('a');f&&f.focus()}});
+mnav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mnav.hidden){closeMenu();menuBtn.focus()}});
+var head=$('.site-head');window.addEventListener('scroll',function(){head.classList.toggle('scrolled',window.scrollY>10)},{passive:true});
+
+/* ---------- images ---------- */
+$$('img').forEach(function(img){function miss(){img.classList.add('missing')}if(img.complete&&img.naturalWidth===0)miss();img.addEventListener('error',miss)});
+
+/* ---------- start ---------- */
+renderStep1();renderProgress();renderSummary();renderChip();renderHero();
+setInterval(function(){renderHero();renderChip()},60000);
+if(location.hash==='#manage')openManage(null);
+window.addEventListener('storage',function(e){if(e.key===KEY)refreshAll()});
+})();
+</script>
+</body>
+</html>

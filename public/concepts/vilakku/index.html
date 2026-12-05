@@ -124,7 +124,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:700px){.garland{width:50%}.garland:nth-child(3){display:none}}
 
 /* CORRIDOR (menu) */
-.corridor{position:relative;background-color:#191613;background-image:radial-gradient(ellipse 60% 30% at 50% 0%,rgba(240,160,70,.16),transparent),var(--far),var(--speckle);background-size:auto,240px 600px,180px;background-position:0 0,center var(--par,0px),0 0;padding:0 0 70px}
+.corridor{position:relative;background-color:#191613;background-image:radial-gradient(ellipse 60% 30% at 50% 0%,rgba(240,160,70,.16),transparent),var(--speckle);background-size:auto,180px;padding:0 0 70px}
 .corridor-head{text-align:center;padding:90px 0 34px;max-width:760px;margin:0 auto}
 .corridor-head p{color:var(--on-dark-2);max-width:36em;margin:14px auto 0}
 .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:14px;color:var(--on-dark-2);margin:18px auto 0;padding:0;list-style:none}
@@ -139,14 +139,18 @@ button,input,select,textarea{font:inherit;color:inherit}
 .diet-chips{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:700px){.filters .wrap{gap:8px}.fsearch{flex:1 1 100%}.diet-chips{flex-wrap:nowrap;overflow-x:auto;width:100%}}
 
-.bay{--pw:112px;position:relative;overflow-x:clip}
-.beam{height:44px;background:var(--beam) repeat-x;background-size:auto 100%;box-shadow:0 14px 26px rgba(0,0,0,.45);position:relative;z-index:3}
-.bay-row{display:grid;grid-template-columns:var(--pw) minmax(0,1fr) var(--pw);min-height:300px}
-.pillar{position:relative;display:flex;flex-direction:column;z-index:2}
-.pillar .cap{height:calc(var(--pw) * 1.25);width:calc(var(--pw) * 2.5);margin-left:calc(var(--pw) * -.75);background:var(--cap) no-repeat center/100% 100%;flex:none;pointer-events:none}
-.pillar .shaft{flex:1;margin-top:-1px;background:var(--shaft) repeat-y center top/100% auto;box-shadow:inset -14px 0 18px rgba(0,0,0,.35),12px 0 40px rgba(0,0,0,.35)}
-.pillar .pbase{height:calc(var(--pw) * .56);width:calc(var(--pw) * 1.34);margin-left:calc(var(--pw) * -.17);background:var(--pbase) no-repeat center/100% 100%;flex:none}
-.pillar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,190,110,.10),transparent 40%,rgba(0,0,0,.18));pointer-events:none}
+.aisle{--pw:150px;position:relative;padding-inline:calc(var(--pw) * 1.25 + 12px)}
+.colonnade{position:absolute;top:0;bottom:0;width:calc(var(--pw) * 1.5);overflow:hidden;pointer-events:none}
+.colonnade.l{left:0}
+.colonnade.r{right:0;transform:scaleX(-1)}
+.pil{position:absolute;left:calc(var(--pw) * .1);width:var(--pw);z-index:2}
+.pil img{display:block;width:100%;height:auto;filter:brightness(.86) contrast(1.06) sepia(.14)}
+.pil.near::before{content:"";position:absolute;top:14%;bottom:20%;left:45%;width:120%;background:radial-gradient(closest-side,rgba(255,170,80,.20),transparent);z-index:-1}
+.pil.near::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-7px;height:18px;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent)}
+.pil.far{z-index:1;width:calc(var(--pw) * .58);left:calc(var(--pw) * .82);transform:translateY(var(--par,0px))}
+.pil.far img{filter:brightness(.38) saturate(.6) blur(.4px)}
+.bay{position:relative}
+.bay + .bay{border-top:1px solid rgba(241,207,134,.12)}
 .bay-body{padding:34px clamp(18px,3vw,46px) 56px;position:relative}
 .bay-body::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 0,rgba(255,180,90,.10),transparent 70%);pointer-events:none}
 .bay-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:22px}
@@ -184,12 +188,32 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tag.sold{color:#ffb4a4;border-color:#ff8f78;border-style:solid}
 .tab.is-sold{opacity:.72}
 .empty-note{padding:30px;text-align:center;color:var(--on-dark-2)}
+@media (max-width:1100px){.aisle{--pw:96px}}
 @media (max-width:700px){
-  .bay{--pw:28px}
-  .beam{height:26px}
-  .bay-body{padding:26px 12px 40px}
+  .aisle{--pw:40px;padding-inline:calc(var(--pw) + 6px)}
+  .pil.far{display:none}
+  .bay-body{padding:26px 4px 40px}
   .dishes{grid-template-columns:1fr}
-  .pillar .cap{width:calc(var(--pw) * 2.2);margin-left:calc(var(--pw) * -.6)}
+  .tab{grid-template-columns:56px minmax(0,1fr);padding:14px 12px}
+  .tab .plate{width:56px;height:56px}
+}
+/* pillars beside the tank, and gold pillars on the plaster hall */
+.court{overflow:hidden}
+.court-pillar{display:none}
+@media (min-width:1280px){
+  .court-pillar{display:block;position:absolute;top:190px;width:min(124px,calc((100% - 1180px) / 2 - 18px));height:auto;filter:drop-shadow(0 22px 14px rgba(40,25,10,.35)) brightness(.96)}
+  .court-pillar.l{left:max(8px,calc((100% - 1180px) / 2 - 140px))}
+  .court-pillar.r{right:max(8px,calc((100% - 1180px) / 2 - 140px));transform:scaleX(-1)}
+}
+.mandapam{position:relative;overflow:hidden}
+.gp{display:none}
+.gp-orn{width:150px;margin:-40px auto 26px}
+.gold-pillar{display:block;width:100%;height:auto;overflow:visible}
+@media (min-width:1280px){
+  .gp{display:block;position:absolute;top:60px;width:min(230px,calc((100% - 1180px) / 2 + 30px))}
+  .gp-l{left:0}
+  .gp-r{right:0;transform:scaleX(-1)}
+  .gp-orn{display:none}
 }
 
 /* KAVI WALL */
@@ -474,7 +498,7 @@ legend{padding:0;margin-bottom:8px}
         <input class="fsearch" id="q" type="search" placeholder="Search dosa, fish, coffee" autocomplete="off">
       </div>
     </div>
-    <div id="bays"></div>
+    <div class="aisle" id="aisle"><div class="colonnade l" aria-hidden="true"></div><div class="colonnade r" aria-hidden="true"></div><div id="bays"></div></div>
     <p class="empty-note" id="menu-empty" hidden>Nothing matches those filters. Try clearing one.</p>
   </section>
 
@@ -527,6 +551,8 @@ legend{padding:0;margin-bottom:8px}
   <!-- 5. COURTYARD and TEMPLE TANK: booking -->
   <section class="court" id="book" aria-labelledby="h-book">
     <div id="garland-2"></div>
+    <img class="court-pillar l" src="pillar.webp" alt="" width="602" height="1400" loading="lazy" decoding="async">
+    <img class="court-pillar r" src="pillar.webp" alt="" width="602" height="1400" loading="lazy" decoding="async">
     <div class="wrap court-grid">
       <div class="tank-side">
         <div id="tank-slot"></div>
@@ -547,6 +573,7 @@ legend{padding:0;margin-bottom:8px}
 
   <!-- 6. MANDAPAM: functions and visit -->
   <section class="mandapam" id="functions" aria-labelledby="h-fn">
+    <div id="fn-pillars" aria-hidden="true"></div>
     <div class="wrap two">
       <div>
         <figure class="arch-photo"><img src="hall.webp" alt="The dining hall: granite pillars, brass lamps, marigold garlands and red and white striped walls." width="1280" height="720" loading="lazy"></figure>

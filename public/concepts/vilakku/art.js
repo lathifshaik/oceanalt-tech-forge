@@ -99,6 +99,7 @@
       '<linearGradient id="g-warm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb35a" stop-opacity=".28"/><stop offset=".5" stop-color="#ffb35a" stop-opacity=".06"/><stop offset="1" stop-color="#8aa0c8" stop-opacity=".12"/></linearGradient>' +
       '<radialGradient id="g-door" cx=".5" cy=".42" r=".8"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".35" stop-color="#f3a640"/><stop offset=".75" stop-color="#8f3b12"/><stop offset="1" stop-color="#2a120a"/></radialGradient>' +
       '<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1320"/><stop offset=".55" stop-color="#1c1a26"/><stop offset=".85" stop-color="#3a2621"/><stop offset="1" stop-color="#4a2a1c"/></linearGradient>' +
+      '<linearGradient id="g-pill-l" x1="0" x2="1"><stop offset="0" stop-color="#120c08" stop-opacity=".35"/><stop offset=".7" stop-color="#ffb35a" stop-opacity="0"/><stop offset="1" stop-color="#ffb35a" stop-opacity=".18"/></linearGradient><linearGradient id="g-pill-r" x1="1" x2="0"><stop offset="0" stop-color="#120c08" stop-opacity=".35"/><stop offset=".7" stop-color="#ffb35a" stop-opacity="0"/><stop offset="1" stop-color="#ffb35a" stop-opacity=".18"/></linearGradient>' +
       '<linearGradient id="g-side" x1="0" x2="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".18"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>' +
       '<linearGradient id="g-water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f4a4a"/><stop offset=".5" stop-color="#16393d"/><stop offset="1" stop-color="#0d2629"/></linearGradient>' +
       '<pattern id="p-granite" width="64" height="64" patternUnits="userSpaceOnUse">' + fl + '</pattern>' +
@@ -163,10 +164,9 @@
     [[900, 40, 0], [912, 10, -6], [924, 8, -12], [930, 10, -16]].forEach(function (m) { b += '<rect x="' + (520 + m[2]) + '" y="' + m[0] + '" width="' + (560 - 2 * m[2]) + '" height="' + m[1] + '" fill="#5a524a"/>'; });
     b += '<rect x="512" y="896" width="576" height="8" fill="#6d645a"/><rect x="508" y="930" width="584" height="10" fill="#2d2925"/>';
     // pilasters and niches on the base, either side of the door
-    [540, 588, 1012, 1060].forEach(function (x) { b += '<rect x="' + (x - 7) + '" y="610" width="14" height="286" fill="#5f574e"/><rect x="' + (x + 4) + '" y="610" width="3" height="286" fill="#2b2622"/><rect x="' + (x - 11) + '" y="604" width="22" height="10" fill="#6e655b"/>'; });
-    [564, 1036].forEach(function (x) {
-      b += '<rect x="' + (x - 14) + '" y="676" width="28" height="150" fill="#1b1714"/><path d="M' + (x - 18) + ' 676 Q' + x + ' 640 ' + (x + 18) + ' 676Z" fill="#5f574e"/><rect x="' + (x - 18) + '" y="826" width="36" height="8" fill="#5f574e"/>';
-    });
+    // recessed wall panels behind the pillars, with a carved band
+    [548, 1052].forEach(function (x) { b += '<rect x="' + (x - 26) + '" y="616" width="52" height="280" fill="#3a342e"/><rect x="' + (x - 22) + '" y="620" width="44" height="272" fill="url(#p-granite)"/>'; });
+    for (var bx = 524; bx < 1078; bx += 14) b += '<rect x="' + bx + '" y="606" width="8" height="6" fill="#2c2723"/>';
     // the gopuram base storey shading
     b += '<rect x="520" y="596" width="560" height="344" fill="url(#g-side)"/>';
     // top cornice of base
@@ -193,6 +193,10 @@
     d += '<path d="M690 646L728 662V922L690 940Z" fill="#3a2111"/><path d="M690 646L728 662V922L690 940Z" fill="url(#p-studs)" opacity=".7"/>';
     d += '<path d="M910 646L872 662V922L910 940Z" fill="#2c180c"/><path d="M910 646L872 662V922L910 940Z" fill="url(#p-studs)" opacity=".55"/>';
     o.push('<g class="doorway">' + d + '</g>');
+    o.push('<ellipse cx="578" cy="938" rx="86" ry="10" fill="#000" opacity=".55"/><ellipse cx="1022" cy="938" rx="86" ry="10" fill="#000" opacity=".55"/>');
+    o.push('<image href="pillar.webp" x="506" y="606" width="143" height="333" preserveAspectRatio="xMidYMax meet"/>');
+    o.push('<g transform="translate(1600 0) scale(-1 1)"><image href="pillar.webp" x="506" y="606" width="143" height="333" preserveAspectRatio="xMidYMax meet"/></g>');
+    o.push('<rect x="506" y="606" width="143" height="333" fill="url(#g-pill-l)"/><rect x="951" y="606" width="143" height="333" fill="url(#g-pill-r)"/>');
 
     // ---- tiers ----
     var t = '', yb = 586, n = 7;
@@ -216,26 +220,34 @@
           var nw = bw * 0.46, nx = bx + (bw - nw) / 2 + 3;
           t += '<rect x="' + f1(nx) + '" y="' + f1(wallTop + wh * 0.22) + '" width="' + f1(nw) + '" height="' + f1(wh * 0.66) + '" fill="' + shade + '"/><rect x="' + f1(nx + 2) + '" y="' + f1(wallTop + wh * 0.3) + '" width="' + f1(nw - 4) + '" height="' + f1(wh * 0.55) + '" fill="' + deep + '" opacity=".75"/>';
           t += '<path d="M' + f1(nx - 2) + ' ' + f1(wallTop + wh * 0.24) + 'Q' + f1(nx + nw / 2) + ' ' + f1(wallTop + wh * 0.02) + ' ' + f1(nx + nw + 2) + ' ' + f1(wallTop + wh * 0.24) + '" fill="' + face + '" stroke="' + shade + '" stroke-width="1.2"/>';
+          t += '<rect x="' + f1(nx - 3) + '" y="' + f1(wallTop + wh * 0.24) + '" width="2.4" height="' + f1(wh * 0.64) + '" fill="' + lite + '"/><rect x="' + f1(nx + nw + 0.6) + '" y="' + f1(wallTop + wh * 0.24) + '" width="2.4" height="' + f1(wh * 0.64) + '" fill="' + shade + '"/>';
+          t += '<circle cx="' + f1(nx + nw / 2) + '" cy="' + f1(wallTop + wh * 0.06) + '" r="1.6" fill="' + lite + '"/><rect x="' + f1(nx - 4) + '" y="' + f1(wallTop + wh * 0.86) + '" width="' + f1(nw + 8) + '" height="2.5" fill="' + lite + '"/>';
         } else {
           t += '<rect x="' + f1(bx + bw * 0.28) + '" y="' + f1(wallTop + 4) + '" width="' + f1(bw * 0.5) + '" height="' + f1(wh - 8) + '" fill="' + lite + '" opacity=".55"/><rect x="' + f1(bx + bw * 0.78 - 2) + '" y="' + f1(wallTop + 4) + '" width="2" height="' + f1(wh - 8) + '" fill="' + shade + '"/>';
         }
       }
       t += '<rect x="' + x0 + '" y="' + f1(yb - 5) + '" width="' + w + '" height="5" fill="' + shade + '"/><rect x="' + x0 + '" y="' + f1(yb - 7) + '" width="' + w + '" height="2" fill="' + lite + '"/><rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="url(#p-granite)" opacity=".55"/>';
       t += '<rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="url(#g-side)"/><rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="#ffb35a" opacity="' + Math.max(0, 0.14 - k * 0.022).toFixed(3) + '"/>';
+      // the central projecting bay that runs up through every tier
+      t += '<rect x="' + (cx - 40) + '" y="' + f1(wallTop) + '" width="80" height="' + f1(yb - wallTop) + '" fill="' + lite + '" opacity=".28"/><rect x="' + (cx + 38) + '" y="' + f1(wallTop) + '" width="3" height="' + f1(yb - wallTop) + '" fill="' + shade + '"/><rect x="' + (cx - 41) + '" y="' + f1(wallTop) + '" width="2" height="' + f1(yb - wallTop) + '" fill="#fff4da" opacity=".6"/>';
       // cornice (kapota) with kudu arches
       var cy = wallTop - 9;
       t += '<rect x="' + (x0 - 10) + '" y="' + f1(cy) + '" width="' + (w + 20) + '" height="9" fill="' + lite + '"/><rect x="' + (x0 - 6) + '" y="' + f1(cy + 9) + '" width="' + (w + 12) + '" height="4" fill="' + deep + '" opacity=".45"/>';
-      for (var kx = x0 + 6; kx < x0 + w - 6; kx += 22) t += '<path d="M' + f1(kx) + ' ' + f1(cy + 8) + 'a5 5 0 1 1 10 0" fill="none" stroke="' + shade + '" stroke-width="1.4"/>';
+      for (var kx = x0 + 6; kx < x0 + w - 6; kx += 22) t += '<path d="M' + f1(kx) + ' ' + f1(cy + 8) + 'a5 5 0 1 1 10 0" fill="none" stroke="' + shade + '" stroke-width="1.4"/><circle cx="' + f1(kx + 5) + '" cy="' + f1(cy + 1.6) + '" r="1.3" fill="' + shade + '"/>';
+      for (var bd = x0 - 4; bd < x0 + w + 4; bd += 6) t += '<circle cx="' + f1(bd) + '" cy="' + f1(cy + 15.5) + '" r="1.5" fill="' + lite + '"/><circle cx="' + f1(bd + .5) + '" cy="' + f1(cy + 16.2) + '" r=".8" fill="' + shade + '"/>';
+      t += '<rect x="' + (x0 - 10) + '" y="' + f1(cy) + '" width="' + (w + 20) + '" height="2" fill="#fff5dc" opacity=".55"/>';
       // parapet (hara) of miniature pavilions
       var py = cy, ph = h * 0.26, pw = w - 8, px = x0 + 4;
+      t += '<rect x="' + f1(px) + '" y="' + f1(py - ph * 0.64) + '" width="' + f1(pw) + '" height="' + f1(ph * 0.64) + '" fill="' + shade + '"/><rect x="' + f1(px) + '" y="' + f1(py - ph * 0.64) + '" width="' + f1(pw) + '" height="' + f1(ph * 0.64) + '" fill="url(#g-side)"/>';
       var units = Math.max(5, Math.round(pw / 40)); if (units % 2 === 0) units++;
       var uw = pw / units;
       for (var u2 = 0; u2 < units; u2++) {
         var ux = px + u2 * uw, end = u2 === 0 || u2 === units - 1;
         if (end) { // kuta: square pavilion with domed cap
-          t += '<rect x="' + f1(ux + 2) + '" y="' + f1(py - ph * 0.62) + '" width="' + f1(uw * 0.7) + '" height="' + f1(ph * 0.62) + '" fill="' + face + '"/><path d="M' + f1(ux) + ' ' + f1(py - ph * 0.6) + 'Q' + f1(ux + 2 + uw * 0.35) + ' ' + f1(py - ph * 1.35) + ' ' + f1(ux + 4 + uw * 0.7) + ' ' + f1(py - ph * 0.6) + 'Z" fill="' + lite + '"/><rect x="' + f1(ux + uw * 0.35) + '" y="' + f1(py - ph * 1.45) + '" width="3" height="' + f1(ph * 0.22) + '" fill="' + shade + '"/>';
+          t += '<rect x="' + f1(ux + 2) + '" y="' + f1(py - ph * 0.62) + '" width="' + f1(uw * 0.7) + '" height="' + f1(ph * 0.62) + '" fill="' + face + '"/><path d="M' + f1(ux) + ' ' + f1(py - ph * 0.6) + 'Q' + f1(ux + 2 + uw * 0.35) + ' ' + f1(py - ph * 1.35) + ' ' + f1(ux + 4 + uw * 0.7) + ' ' + f1(py - ph * 0.6) + 'Z" fill="' + lite + '"/><circle cx="' + f1(ux + 2 + uw * 0.35) + '" cy="' + f1(py - ph * 1.38) + '" r="1.9" fill="#c9a259"/><path d="M' + f1(ux + 1 + uw * 0.35) + ' ' + f1(py - ph * 1.4) + 'L' + f1(ux + 2 + uw * 0.35) + ' ' + f1(py - ph * 1.4 - 6) + 'L' + f1(ux + 3 + uw * 0.35) + ' ' + f1(py - ph * 1.4) + 'Z" fill="#c9a259"/>';
         } else if (u2 % 2 === 0) { // shala: oblong with barrel roof
-          t += '<rect x="' + f1(ux + 3) + '" y="' + f1(py - ph * 0.6) + '" width="' + f1(uw - 6) + '" height="' + f1(ph * 0.6) + '" fill="' + face + '"/><path d="M' + f1(ux + 1) + ' ' + f1(py - ph * 0.58) + 'C' + f1(ux + 1) + ' ' + f1(py - ph * 1.2) + ' ' + f1(ux + uw - 1) + ' ' + f1(py - ph * 1.2) + ' ' + f1(ux + uw - 1) + ' ' + f1(py - ph * 0.58) + 'Z" fill="' + lite + '"/><path d="M' + f1(ux + uw / 2 - 4) + ' ' + f1(py - ph * 0.62) + 'a4 4 0 1 1 8 0" fill="' + shade + '"/>';
+          t += '<rect x="' + f1(ux + 3) + '" y="' + f1(py - ph * 0.6) + '" width="' + f1(uw - 6) + '" height="' + f1(ph * 0.6) + '" fill="' + face + '"/><rect x="' + f1(ux + uw - 5) + '" y="' + f1(py - ph * 0.6) + '" width="2" height="' + f1(ph * 0.6) + '" fill="' + shade + '"/><path d="M' + f1(ux + 1) + ' ' + f1(py - ph * 0.58) + 'C' + f1(ux + 1) + ' ' + f1(py - ph * 1.2) + ' ' + f1(ux + uw - 1) + ' ' + f1(py - ph * 1.2) + ' ' + f1(ux + uw - 1) + ' ' + f1(py - ph * 0.58) + 'Z" fill="' + lite + '"/><path d="M' + f1(ux + uw / 2 - 4) + ' ' + f1(py - ph * 0.62) + 'a4 4 0 1 1 8 0" fill="' + shade + '"/>';
+          [0.3, 0.7].forEach(function (q) { var fx2 = ux + uw * q, fy2 = py - ph * 1.08; t += '<circle cx="' + f1(fx2) + '" cy="' + f1(fy2) + '" r="1.7" fill="#c9a259"/><path d="M' + f1(fx2 - 1) + ' ' + f1(fy2 - 1) + 'L' + f1(fx2) + ' ' + f1(fy2 - 6) + 'L' + f1(fx2 + 1) + ' ' + f1(fy2 - 1) + 'Z" fill="#c9a259"/>'; });
         } else { // gap with a small cage window
           t += '<rect x="' + f1(ux + uw * 0.36) + '" y="' + f1(py - ph * 0.4) + '" width="' + f1(uw * 0.28) + '" height="' + f1(ph * 0.4) + '" fill="' + shade + '" opacity=".7"/>';
         }
@@ -249,7 +261,7 @@
     var c = '', top = yb, cw = 150;
     c += '<rect x="' + (cx - cw - 6) + '" y="' + (top - 20) + '" width="' + (2 * cw + 12) + '" height="22" fill="#b7b2a8"/><rect x="' + (cx - cw - 12) + '" y="' + (top - 24) + '" width="' + (2 * cw + 24) + '" height="6" fill="#cfcac0"/>';
     var vb = top - 24;
-    c += '<path d="M' + (cx - cw) + ' ' + vb + 'C' + (cx - cw) + ' ' + (vb - 54) + ' ' + (cx - cw + 34) + ' ' + (vb - 62) + ' ' + (cx - 70) + ' ' + (vb - 62) + 'H' + (cx + 70) + 'C' + (cx + cw - 34) + ' ' + (vb - 62) + ' ' + (cx + cw) + ' ' + (vb - 54) + ' ' + (cx + cw) + ' ' + vb + 'Z" fill="#b3aa9b"/>';
+    c += '<path d="M' + (cx - cw) + ' ' + vb + 'C' + (cx - cw) + ' ' + (vb - 54) + ' ' + (cx - cw + 34) + ' ' + (vb - 62) + ' ' + (cx - 70) + ' ' + (vb - 62) + 'H' + (cx + 70) + 'C' + (cx + cw - 34) + ' ' + (vb - 62) + ' ' + (cx + cw) + ' ' + (vb - 54) + ' ' + (cx + cw) + ' ' + vb + 'Z" fill="#b9ad98"/>';
     c += '<path d="M' + (cx - cw) + ' ' + vb + 'C' + (cx - cw) + ' ' + (vb - 54) + ' ' + (cx - cw + 34) + ' ' + (vb - 62) + ' ' + (cx - 70) + ' ' + (vb - 62) + 'H' + (cx + 70) + 'C' + (cx + cw - 34) + ' ' + (vb - 62) + ' ' + (cx + cw) + ' ' + (vb - 54) + ' ' + (cx + cw) + ' ' + vb + 'Z" fill="url(#g-side)"/>';
     c += '<path d="M' + (cx - cw + 6) + ' ' + (vb - 30) + 'C' + (cx - cw + 14) + ' ' + (vb - 48) + ' ' + (cx - 100) + ' ' + (vb - 50) + ' ' + (cx - 60) + ' ' + (vb - 50) + 'H' + (cx + 60) + 'C' + (cx + 100) + ' ' + (vb - 50) + ' ' + (cx + cw - 14) + ' ' + (vb - 48) + ' ' + (cx + cw - 6) + ' ' + (vb - 30) + '" fill="none" stroke="#d8d0c2" stroke-width="2.5"/>';
     for (var ax = cx - cw + 12; ax < cx + cw - 12; ax += 18) c += '<path d="M' + ax + ' ' + (vb - 2) + 'a6 7 0 1 1 12 0" fill="#6e675d" opacity=".55"/>';
@@ -276,53 +288,144 @@
     o.push('<g class="threshold-kolam" transform="translate(' + f1(800 - kk.w * 0.5) + ' 952) scale(1 .17)"><svg class="kolam kolam-floor" width="' + f1(kk.w) + '" height="' + f1(kk.h) + '" viewBox="0 0 ' + f1(kk.w) + ' ' + f1(kk.h) + '">' + kk.dots + kk.lines + '</svg></g>');
 
     // ---- lamps either side of the door ----
-    o.push('<g class="door-lamp" transform="translate(566 790) scale(.62)">' + lampMarkup() + '</g>');
-    o.push('<g class="door-lamp" transform="translate(960 790) scale(.62)">' + lampMarkup() + '</g>');
+    o.push('<g class="door-lamp" transform="translate(541 800) scale(.62)">' + lampMarkup() + '</g>');
+    o.push('<g class="door-lamp" transform="translate(985 800) scale(.62)">' + lampMarkup() + '</g>');
     return '<svg class="gopuram" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A drawn temple gateway tower: seven carved tiers narrowing to a vaulted crown with brass finials, red and white striped walls either side, and an open doorway lit from inside by brass lamps.">' + o.join('') + '</svg>';
   }
 
-  /* ---------- Pillars (data URIs used as CSS backgrounds) ---------- */
-  function uri(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
-  function pillarParts() {
-    var face = '#5a5249', hi = '#7a7067', lo = '#2a2521', mid = '#463f38';
-    // shaft unit: cube block with lotus medallion, then octagonal band with bead row
-    var petals = '';
-    for (var i = 0; i < 8; i++) petals += '<ellipse cx="60" cy="38" rx="6" ry="15" transform="rotate(' + (i * 45) + ' 60 55)" fill="' + hi + '" stroke="' + lo + '" stroke-width="1"/>';
-    var shaft = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="240" viewBox="0 0 120 240">' +
-      '<rect width="120" height="240" fill="' + face + '"/>' +
-      '<rect x="6" y="8" width="108" height="94" fill="' + mid + '"/><rect x="10" y="12" width="100" height="86" fill="' + face + '"/>' + petals + '<circle cx="60" cy="55" r="9" fill="' + mid + '" stroke="' + lo + '"/>' +
-      '<rect y="104" width="120" height="6" fill="' + lo + '"/>' +
-      '<path d="M0 110H120V214H0Z" fill="' + mid + '"/><path d="M0 110L22 116V208L0 214Z" fill="' + lo + '" opacity=".8"/><path d="M120 110L98 116V208L120 214Z" fill="#1c1916" opacity=".9"/><rect x="22" y="116" width="76" height="92" fill="' + face + '"/>' +
-      '<rect x="22" y="150" width="76" height="3" fill="' + lo + '"/><rect x="22" y="171" width="76" height="3" fill="' + lo + '"/>' +
-      [30, 42, 54, 66, 78, 90].map(function (x) { return '<circle cx="' + x + '" cy="162" r="3.2" fill="' + hi + '"/>'; }).join('') +
-      '<rect y="214" width="120" height="6" fill="' + lo + '"/><rect y="220" width="120" height="20" fill="' + face + '"/>' +
-      '<rect x="0" y="0" width="8" height="240" fill="#fff3d6" opacity=".08"/><rect x="112" y="0" width="8" height="240" fill="#000" opacity=".3"/>' +
-      '</svg>';
-    // capital: abacus + bracket arms with hanging lotus-bud pendants (pumunai)
-    var cap = '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150">' +
-      '<rect x="0" y="0" width="300" height="22" fill="' + mid + '"/><rect x="0" y="22" width="300" height="6" fill="' + lo + '"/>' +
-      '<path d="M90 28H210V70H90Z" fill="' + face + '"/>' +
-      '<path d="M18 28H90V56C70 56 52 58 40 66C30 72 24 70 18 62Z" fill="' + face + '"/><path d="M282 28H210V56C230 56 248 58 260 66C270 72 276 70 282 62Z" fill="' + face + '"/>' +
-      '<path d="M18 28H90V36H18Z M210 28H282V36H210Z" fill="' + hi + '"/>' +
-      '<path d="M30 62C30 74 22 80 22 90C22 100 30 106 30 106C30 106 38 100 38 90C38 80 30 74 30 62Z" fill="' + hi + '" stroke="' + lo + '" stroke-width="1.5"/>' +
-      '<path d="M270 62C270 74 262 80 262 90C262 100 270 106 270 106C270 106 278 100 278 90C278 80 270 74 270 62Z" fill="' + hi + '" stroke="' + lo + '" stroke-width="1.5"/>' +
-      '<path d="M90 70H210L200 90H100Z" fill="' + mid + '"/><rect x="90" y="90" width="120" height="60" fill="' + face + '"/><rect x="90" y="104" width="120" height="4" fill="' + lo + '"/>' +
-      '<rect x="90" y="28" width="10" height="122" fill="#fff3d6" opacity=".07"/><rect x="200" y="28" width="10" height="122" fill="#000" opacity=".3"/>' +
-      '</svg>';
-    var base = '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90">' +
-      '<rect x="20" y="0" width="120" height="30" fill="' + face + '"/><rect x="14" y="30" width="132" height="8" fill="' + hi + '"/><rect x="10" y="38" width="140" height="18" fill="' + mid + '"/><path d="M10 56H150L156 70H4Z" fill="' + face + '"/><rect x="0" y="70" width="160" height="20" fill="' + mid + '"/><rect x="140" y="0" width="20" height="90" fill="#000" opacity=".18"/>' +
-      '</svg>';
-    var beam = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="44" viewBox="0 0 120 44">' +
-      '<rect width="120" height="44" fill="' + mid + '"/><rect width="120" height="7" fill="' + hi + '"/><rect y="7" width="120" height="3" fill="' + lo + '"/>' +
-      '<circle cx="30" cy="22" r="7" fill="' + face + '" stroke="' + lo + '"/><circle cx="90" cy="22" r="7" fill="' + face + '" stroke="' + lo + '"/><circle cx="30" cy="22" r="2.5" fill="' + lo + '"/><circle cx="90" cy="22" r="2.5" fill="' + lo + '"/>' +
-      '<rect x="56" y="14" width="8" height="16" fill="' + face + '"/>' +
-      '<rect y="33" width="120" height="3" fill="' + lo + '"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<rect x="' + (i * 12 + 2) + '" y="36" width="8" height="8" fill="' + face + '"/>'; }).join('') +
-      '</svg>';
-    // a far colonnade, for the corridor background
-    var far = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="600" viewBox="0 0 240 600">' +
-      '<rect x="96" y="40" width="48" height="560" fill="#2c2723" opacity=".55"/><rect x="78" y="40" width="84" height="16" fill="#2c2723" opacity=".55"/><rect x="88" y="120" width="64" height="40" fill="#2c2723" opacity=".5"/><rect x="88" y="360" width="64" height="40" fill="#2c2723" opacity=".5"/>' +
-      '</svg>';
-    return { shaft: uri(shaft), cap: uri(cap), base: uri(base), beam: uri(beam), far: uri(far) };
+  /* ---------- Gold line-art pillar with a hanging chain lamp (for lime plaster walls) ----------
+     Structure, bottom to top: stepped plinth, upturned lotus petals, bead and rope mouldings,
+     square block with a floral roundel, faceted band with scroll panels, petal frieze,
+     square block with a vine scroll, flutes, necking with bead garlands, flared capital,
+     drooping lotus-bud bracket, abacus with a fret frieze. Floral and geometric only. */
+  function goldPillar(withLamp) {
+    var L = [], T = [], F = [], c = 100, y = 900;
+    function R(x0, x1, y0, y1, thin) { (thin ? T : L).push('M' + f1(x0) + ' ' + f1(y0) + 'H' + f1(x1) + 'V' + f1(y1) + 'H' + f1(x0) + 'Z'); }
+    function tint(x0, x1, y0, y1) { F.push('M' + x0 + ' ' + y0 + 'H' + x1 + 'V' + y1 + 'H' + x0 + 'Z'); }
+    function circ(cx, cy, r, arr) { (arr || T).push('M' + f1(cx - r) + ' ' + f1(cy) + 'a' + r + ' ' + r + ' 0 1 0 ' + f1(2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + f1(-2 * r) + ' 0'); }
+    function beads(x0, x1, yc, r) { R(x0, x1, yc - r - 2, yc + r + 2, true); for (var x = x0 + r + 2; x <= x1 - r - 1; x += 2 * r + 1.6) circ(x, yc, r); }
+    function rope(x0, x1, y0, y1) { R(x0, x1, y0, y1, true); for (var x = x0 + 2; x < x1 - 4; x += 6) T.push('M' + x + ' ' + y1 + 'L' + (x + 5) + ' ' + y0); }
+    function spiral(cx, cy, r0, turns, dir, a0) {
+      var d = '', n = Math.round(turns * 22);
+      for (var i = 0; i <= n; i++) { var t = i / n, a = a0 + dir * t * turns * 2 * Math.PI, r = r0 * (1 - t * 0.85); d += (i ? 'L' : 'M') + f1(cx + r * Math.cos(a)) + ' ' + f1(cy + r * Math.sin(a)); }
+      return d;
+    }
+    function petalUp(x0, x1, yb, h) { var xc = (x0 + x1) / 2, w = x1 - x0; return 'M' + x0 + ' ' + yb + 'C' + x0 + ' ' + (yb - h * 0.6) + ' ' + (xc - w * 0.12) + ' ' + (yb - h * 0.9) + ' ' + xc + ' ' + (yb - h) + 'C' + (xc + w * 0.12) + ' ' + (yb - h * 0.9) + ' ' + x1 + ' ' + (yb - h * 0.6) + ' ' + x1 + ' ' + yb; }
+    function petalDown(x0, x1, yt, h) { var xc = (x0 + x1) / 2, w = x1 - x0; return 'M' + x0 + ' ' + yt + 'C' + x0 + ' ' + (yt + h * 0.6) + ' ' + (xc - w * 0.12) + ' ' + (yt + h * 0.9) + ' ' + xc + ' ' + (yt + h) + 'C' + (xc + w * 0.12) + ' ' + (yt + h * 0.9) + ' ' + x1 + ' ' + (yt + h * 0.6) + ' ' + x1 + ' ' + yt; }
+    function rosette(cx, cy, r, n) {
+      circ(cx, cy, r, L); circ(cx, cy, r - 5);
+      for (var k = 0; k < n; k++) {
+        var a = k / n * 2 * Math.PI, b1 = a - Math.PI / n * 0.9, b2 = a + Math.PI / n * 0.9, ri = r * 0.28, ro = r - 8;
+        T.push('M' + f1(cx + ri * Math.cos(b1)) + ' ' + f1(cy + ri * Math.sin(b1)) + 'Q' + f1(cx + ro * 0.95 * Math.cos(b1 + 0.05)) + ' ' + f1(cy + ro * 0.95 * Math.sin(b1 + 0.05)) + ' ' + f1(cx + ro * Math.cos(a)) + ' ' + f1(cy + ro * Math.sin(a)) + 'Q' + f1(cx + ro * 0.95 * Math.cos(b2 - 0.05)) + ' ' + f1(cy + ro * 0.95 * Math.sin(b2 - 0.05)) + ' ' + f1(cx + ri * Math.cos(b2)) + ' ' + f1(cy + ri * Math.sin(b2)));
+        T.push('M' + f1(cx + ri * 1.4 * Math.cos(a)) + ' ' + f1(cy + ri * 1.4 * Math.sin(a)) + 'L' + f1(cx + ro * 0.7 * Math.cos(a)) + ' ' + f1(cy + ro * 0.7 * Math.sin(a)));
+      }
+      circ(cx, cy, r * 0.22, L); for (var j = 0; j < 10; j++) { var aa = j / 10 * 2 * Math.PI; circ(cx + r * 0.36 * Math.cos(aa), cy + r * 0.36 * Math.sin(aa), 1.6); }
+    }
+    function cornerCurls(x0, x1, y0, y1) {
+      [[x0 + 12, y0 + 12, 1, 0], [x1 - 12, y0 + 12, -1, Math.PI], [x0 + 12, y1 - 12, -1, 0], [x1 - 12, y1 - 12, 1, Math.PI]].forEach(function (q) { T.push(spiral(q[0], q[1], 8, 1.4, q[2], q[3])); });
+    }
+    function vine(cx, yb, yt) {
+      var d = '', n = 60, amp = 13, waves = 2.5;
+      for (var i = 0; i <= n; i++) { var t = i / n, yy = yb - (yb - yt) * t; d += (i ? 'L' : 'M') + f1(cx + amp * Math.sin(t * waves * 2 * Math.PI)) + ' ' + f1(yy); }
+      L.push(d);
+      for (var k = 0; k < 5; k++) {
+        var t2 = (k + 0.5) / 5, yy2 = yb - (yb - yt) * t2, side = k % 2 ? -1 : 1, x = cx + side * amp * 0.9;
+        T.push(spiral(x + side * 18, yy2 - 4, 15, 1.6, side, side > 0 ? Math.PI : 0));
+        T.push('M' + f1(x) + ' ' + f1(yy2) + 'C' + f1(x + side * 10) + ' ' + f1(yy2 + 12) + ' ' + f1(x + side * 26) + ' ' + f1(yy2 + 14) + ' ' + f1(x + side * 36) + ' ' + f1(yy2 + 6));
+        T.push('M' + f1(x - side * 2) + ' ' + f1(yy2 - 2) + 'q' + (-side * 14) + ' -10 ' + (-side * 22) + ' -2q' + (side * 8) + ' 8 ' + (side * 22) + ' 2');
+      }
+      rosette(cx, yt + 6, 11, 8);
+    }
+    function scrollPanel(x0, x1, y0, y1) {
+      R(x0, x1, y0, y1, true); tint(x0, x1, y0, y1);
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      T.push(spiral(cx - 17, cy, 15, 1.5, 1, Math.PI * 1.5)); T.push(spiral(cx + 17, cy, 15, 1.5, -1, Math.PI * 1.5));
+      T.push('M' + (cx - 17) + ' ' + (cy - 15) + 'Q' + cx + ' ' + (cy - 26) + ' ' + (cx + 17) + ' ' + (cy - 15));
+      T.push('M' + cx + ' ' + (y1 - 4) + 'V' + (cy + 4)); T.push(petalUp(cx - 6, cx + 6, cy + 2, 14));
+    }
+    // 1 stepped plinth
+    R(6, 194, y - 14, y); y -= 14; R(14, 186, y - 13, y); for (var fx = 20; fx < 180; fx += 10) R(fx, fx + 5, y - 9, y - 4, true); y -= 13; R(22, 178, y - 13, y); y -= 13;
+    // 2 upturned lotus petals
+    R(26, 174, y - 10, y); y -= 10;
+    for (var i = 0; i < 6; i++) T.push(petalUp(36 + i * 22, 58 + i * 22, y, 30));
+    for (var i2 = 0; i2 < 7; i2++) { var x0 = 28 + i2 * 20.6; L.push(petalUp(x0, x0 + 20.6, y, 40)); T.push('M' + f1(x0 + 10.3) + ' ' + (y - 4) + 'V' + (y - 30)); }
+    y -= 42; R(30, 170, y - 6, y); y -= 6;
+    // 3 beads and rope
+    beads(34, 166, y - 6, 4); y -= 12; rope(34, 166, y - 10, y); y -= 10;
+    // 4 square block with floral roundel
+    R(36, 164, y - 130, y); R(44, 156, y - 122, y - 8, true); tint(44, 156, y - 122, y - 8); rosette(c, y - 65, 46, 12); cornerCurls(44, 156, y - 122, y - 8); y -= 130;
+    beads(36, 164, y - 6, 4); y -= 12; rope(36, 164, y - 10, y); y -= 10;
+    // 5 faceted band with scroll panels
+    R(40, 160, y - 170, y); L.push('M56 ' + y + 'V' + (y - 170) + 'M144 ' + y + 'V' + (y - 170));
+    for (var zy = y - 6; zy > y - 166; zy -= 14) { T.push('M42 ' + zy + 'L54 ' + (zy - 7) + 'L42 ' + (zy - 14)); T.push('M158 ' + zy + 'L146 ' + (zy - 7) + 'L158 ' + (zy - 14)); }
+    scrollPanel(62, 138, y - 82, y - 8); scrollPanel(62, 138, y - 162, y - 88); y -= 170;
+    // 6 petal frieze
+    R(38, 162, y - 22, y); for (var px = 40; px < 158; px += 12) T.push(petalDown(px, px + 12, y - 20, 14)); y -= 22;
+    // 7 square block with vine scroll
+    R(36, 164, y - 150, y); R(44, 156, y - 142, y - 8, true); tint(44, 156, y - 142, y - 8); vine(c, y - 12, y - 136); y -= 150;
+    beads(36, 164, y - 6, 4); y -= 12; rope(36, 164, y - 10, y); y -= 10;
+    // 8 flutes with a lozenge band
+    R(46, 154, y - 80, y); for (var fl = 54; fl < 150; fl += 9) T.push('M' + fl + ' ' + (y - 4) + 'V' + (y - 30) + 'M' + fl + ' ' + (y - 50) + 'V' + (y - 76));
+    R(46, 154, y - 50, y - 30, true); for (var lz = 48; lz < 150; lz += 12) T.push('M' + lz + ' ' + (y - 40) + 'L' + (lz + 6) + ' ' + (y - 48) + 'L' + (lz + 12) + ' ' + (y - 40) + 'L' + (lz + 6) + ' ' + (y - 32) + 'Z');
+    y -= 80;
+    // 9 necking with hanging bead garlands
+    R(50, 150, y - 6, y); y -= 6;
+    R(56, 144, y - 46, y);
+    var gy = y - 40, pts = [56, 85, 115, 144];
+    for (var gi = 0; gi < 3; gi++) {
+      var a0 = pts[gi], a1 = pts[gi + 1];
+      for (var t = 0.08; t < 0.95; t += 0.12) { var bx = a0 + (a1 - a0) * t, by = gy + 22 * 4 * t * (1 - t); circ(bx, by, 1.8); }
+    }
+    [85, 115].forEach(function (px2) { T.push('M' + px2 + ' ' + gy + 'v10'); T.push('M' + (px2 - 3) + ' ' + (gy + 12) + 'q3 12 6 0z'); });
+    y -= 46;
+    // 10 flared capital with drooping petals
+    L.push('M54 ' + y + 'C50 ' + (y - 14) + ' 32 ' + (y - 24) + ' 26 ' + (y - 40) + 'H174C168 ' + (y - 24) + ' 150 ' + (y - 14) + ' 146 ' + y + 'Z');
+    for (var dp = 30; dp < 168; dp += 14) T.push(petalDown(dp, dp + 14, y - 38, 18));
+    y -= 40;
+    // 11 bracket (pushpa potika) with drooping lotus buds
+    R(64, 136, y - 44, y);
+    L.push('M64 ' + (y - 6) + 'C40 ' + (y - 8) + ' 6 ' + (y - 22) + ' -26 ' + (y - 30) + 'V' + (y - 44) + 'H64');
+    L.push('M136 ' + (y - 6) + 'C160 ' + (y - 8) + ' 194 ' + (y - 22) + ' 226 ' + (y - 30) + 'V' + (y - 44) + 'H136');
+    T.push(spiral(18, y - 32, 8, 1.5, 1, 0)); T.push(spiral(182, y - 32, 8, 1.5, -1, Math.PI));
+    rosette(c, y - 22, 14, 8);
+    [-18, 218].forEach(function (bxx) {
+      var yy = y - 30;
+      L.push('M' + (bxx - 8) + ' ' + yy + 'C' + (bxx - 11) + ' ' + (yy + 16) + ' ' + (bxx - 4) + ' ' + (yy + 28) + ' ' + bxx + ' ' + (yy + 36) + 'C' + (bxx + 4) + ' ' + (yy + 28) + ' ' + (bxx + 11) + ' ' + (yy + 16) + ' ' + (bxx + 8) + ' ' + yy + 'Z');
+      T.push('M' + bxx + ' ' + yy + 'V' + (yy + 32) + 'M' + (bxx - 6) + ' ' + (yy + 4) + 'Q' + (bxx - 4) + ' ' + (yy + 20) + ' ' + bxx + ' ' + (yy + 32) + 'M' + (bxx + 6) + ' ' + (yy + 4) + 'Q' + (bxx + 4) + ' ' + (yy + 20) + ' ' + bxx + ' ' + (yy + 32));
+    });
+    y -= 44;
+    // 12 abacus slab with fret frieze and cornice
+    R(-38, 238, y - 32, y); R(-32, 232, y - 27, y - 5, true);
+    var fd = 'M-28 ' + (y - 9);
+    for (var mx = -28; mx < 226; mx += 16) fd += 'V' + (y - 23) + 'H' + (mx + 11) + 'V' + (y - 13) + 'H' + (mx + 5) + 'V' + (y - 18) + 'M' + (mx + 16) + ' ' + (y - 9) + 'H' + mx + 'M' + (mx + 16) + ' ' + (y - 9);
+    T.push(fd);
+    y -= 32;
+    for (var dx = -40; dx < 240; dx += 10) R(dx, dx + 6, y - 6, y, true);
+    y -= 6; R(-46, 246, y - 12, y); y -= 12;
+    var top = y;
+    var lamp = '';
+    if (withLamp) {
+      // chain from the bracket tip to a three-chain cradle and a five-flame diya
+      var lx = 218, ly = top + 94, ch = '';
+      for (var k = 0; k < 16; k++) { var cyy = ly + 6 + k * 12; ch += k % 2 ? 'M' + (lx - 3) + ' ' + cyy + 'a3 6 0 1 0 6 0a3 6 0 1 0 -6 0' : 'M' + (lx - 2) + ' ' + (cyy - 1) + 'h4v2h-4z'; }
+      var ry = ly + 6 + 16 * 12;
+      ch += 'M' + (lx - 5) + ' ' + ry + 'a5 5 0 1 0 10 0a5 5 0 1 0 -10 0';
+      ch += 'M' + lx + ' ' + (ry + 5) + 'L' + (lx - 36) + ' ' + (ry + 66) + 'M' + lx + ' ' + (ry + 5) + 'L' + (lx + 36) + ' ' + (ry + 66) + 'M' + lx + ' ' + (ry + 5) + 'V' + (ry + 62);
+      var by2 = ry + 66;
+      var bowl = 'M' + (lx - 44) + ' ' + by2 + 'H' + (lx + 44) + 'C' + (lx + 40) + ' ' + (by2 + 20) + ' ' + (lx + 18) + ' ' + (by2 + 28) + ' ' + lx + ' ' + (by2 + 28) + 'C' + (lx - 18) + ' ' + (by2 + 28) + ' ' + (lx - 40) + ' ' + (by2 + 20) + ' ' + (lx - 44) + ' ' + by2 + 'Z';
+      var bowlT = '';
+      for (var pk = -36; pk <= 36; pk += 12) bowlT += petalDown(lx + pk - 6, lx + pk + 6, by2 + 3, 12);
+      bowlT += 'M' + (lx - 4) + ' ' + (by2 + 28) + 'q4 18 8 0M' + lx + ' ' + (by2 + 44) + 'a3 3 0 1 0 0.1 0';
+      var flames = '';
+      [-36, -18, 0, 18, 36].forEach(function (fxx, i) { flames += '<g transform="translate(' + (lx + fxx) + ' ' + (by2 - 1) + ') scale(.62)"><g class="flame f' + (i % 3) + '"><path d="M0 0C-7-6-7-17 0-31C7-17 7-6 0 0Z" fill="url(#g-flame)"/><path d="M0-2C-2.5-5-2.5-10 0-15C2.5-10 2.5-5 0-2Z" fill="#fffef3" opacity=".9"/></g></g>'; });
+      lamp = '<circle cx="' + lx + '" cy="' + (by2 - 10) + '" r="70" fill="url(#g-glow)" class="lamp-glow"/>' +
+        '<path d="' + ch + '" fill="none" stroke="#b48a3c" stroke-width="1.6"/><path d="' + bowl + '" fill="url(#g-brass)" stroke="#8a5f1f" stroke-width="1"/><path d="' + bowlT + '" fill="none" stroke="#6b4512" stroke-width="1"/>' + flames;
+    }
+    var vbX = -52, vbW = withLamp ? 330 : 304;
+    return '<svg class="gold-pillar" viewBox="' + vbX + ' ' + (top - 4) + ' ' + vbW + ' ' + (904 - top) + '" aria-hidden="true" focusable="false">' +
+      '<path d="' + F.join('') + '" fill="#b48a3c" opacity=".07"/>' +
+      '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="' + L.join('') + '" stroke="#a87b2e" stroke-width="2.2"/><path d="' + T.join('') + '" stroke="#b48a3c" stroke-width="1.25"/>' +
+      '<path d="' + L.join('') + '" stroke="#f0d28a" stroke-width=".7" opacity=".55" transform="translate(-.7 -.7)"/></g>' + lamp + '</svg>';
   }
 
   /* ---------- Garland swag: marigold with jasmine ---------- */
@@ -401,5 +504,5 @@
       '</svg>';
   }
 
-  g.Art = { rng: rng, kolam: kolam, kolamSVG: kolamSVG, primeKolam: primeKolam, drawKolam: drawKolam, defs: defs, lampSVG: lampSVG, lampMarkup: lampMarkup, gopuramScene: gopuramScene, pillarParts: pillarParts, garland: garland, garlandRow: garlandRow, tank: tank, plate: plate, RM: RM };
+  g.Art = { rng: rng, kolam: kolam, kolamSVG: kolamSVG, primeKolam: primeKolam, drawKolam: drawKolam, defs: defs, lampSVG: lampSVG, lampMarkup: lampMarkup, gopuramScene: gopuramScene, goldPillar: goldPillar, garland: garland, garlandRow: garlandRow, tank: tank, plate: plate, RM: RM };
 })(window);

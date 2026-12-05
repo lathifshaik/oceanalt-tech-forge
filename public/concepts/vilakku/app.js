@@ -31,8 +31,10 @@
   $('#foot-lamp').outerHTML = Art.lampSVG('', '');
   $('#divider-1').innerHTML = Art.kolamSVG(13, 1, 9, 'divider', { s: 30 });
   var lr = ''; for (var i = 0; i < 9; i++) lr += Art.lampSVG('hall-lamp', ''); $('#lamp-row').innerHTML = lr;
-  var pp = Art.pillarParts(), rs = document.documentElement.style;
-  rs.setProperty('--shaft', pp.shaft); rs.setProperty('--cap', pp.cap); rs.setProperty('--pbase', pp.base); rs.setProperty('--beam', pp.beam); rs.setProperty('--far', pp.far);
+  var rs = document.documentElement.style;
+  // gold line-art pillars with chain lamps on the lime plaster hall; a cropped capital and lamp on smaller screens
+  var gp = Art.goldPillar(true);
+  $('#fn-pillars').innerHTML = '<div class="gp gp-l">' + gp + '</div><div class="gp gp-r">' + gp + '</div><div class="gp-orn">' + gp.replace(/viewBox="[^"]+"/, 'viewBox="-52 -6 330 470"') + '</div>';
 
   // threshold kolam draws on load; others when they come into view
   var floorK = $('.kolam-floor');
@@ -79,8 +81,8 @@
     gfade.style.opacity = Math.min(1, Math.max(0, (p - 0.55) / 0.4)).toFixed(3);
     ghint.style.opacity = Math.max(0, 1 - p * 6).toFixed(3);
     // corridor parallax: far pillars drift slower than the page
-    var cr = $('#menu').getBoundingClientRect();
-    rs.setProperty('--par', (cr.top * -0.25).toFixed(1) + 'px');
+    var cr = $('#aisle').getBoundingClientRect();
+    rs.setProperty('--par', (cr.top * 0.06).toFixed(1) + 'px');
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(walk); } }, { passive: true });
   window.addEventListener('resize', function () { layoutGate(); });
@@ -134,19 +136,34 @@
     if (cat === 'leaf') return '<div class="bay-feature"><figure class="niche-photo"><img src="leaf.webp" alt="A banana-leaf lunch from above: rice in the centre with small heaps of curries, poriyal, pickle and appalam around it." width="1280" height="720" loading="lazy"><figcaption>Weekend banana-leaf lunch.</figcaption></figure><div><p>Saturday and Sunday, 12 to 3. One set meal served on a banana leaf, with refills of rice, sambar and rasam. Eat with your right hand if you like. Cutlery is always on the table.</p><p><button class="btn btn-red btn-sm" type="button" data-leaf>Book weekend lunch</button></p></div></div>';
     return '';
   }
-  function pillar() { return '<div class="pillar" aria-hidden="true"><div class="cap"></div><div class="shaft"></div><div class="pbase"></div></div>'; }
   function renderBays() {
     var s = V.load(), html = '', any = false;
     V.CATS.forEach(function (c) {
       if (filt.cat !== 'all' && filt.cat !== c.id) return;
       var items = V.MENU.map(function (d) { return V.dish(d.id, s); }).filter(function (d) { return d.cat === c.id && match(d, s); });
       if (!items.length) return; any = true;
-      html += '<section class="bay" id="bay-' + c.id + '" aria-labelledby="bh-' + c.id + '"><div class="beam" aria-hidden="true"></div><div class="bay-row">' + pillar() +
-        '<div class="bay-body"><div class="bay-title"><h3 id="bh-' + c.id + '">' + c.name + '</h3><p>' + c.note + '</p></div>' + (filt.q || filt.diet.length ? '' : feature(c.id)) +
-        '<div class="dishes">' + items.map(function (d) { return card(d, s); }).join('') + '</div></div>' + pillar() + '</div></section>';
+      html += '<section class="bay" id="bay-' + c.id + '" aria-labelledby="bh-' + c.id + '"><div class="bay-body"><div class="bay-title"><h3 id="bh-' + c.id + '">' + c.name + '</h3><p>' + c.note + '</p></div>' + (filt.q || filt.diet.length ? '' : feature(c.id)) +
+        '<div class="dishes">' + items.map(function (d) { return card(d, s); }).join('') + '</div></div></section>';
     });
     $('#bays').innerHTML = html; $('#menu-empty').hidden = any;
+    layColonnade();
   }
+  // photoreal pillars down both sides of the corridor: near ones lit, far ones smaller and darker
+  var colH = 0;
+  function layColonnade() {
+    var aisle = $('#aisle'); if (!aisle) return;
+    var H = aisle.offsetHeight, pw = parseFloat(getComputedStyle(aisle).getPropertyValue('--pw')) || 150;
+    if (Math.abs(H - colH) < 4 && aisle.dataset.pw === String(pw)) return;
+    colH = H; aisle.dataset.pw = pw;
+    var ph = pw * 1400 / 602, step = ph + pw * 0.9, n = Math.max(1, Math.ceil(H / step)), h = '';
+    for (var i = 0; i < n; i++) {
+      var top = 30 + i * step;
+      h += '<div class="pil far" style="top:' + Math.round(top + step / 2 - ph * 0.3) + 'px"><img src="pillar.webp" alt="" loading="lazy" decoding="async"></div>';
+      if (top + ph * 0.6 < H) h += '<div class="pil near" style="top:' + Math.round(top) + 'px"><img src="pillar.webp" alt="" loading="lazy" decoding="async"></div>';
+    }
+    $$('.colonnade', aisle).forEach(function (c) { c.innerHTML = h; });
+  }
+  window.addEventListener('resize', function () { layColonnade(); });
   function refreshCard(id) {
     var el = $('.tab[data-id="' + id + '"]'); if (!el) return;
     var d = V.dish(id), s = V.load();

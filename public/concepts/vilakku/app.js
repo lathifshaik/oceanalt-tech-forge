@@ -8,6 +8,7 @@
   var DEMO = 'Demo only: no real booking, order or payment was made.';
   function cleanMobile(v) { return String(v || '').replace(/[\s()-]/g, ''); }
   function nowISO() { return new Date().toISOString(); }
+  function sydClock(ms) { try { return new Date(ms).toLocaleTimeString('en-AU', { timeZone: 'Australia/Sydney', hour: 'numeric', minute: '2-digit' }).replace(':', '.').replace(/\s?([ap])\.?m\.?/i, ' $1m'); } catch (e) { return ''; } }
   function uid() { return Math.random().toString(36).slice(2, 7); }
   function acct(s) { s = s || V.load(); return s.user && s.accounts[s.user] ? s.accounts[s.user] : null; }
   function download(name, text, type) {
@@ -376,14 +377,14 @@
     if (o.status === 'cancelled') return '<p class="alert err">This order was cancelled by the restaurant. In a real order you would be refunded in full.</p>';
     var eta = '';
     if (o.status === 'new') eta = 'Waiting for the kitchen to accept it.';
-    else if (o.status === 'cooking') { var at = new Date(Date.parse(o.updatedAt) + (o.prepMins || 15) * 60000); eta = (o.type === 'delivery' ? 'At your door around ' : 'Ready around ') + V.fmtTime(at.getHours() * 60 + at.getMinutes() + (o.type === 'delivery' ? 20 : 0)) + '.'; }
+    else if (o.status === 'cooking') { eta = (o.type === 'delivery' ? 'At your door around ' : 'Ready around ') + sydClock(Date.parse(o.updatedAt) + ((o.prepMins || 15) + (o.type === 'delivery' ? 20 : 0)) * 60000) + '.'; }
     else if (o.status === 'ready') eta = o.type === 'delivery' ? 'Packed and waiting for the driver.' : 'Ready at the counter. Give your name or order number.';
     else if (o.status === 'out') eta = 'On its way. Usually 15 to 20 minutes from here.';
     else eta = 'Enjoy it.';
     return '<p class="eta" aria-live="polite"><b>' + V.statusLabel(o) + '.</b> ' + eta + '</p><ol class="track">' + steps.map(function (st, i) {
       var cls = i < cur || o.status === 'done' ? 'done' : i === cur ? 'now' : '';
-      var ts = o.log && o.log[st] ? new Date(o.log[st]).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }) : '';
-      return '<li class="' + cls + '"' + (i === cur ? ' aria-current="step"' : '') + '><span class="bead"></span><div><b>' + labels[st] + '</b><small>' + (ts || (i <= cur ? 'Done' : '')) + '</small></div></li>';
+      var ts = o.log && o.log[st] ? sydClock(Date.parse(o.log[st])) : '';
+      return '<li class="' + cls + '"' + (i === cur ? ' aria-current="step"' : '') + '><span class="bead"></span><div><b>' + labels[st] + '</b><small>' + (ts ? (i === cur && o.status !== 'done' ? 'Since ' + ts : ts) : '') + '</small></div></li>';
     }).join('') + '</ol>';
   }
   function receipt(id) {
@@ -391,7 +392,7 @@
     var rows = o.items.map(function (i) { return '<tr><td>' + i.qty + ' x ' + esc(i.name) + (i.notes ? '<br><small>' + esc(i.notes) + '</small>' : '') + '</td><td style="text-align:right">' + V.money(i.qty * i.price) + '</td></tr>'; }).join('');
     var pm = o.paid ? (o.paid.method === 'card' ? 'Card ending ' + o.paid.last4 : o.paid.method === 'apple' ? 'Apple Pay' : 'Google Pay') : '';
     var html = '<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>Vilakku receipt ' + o.id + '</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#1e1c1a}h1{font-family:Georgia,serif;font-weight:400}table{width:100%;border-collapse:collapse}td{padding:6px 0;border-bottom:1px solid #ddd;vertical-align:top}.t td{border:0}.note{color:#666;font-size:13px;border-left:3px solid #e2a630;padding-left:8px}</style></head><body>' +
-      '<h1>Vilakku</h1><p>9 Marigold Lane, Harris Park NSW 2150<br>Tax invoice (sample). ABN 00 000 000 000</p><p><b>Order ' + o.id + '</b><br>' + new Date(o.createdAt).toLocaleString('en-AU') + '<br>' + (o.type === 'delivery' ? 'Delivery to ' + esc(o.address) : 'Pick-up') + ', ' + esc(o.timeLabel || o.time) + '<br>' + esc(o.customer.name) + '</p><table>' + rows +
+      '<h1>Vilakku</h1><p>9 Marigold Lane, Harris Park NSW 2150<br>Tax invoice (sample). ABN 00 000 000 000</p><p><b>Order ' + o.id + '</b><br>' + new Date(o.createdAt).toLocaleString('en-AU', { timeZone: 'Australia/Sydney' }) + '<br>' + (o.type === 'delivery' ? 'Delivery to ' + esc(o.address) : 'Pick-up') + ', ' + esc(o.timeLabel || o.time) + '<br>' + esc(o.customer.name) + '</p><table>' + rows +
       '<tr class="t"><td>Subtotal</td><td style="text-align:right">' + V.money(o.subtotal) + '</td></tr>' + (o.discount ? '<tr class="t"><td>FIRSTLAMP 10% off</td><td style="text-align:right">-' + V.money(o.discount) + '</td></tr>' : '') + (o.deliveryFee ? '<tr class="t"><td>Delivery</td><td style="text-align:right">' + V.money(o.deliveryFee) + '</td></tr>' : '') + (o.tip ? '<tr class="t"><td>Tip</td><td style="text-align:right">' + V.money(o.tip) + '</td></tr>' : '') +
       '<tr class="t"><td><b>Total</b></td><td style="text-align:right"><b>' + V.money(o.total) + '</b></td></tr><tr class="t"><td>Includes GST</td><td style="text-align:right">' + V.money(o.total / 11) + '</td></tr></table><p>Paid with ' + pm + ' (test mode).</p><p class="note">Sample design by Oceanalt. Vilakku is a fictional restaurant. ' + DEMO + '</p></body></html>';
     download('vilakku-receipt-' + o.id + '.html', html, 'text/html');
@@ -599,7 +600,7 @@
     if (t.name === 'slot') { bk.t = +t.value; var er = $('#bk-t-e'); if (er) er.textContent = ''; }
     if (t.name === 'seat') bk.seating = t.value;
   });
-  bc.addEventListener('submit', function (e) { e.preventDefault(); bookNext(); });
+  bc.addEventListener('submit', function (e) { if (e.target.id !== 'bk-form') return; e.preventDefault(); bookNext(); });
   bc.addEventListener('keydown', function (e) {
     var t = e.target; if (!t.dataset || !t.dataset.day) return;
     var map = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }; if (!(e.key in map)) return;
@@ -645,9 +646,10 @@
   function renderChips() {
     var s = V.load(), h = '';
     var o = myOrders(s).filter(function (x) { return x.status !== 'done' && x.status !== 'cancelled'; })[0];
+    var narrow = window.innerWidth < 700;
     if (o) h += '<div class="chip order"><span class="dot"></span><span>Order ' + o.id + ': ' + esc(V.statusLabel(o)) + '</span><a href="#/order/' + o.id + '">Track</a></div>';
     var b = myBookings(s).filter(upcoming)[0];
-    if (b) h += '<div class="chip"><span class="dot"></span><span>Table for ' + b.party + ', ' + V.fmtDay(b.date) + ' at ' + V.fmtTime(hhmmToT(b.time)) + '</span><a href="#/booking/' + b.id + '">Manage</a></div>';
+    if (b && !(narrow && o)) h += '<div class="chip"><span class="dot"></span><span>Table for ' + b.party + ', ' + V.fmtDay(b.date) + ' at ' + V.fmtTime(hhmmToT(b.time)) + '</span><a href="#/booking/' + b.id + '">Manage</a></div>';
     $('#chips').innerHTML = h;
     var a = acct(s), lbl = a ? (a.name ? a.name.split(' ')[0] : 'Account') : 'Sign in';
     $('#acct-link').textContent = lbl; $('#acct-link-m').textContent = a ? 'Your account' : 'Sign in';
@@ -721,7 +723,7 @@
       var os = myOrders(s);
       body = '<h1 id="app-h" tabindex="-1">Your orders</h1>' + (a ? '' : '<p class="note">Showing orders placed on this device. <a href="#/account">Sign in</a> to see them anywhere.</p>') +
         (os.length ? os.map(function (o) {
-          return '<div class="card"><div class="panel-head" style="margin-bottom:6px"><h3 style="margin:0">' + o.id + '</h3><span class="status ' + o.status + '">' + esc(V.statusLabel(o)) + '</span></div><p class="note" style="margin:0 0 6px">' + new Date(o.createdAt).toLocaleString('en-AU', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ', ' + (o.type === 'delivery' ? 'delivery' : 'pick-up') + ', ' + V.money(o.total) + '</p><p style="margin:0 0 10px">' + esc(o.items.map(function (i) { return i.qty + ' x ' + i.name; }).join(', ')) + '</p><div class="actions"><button class="btn btn-red btn-sm" type="button" data-reorder="' + o.id + '">Reorder</button><a class="btn btn-ghost btn-sm" href="#/order/' + o.id + '">' + (o.status === 'done' || o.status === 'cancelled' ? 'Details' : 'Track') + '</a><button class="linkbtn" type="button" data-receipt="' + o.id + '">Receipt</button></div></div>';
+          return '<div class="card"><div class="panel-head" style="margin-bottom:6px"><h3 style="margin:0">' + o.id + '</h3><span class="status ' + o.status + '">' + esc(V.statusLabel(o)) + '</span></div><p class="note" style="margin:0 0 6px">' + new Date(o.createdAt).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) + ', ' + (o.type === 'delivery' ? 'delivery' : 'pick-up') + ', ' + V.money(o.total) + '</p><p style="margin:0 0 10px">' + esc(o.items.map(function (i) { return i.qty + ' x ' + i.name; }).join(', ')) + '</p><div class="actions"><button class="btn btn-red btn-sm" type="button" data-reorder="' + o.id + '">Reorder</button><a class="btn btn-ghost btn-sm" href="#/order/' + o.id + '">' + (o.status === 'done' || o.status === 'cancelled' ? 'Details' : 'Track') + '</a><button class="linkbtn" type="button" data-receipt="' + o.id + '">Receipt</button></div></div>';
         }).join('') : '<p>No orders yet.</p><a class="btn btn-ink" href="#menu" data-close>Go to the menu</a>');
     } else if ((m = h.match(/^#\/order\/([A-Z0-9-]+)$/))) {
       cur = '#/orders';
@@ -808,7 +810,7 @@
     }
   });
   app.addEventListener('submit', function (e) {
-    var f = e.target; e.preventDefault();
+    var f = e.target; if (f.hasAttribute('data-card')) return; e.preventDefault();
     if (f.id === 'si-form') {
       var em = $('#si-email').value.trim();
       if (!EMAIL.test(em)) { $('#si-email').setAttribute('aria-invalid', 'true'); $('#si-e').textContent = 'Enter an email address, like you@example.com.'; $('#si-email').focus(); return; }

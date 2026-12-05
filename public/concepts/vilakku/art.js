@@ -108,7 +108,7 @@
 
   /* ---------- Brass kuthu vilakku (standing oil lamp) ---------- */
   function flame(x, y, s, i) {
-    return '<g class="flame f' + (i % 3) + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><path class="fl-o" d="M0 0C-7-6-7-17 0-31C7-17 7-6 0 0Z" fill="url(#g-flame)"/><path d="M0-2C-2.5-5-2.5-10 0-15C2.5-10 2.5-5 0-2Z" fill="#fffef3" opacity=".9"/></g>';
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="flame f' + (i % 3) + '"><path class="fl-o" d="M0 0C-7-6-7-17 0-31C7-17 7-6 0 0Z" fill="url(#g-flame)"/><path d="M0-2C-2.5-5-2.5-10 0-15C2.5-10 2.5-5 0-2Z" fill="#fffef3" opacity=".9"/></g></g>';
   }
   function lampMarkup() {
     // drawn in a 120 x 260 box, flames around y 92

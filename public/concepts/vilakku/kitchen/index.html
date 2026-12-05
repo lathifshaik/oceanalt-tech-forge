@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vilakku Kitchen, staff view (demo)</title>
+<meta name="description" content="Staff view for Vilakku, a fictional South Indian restaurant in Sydney. A demo by Oceanalt: no real orders, bookings or payments.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --granite:#1e1c1a; --granite-2:#37322d; --stone:#61594e; --stone-2:#9a8f7e;
+  --plaster:#f1ece1; --plaster-2:#e7dfcf; --white:#fffdf8; --line:#d9cfbb;
+  --kavi:#a8281d; --kavi-ink:#86200f; --kavi-soft:#f6e0da;
+  --brass:#9a6a33; --brass-soft:#f5e7cc;
+  --marigold:#ee8a22; --marigold-soft:#fdebd2;
+  --leaf:#2f5b37; --leaf-soft:#dde9da;
+  --blue:#2c5a85; --blue-soft:#dde8f2;
+  --radius:12px; --tap:44px;
+  --shadow:0 1px 0 rgba(38,35,31,.06),0 2px 8px rgba(38,35,31,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--plaster);color:var(--granite);font:15px/1.4 "Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+
+/* Demo strip */
+.demo{background:var(--granite);color:#efe7d8;font-size:13px;padding:7px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.demo a{color:#fff;text-underline-offset:3px;white-space:nowrap}
+.demo strong{color:var(--marigold);font-weight:600}
+
+/* Header */
+header.top{background:var(--white);position:relative}
+.kavi{height:8px;background:repeating-linear-gradient(90deg,var(--kavi) 0 18px,var(--white) 18px 30px)}
+.kolamrow{height:14px;background-color:var(--plaster-2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 7c4-6 10-6 14 0s10 6 14 0M0 7c4 6 10 6 14 0s10-6 14 0' fill='none' stroke='%239a6a33' stroke-width='1' opacity='.55'/%3E%3Ccircle cx='7' cy='7' r='1.3' fill='%239a6a33' opacity='.7'/%3E%3Ccircle cx='21' cy='7' r='1.3' fill='%239a6a33' opacity='.7'/%3E%3C/svg%3E");background-repeat:repeat-x;background-position:center;border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:16px;padding:12px 16px;flex-wrap:wrap;position:relative}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.lamp{width:34px;height:34px;flex:none}
+.brand h1{font:400 26px/1 "Rozha One",serif;margin:0;letter-spacing:.06em;text-transform:uppercase}
+.brand small{display:block;font-size:12px;color:var(--stone);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.clock{font-size:13px;color:var(--stone);white-space:nowrap}
+.clock b{color:var(--granite);font-weight:600;font-size:15px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:var(--tap);border-radius:999px;border:1px solid var(--line);background:var(--white);padding:0 16px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:var(--stone-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--kavi);border-color:var(--kavi);color:#fff}
+.btn.primary:hover{background:var(--kavi-ink)}
+.btn.dark{background:var(--granite);border-color:var(--granite);color:#fff}
+.btn.go{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.btn.warn{color:var(--kavi-ink);border-color:#e3b7b0;background:#fff}
+.btn.warn.armed{background:var(--kavi);color:#fff;border-color:var(--kavi)}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default}
+.chime[aria-pressed="false"] .on{display:none}
+.chime[aria-pressed="true"] .off{display:none}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* Summary strip */
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.stat{background:var(--plaster-2);padding:10px 16px;min-width:0}
+.stat span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--stone)}
+.stat b{font:400 26px/1.15 "Rozha One",serif;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat em{font-style:normal;font-size:12px;color:var(--stone)}
+.stat span.testpill,.testpill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--marigold);color:var(--granite);border-radius:4px;padding:2px 6px;vertical-align:2px}
+
+/* Tabs */
+nav.tabs{display:flex;gap:4px;padding:10px 16px 0;background:var(--plaster);position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{min-height:var(--tap);border:0;background:transparent;padding:0 16px;font-weight:600;font-size:15px;color:var(--stone);border-bottom:3px solid transparent;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--granite);border-bottom-color:var(--kavi)}
+.count{min-width:22px;height:22px;border-radius:11px;background:var(--granite-2);color:#fff;font-size:12px;display:inline-grid;place-items:center;padding:0 6px}
+.count.hot{background:var(--kavi)}
+.count:empty{display:none}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--leaf);display:none}
+.dot.on{display:inline-block;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+
+main{padding:16px}
+section.view{display:none}
+section.view.on{display:block}
+.vhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.vhead h2{font:400 22px/1.2 "Rozha One",serif;margin:0}
+.muted{color:var(--stone)}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:18px;text-align:center;color:var(--stone);font-size:14px;background:rgba(255,253,248,.5)}
+
+/* Board */
+.seg{display:none}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:var(--plaster-2);border-radius:14px;padding:10px;min-width:0}
+.col h3{margin:2px 4px 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;gap:8px}
+.col h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.col[data-col="new"] h3 i{background:var(--kavi)}
+.col[data-col="cooking"] h3 i{background:var(--marigold)}
+.col[data-col="ready"] h3 i{background:var(--leaf)}
+.col[data-col="out"] h3 i{background:var(--blue)}
+.stack{display:grid;gap:10px}
+.card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;border-left:5px solid var(--line);min-width:0}
+.card[data-s="new"]{border-left-color:var(--kavi)}
+.card[data-s="cooking"]{border-left-color:var(--marigold)}
+.card[data-s="ready"]{border-left-color:var(--leaf)}
+.card[data-s="out"]{border-left-color:var(--blue)}
+.card.flash{animation:flash 1.1s ease-in-out 4;}
+@keyframes flash{0%,100%{box-shadow:var(--shadow)}50%{box-shadow:0 0 0 4px var(--marigold),var(--shadow);background:var(--marigold-soft)}}
+.card .row1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.oid{font-weight:700;font-size:16px;letter-spacing:.02em;margin-right:auto}
+.tag{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.tag.pickup{background:var(--brass-soft);color:#6d4f12}
+.tag.delivery{background:var(--blue-soft);color:var(--blue)}
+.tag.paid{background:var(--leaf-soft);color:var(--leaf)}
+.tag.refund{background:var(--kavi-soft);color:var(--kavi-ink)}
+.tag.dep{background:var(--leaf-soft);color:var(--leaf)}
+.tag.plain{background:var(--plaster-2);color:var(--granite-2)}
+.meta{font-size:13px;color:var(--stone);margin-top:6px}
+.meta b{color:var(--granite);font-weight:600}
+.cust{font-size:13px;margin-top:4px}
+.addr{font-size:13px;color:var(--granite-2);margin-top:2px}
+.items{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px dashed var(--line);display:grid;gap:5px}
+.items li{display:grid;grid-template-columns:30px 1fr;gap:4px;font-size:15px}
+.items .q{font-weight:700}
+.items .n{display:block;font-size:13px;color:var(--kavi-ink);font-style:italic}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px}
+.tot b{font-size:16px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{flex:1 1 auto;justify-content:center}
+.accept{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.accept .lbl{grid-column:1/-1;font-size:12px;color:var(--stone);text-transform:uppercase;letter-spacing:.06em}
+.accept .btn{padding:0 4px;justify-content:center;border-radius:10px}
+.timer{margin-top:10px}
+.timer .bar{height:8px;background:var(--plaster-2);border-radius:4px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--marigold);border-radius:4px;transition:width 1s linear}
+.timer.late .bar i{background:var(--kavi)}
+.timer p{margin:5px 0 0;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.timer.late p .left{color:var(--kavi-ink);font-weight:700}
+.mini{display:grid;gap:6px;margin-top:10px}
+.mini h4{margin:6px 4px 2px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--stone)}
+.mrow{display:flex;justify-content:space-between;gap:8px;background:rgba(255,253,248,.7);border-radius:8px;padding:7px 10px;font-size:13px;align-items:center}
+.mrow b{font-weight:600}
+.mrow.x{opacity:.75}
+.mrow.x b{text-decoration:line-through}
+
+/* Bookings */
+.bk-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bk-tools input[type=date]{min-height:var(--tap);border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--white)}
+.leafbox{display:flex;gap:12px;align-items:center;background:var(--leaf-soft);color:var(--leaf);border-radius:var(--radius);padding:10px 14px;margin-bottom:12px;font-size:14px}
+.leafbox b{font:400 26px/1 "Rozha One",serif}
+.leafbox svg{width:30px;height:30px;flex:none}
+.bk-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--stone);margin-bottom:12px}
+.bk-sum b{color:var(--granite)}
+.slot{display:grid;grid-template-columns:86px 1fr;gap:12px;margin-bottom:12px}
+.slot .t{font:400 20px/1.2 "Rozha One",serif;padding-top:10px;border-top:2px solid var(--granite)}
+.slot .t small{display:block;font:500 12px "Anek Latin",sans-serif;color:var(--stone);margin-top:2px}
+.slot .rows{display:grid;gap:8px;min-width:0}
+.bk{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 12px;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;border-left:5px solid var(--brass)}
+.bk[data-s="seated"]{border-left-color:var(--leaf)}
+.bk[data-s="noshow"],.bk[data-s="cancelled"]{border-left-color:var(--stone-2);opacity:.7}
+.bk.flash{animation:flash 1.1s ease-in-out 4}
+.party{width:54px;height:54px;border-radius:50%;background:var(--plaster-2);display:grid;place-items:center;text-align:center;line-height:1}
+.party b{font:400 22px/1 "Rozha One",serif}
+.party small{display:block;font-size:10px;color:var(--stone);text-transform:uppercase;letter-spacing:.06em}
+.bk .who{min-width:0}
+.bk .who b{font-size:16px}
+.bk .who p{margin:3px 0 0;font-size:13px;color:var(--stone)}
+.bk .who .note{color:var(--kavi-ink);font-style:italic}
+.bk .who .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.bk .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.bk .ctl .btn.small{min-height:var(--tap)}
+.bk select{min-height:var(--tap);border:1px solid var(--line);border-radius:10px;background:var(--white);padding:0 8px;font-weight:600;min-width:92px}
+.state{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:6px}
+.state.seated{background:var(--leaf-soft);color:var(--leaf)}
+.state.noshow{background:var(--plaster-2);color:var(--granite-2)}
+.state.cancelled{background:var(--kavi-soft);color:var(--kavi-ink)}
+
+/* Menu */
+.menu-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.mcat{background:var(--white);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.mcat h3{margin:0;padding:12px 14px;font:400 19px/1.2 "Rozha One",serif;background:var(--plaster-2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mcat h3 small{font:500 12px "Anek Latin",sans-serif;color:var(--stone)}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) 112px auto;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--plaster-2)}
+.dish.out .dn{text-decoration:line-through;color:var(--stone)}
+.dn{font-weight:600}
+.dd{font-size:12px;color:var(--stone)}
+.dd .chg{color:var(--brass);font-weight:600}
+.pricebox{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--white);min-height:var(--tap);padding-left:8px}
+.pricebox span{color:var(--stone);font-size:13px}
+.pricebox input{border:0;background:transparent;width:100%;min-width:0;padding:0 8px 0 4px;min-height:42px;font-weight:600;outline:none}
+.pricebox:focus-within{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+.pricebox.changed{border-color:var(--brass);background:var(--brass-soft)}
+.switch{min-height:var(--tap);border:0;background:transparent;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:0;white-space:nowrap}
+.switch i{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.switch i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .2s}
+.switch[aria-checked="true"] i{background:var(--kavi)}
+.switch[aria-checked="true"] i::after{transform:translateX(18px)}
+.switch .lab{min-width:58px}
+
+/* Payments */
+.pay-top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.tile{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.tile span{font-size:12px;color:var(--stone);text-transform:uppercase;letter-spacing:.07em}
+.tile b{display:block;font:400 26px/1.2 "Rozha One",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.neg b{color:var(--kavi-ink)}
+.pay-mid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.spark{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;min-width:0}
+.spark h3,.payout h3{margin:0 0 6px;font-size:12px;color:var(--stone);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.spark svg{display:block;width:100%;height:120px}
+.spark .axis{display:flex;justify-content:space-between;font-size:12px;color:var(--stone);margin-top:4px}
+.payout{background:var(--granite);color:#f3ecdf;border-radius:var(--radius);padding:14px;position:relative;overflow:hidden;min-width:0}
+.payout h3{color:#c9bfae}
+.payout b{display:block;font:400 30px/1.15 "Rozha One",serif;color:#fff;margin:4px 0}
+.payout p{margin:4px 0 0;font-size:13px;color:#d9cfbd}
+.payout .bank{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:14px}
+.payout .bank svg{width:22px;height:22px}
+.payout::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:repeating-linear-gradient(90deg,var(--kavi) 0 14px,#fff 14px 24px);opacity:.9}
+.feed{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.feed-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--plaster-2);flex-wrap:wrap}
+.feed-h h3{margin:0;font:400 19px "Rozha One",serif;display:flex;align-items:center;gap:8px}
+.live{font-size:12px;color:var(--leaf);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--leaf);animation:pulse 1.6s ease-in-out infinite}
+.prow{display:grid;grid-template-columns:72px minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1.2fr) 104px 118px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--plaster-2);font-size:14px}
+.prow.head{border-top:0;background:var(--plaster);font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--stone);font-weight:600;padding-top:8px;padding-bottom:8px}
+.prow .amt{text-align:right;font-weight:700}
+.prow .amt.neg{color:var(--kavi-ink)}
+.prow .id{font-weight:600}
+.prow .id small{display:block;font-weight:400;color:var(--stone);font-size:12px}
+.prow .cu{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow.enter{animation:slidein .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes slidein{from{opacity:0;transform:translateY(-14px);background:var(--marigold-soft)}to{opacity:1;transform:none}}
+.pm{display:inline-flex;align-items:center;gap:8px;min-width:0;white-space:nowrap}
+.brandmark{display:inline-grid;place-items:center;width:38px;height:24px;border-radius:4px;border:1px solid var(--line);background:#fff;flex:none;font-size:9px;font-weight:800;letter-spacing:.02em}
+.brandmark.visa{color:#1a1f71;font-style:italic;font-size:11px}
+.brandmark.amex{background:#2e77bc;color:#fff;border-color:#2e77bc}
+.brandmark.apple{background:#000;color:#fff;border-color:#000;font-size:10px}
+.brandmark.google{color:#3c4043;font-size:10px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;justify-self:end;white-space:nowrap}
+.status.processing{background:var(--plaster-2);color:var(--granite-2)}
+.status.processing::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--stone-2);border-top-color:transparent;animation:spin .8s linear infinite}
+.status.succeeded{background:var(--leaf-soft);color:var(--leaf)}
+.status.refunded{background:var(--kavi-soft);color:var(--kavi-ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Toasts */
+.toasts{position:fixed;right:16px;bottom:16px;display:grid;gap:8px;z-index:50;max-width:min(360px,calc(100vw - 32px))}
+.toast{background:var(--granite);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);border-left:5px solid var(--marigold);animation:slidein .4s ease-out}
+.toast b{color:var(--marigold)}
+
+footer.foot{padding:20px 16px 32px;color:var(--stone);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.foot button{background:none;border:0;padding:0;text-decoration:underline;color:var(--stone);font-size:12px;min-height:32px}
+
+/* Tablet */
+@media (max-width:1180px){
+  .prow{grid-template-columns:64px minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr) 92px 108px;gap:8px}
+}
+@media (max-width:1100px){
+  .accept{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .menu-cats{grid-template-columns:minmax(0,1fr)}
+  .pay-mid{grid-template-columns:minmax(0,1fr)}
+  .pay-top{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Phone */
+@media (max-width:720px){
+  .brand h1{font-size:22px}
+  .clock{display:none}
+  .top-in{padding:10px 12px;gap:10px}
+  .brand small{font-size:10px}
+  .tools{width:100%;flex-wrap:nowrap;gap:6px}
+  .tools .btn{flex:1 1 auto;justify-content:center;padding:0 8px;font-size:13px}
+  .tools .btn.chime{flex:0 0 var(--tap);padding:0}
+  .chime .on,.chime .off{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stat{padding:8px 8px}
+  .stat span{font-size:10px;letter-spacing:.04em}
+  .stat b{font-size:17px}
+  .stat em{display:none}
+  .stat .testpill{font-size:8px;padding:1px 4px}
+  main{padding:12px}
+  nav.tabs{padding:6px 12px 0}
+  .tab{padding:0 10px;font-size:14px}
+  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--plaster-2);border-radius:12px;padding:4px;margin-bottom:12px}
+  .seg button{min-height:var(--tap);border:0;border-radius:9px;background:transparent;font-weight:600;font-size:13px;padding:0 2px}
+  .seg button[aria-pressed="true"]{background:var(--white);box-shadow:var(--shadow)}
+  .board{grid-template-columns:minmax(0,1fr)}
+  .board .col{display:none}
+  .board .col.show{display:block}
+  .accept{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .slot{grid-template-columns:minmax(0,1fr);gap:6px}
+  .slot .t{padding-top:6px}
+  .slot .t small{display:inline;margin-left:8px}
+  .bk{grid-template-columns:48px minmax(0,1fr)}
+  .party{width:48px;height:48px}
+  .bk .ctl{grid-column:1/-1;justify-content:stretch}
+  .bk .ctl > *{flex:1 1 auto}
+  .dish{grid-template-columns:minmax(0,1fr) 92px 46px;gap:8px;padding:8px 12px}
+  .dish .switch .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .prow.head{display:none}
+  .prow{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+  .prow .tm{grid-column:1;grid-row:1;font-size:12px;color:var(--stone)}
+  .prow .id{grid-column:1;grid-row:2}
+  .prow .cu{grid-column:1;grid-row:3;font-size:13px;color:var(--granite-2)}
+  .prow .pmc{grid-column:1;grid-row:4}
+  .prow .amt{grid-column:2;grid-row:1 / span 2;align-self:center;font-size:16px}
+  .prow .st{grid-column:2;grid-row:3 / span 2;align-self:center}
+  .pay-top{gap:8px}
+  .tile b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="demo" role="note">
+  <span><strong>Staff view.</strong> Demo only: no real orders, bookings or payments. Vilakku is a fictional restaurant, a sample design by Oceanalt.</span>
+  <a href="../">Back to the customer site</a>
+</div>
+
+<header class="top">
+  <div class="kavi" aria-hidden="true"></div>
+  <div class="top-in">
+    <div class="brand">
+      <svg class="lamp" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 4c3 5 4 8 0 12-4-4-3-7 0-12z" fill="#ee8a22"/>
+        <path d="M6 20h28c-2 6-7 9-14 9S8 26 6 20z" fill="#d3a256"/>
+        <rect x="17" y="29" width="6" height="5" fill="#d3a256"/>
+        <rect x="11" y="34" width="18" height="3" rx="1.5" fill="#8a6620"/>
+      </svg>
+      <div><h1>Vilakku</h1><small>Kitchen and front of house</small></div>
+    </div>
+    <div class="clock" aria-live="off">Sydney <b id="clock">--</b></div>
+    <div class="tools">
+      <button class="btn chime" id="chime" aria-pressed="true" title="Play a soft chime when an order comes in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 16v-5a6 6 0 0 0-12 0v5l-2 2h16z"/><path d="M10 21h4"/></svg>
+        <span class="on">Chime on</span><span class="off">Chime off</span>
+      </button>
+      <button class="btn dark" id="seed">Load sample day</button>
+      <button class="btn primary" id="sim">Simulate a new order</button>
+    </div>
+  </div>
+  <div class="summary" aria-label="Today">
+    <div class="stat"><span>Orders today</span><b id="s-orders">0</b><em id="s-orders-sub">none open</em></div>
+    <div class="stat"><span>Covers booked</span><b id="s-covers">0</b><em id="s-covers-sub">no bookings</em></div>
+    <div class="stat"><span>Revenue <span class="testpill">Test</span></span><b id="s-rev">A$0.00</b><em>orders and deposits, after refunds</em></div>
+    <div class="stat"><span>Payments</span><b id="s-pay">0</b><em id="s-pay-sub">test mode</em></div>
+  </div>
+  <div class="kolamrow" aria-hidden="true"></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Staff screens">
+  <button class="tab" role="tab" id="t-orders" aria-controls="v-orders" aria-selected="true">Orders <span class="count hot" id="c-orders"></span></button>
+  <button class="tab" role="tab" id="t-bookings" aria-controls="v-bookings" aria-selected="false">Bookings <span class="count" id="c-bookings"></span></button>
+  <button class="tab" role="tab" id="t-menu" aria-controls="v-menu" aria-selected="false">Menu <span class="count" id="c-menu"></span></button>
+  <button class="tab" role="tab" id="t-payments" aria-controls="v-payments" aria-selected="false">Payments <span class="dot" id="c-payments"></span></button>
+</nav>
+
+<main>
+  <section class="view on" id="v-orders" role="tabpanel" aria-labelledby="t-orders">
+    <div class="seg" id="seg" role="group" aria-label="Show column">
+      <button data-col="new" aria-pressed="true">New</button>
+      <button data-col="cooking" aria-pressed="false">Cooking</button>
+      <button data-col="ready" aria-pressed="false">Ready</button>
+      <button data-col="out" aria-pressed="false">Out / done</button>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="view" id="v-bookings" role="tabpanel" aria-labelledby="t-bookings">
+    <div class="vhead">
+      <h2 id="bk-title">Bookings</h2>
+      <div class="bk-tools">
+        <button class="btn small" id="bk-prev" aria-label="Previous day">&larr;</button>
+        <label class="sr" for="bk-date">Date</label>
+        <input type="date" id="bk-date">
+        <button class="btn small" id="bk-next" aria-label="Next day">&rarr;</button>
+        <button class="btn small" id="bk-today">Today</button>
+      </div>
+    </div>
+    <div id="bk-body"></div>
+  </section>
+
+  <section class="view" id="v-menu" role="tabpanel" aria-labelledby="t-menu">
+    <div class="vhead">
+      <h2>Menu</h2>
+      <div class="bk-tools"><span class="muted" id="menu-note"></span><button class="btn small" id="menu-reset">Clear all changes</button></div>
+    </div>
+    <p class="muted" style="margin:-4px 0 12px;font-size:14px">Changes show on the customer site straight away. Sold-out dishes can't be added to an order.</p>
+    <div class="menu-cats" id="menu-body"></div>
+  </section>
+
+  <section class="view" id="v-payments" role="tabpanel" aria-labelledby="t-payments">
+    <div class="vhead">
+      <h2>Payments <span class="testpill">Test mode</span></h2>
+      <span class="muted" style="font-size:14px">Card, Apple Pay and Google Pay. Test mode: no money moves.</span>
+    </div>
+    <div class="pay-top">
+      <div class="tile"><span>Gross today</span><b id="p-gross">A$0.00</b></div>
+      <div class="tile neg"><span>Refunds</span><b id="p-ref">A$0.00</b></div>
+      <div class="tile"><span>Net</span><b id="p-net">A$0.00</b></div>
+      <div class="tile"><span>Payments</span><b id="p-count">0</b></div>
+    </div>
+    <div class="pay-mid">
+      <div class="spark"><h3>Takings by hour</h3><div id="p-spark"></div></div>
+      <div class="payout">
+        <h3>Next payout to your bank</h3>
+        <b id="p-payout">A$0.00</b>
+        <p id="p-payout-when">Tomorrow</p>
+        <div class="bank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg>
+          Business account &bull;&bull;17
+        </div>
+      </div>
+    </div>
+    <div class="feed">
+      <div class="feed-h"><h3>Today's payments</h3><span class="live">Live</span></div>
+      <div class="prow head"><span>Time</span><span>Payment</span><span>Customer</span><span>Method</span><span style="text-align:right">Amount</span><span style="text-align:right">Status</span></div>
+      <div id="p-feed"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Vilakku is fictional. Sample staff view designed by Oceanalt. Data stays in this browser.</span>
+  <button id="reset">Clear demo data</button>
+</footer>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var P = 'vilakku';
+  var mem = {};
+
+  /* ---------- storage (contract: vilakku:<key>) ---------- */
+  function rd(k, def) {
+    try {
+      var v = localStorage.getItem(P + ':' + k);
+      if (v != null) return JSON.parse(v);
+    } catch (e) {
+      if (mem[k] !== undefined) return JSON.parse(JSON.stringify(mem[k]));
+    }
+    return mem[k] !== undefined ? JSON.parse(JSON.stringify(mem[k])) : def;
+  }
+  function wr(k, v) {
+    mem[k] = v;
+    try { localStorage.setItem(P + ':' + k, JSON.stringify(v)); } catch (e) { /* blocked: keep in memory */ }
+    try { window.dispatchEvent(new Event('demo-sync')); } catch (e) {}
+  }
+  function arr(k) { var v = rd(k, []); return Array.isArray(v) ? v : []; }
+  function obj(k) { var v = rd(k, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+
+  /* ---------- fallback menu (same ids as the customer site) ---------- */
+  var FALLBACK_MENU = [
+    ['t1','tiffin','Masala dosa',19,['V','GF']],['t2','tiffin','Ghee roast dosa',21,['V','GF']],['t3','tiffin','Mysore masala dosa',21,['V','GF']],
+    ['t4','tiffin','Idli, three',14,['VG','GF']],['t5','tiffin','Medu vada, two',13,['VG','GF']],['t6','tiffin','Onion and chilli uttapam',18,['VG','GF']],
+    ['t7','tiffin','Appam with vegetable stew',22,['VG','GF']],
+    ['b1','leaf','Vegetarian leaf meal',36,['V','GF']],['b2','leaf','Leaf meal with chicken and fish',44,['GF']],['b3','leaf','Small leaf, for under 12s',18,['V','GF']],
+    ['b4','leaf','Kerala sadya, first Sunday',52,['V','GF']],
+    ['c1','curries','Chettinad chicken',29,['GF']],['c2','curries','Kerala fish moilee',32,['GF']],['c3','curries','Meen kuzhambu',31,['GF']],
+    ['c4','curries','Avial',22,['V','GF']],['c5','curries','Kootu',20,['VG','GF']],['c6','curries','Mutton sukka',34,['GF']],
+    ['r1','rice','Lemon rice',12,['VG','GF','N']],['r2','rice','Bisi bele bath',18,['V','GF','N']],['r3','rice','Malabar parotta, two',9,['V']],
+    ['r4','rice','Curd rice',11,['V','GF']],['r5','rice','Steamed ponni rice',6,['VG','GF']],
+    ['s1','sweets','Paal payasam',10,['V','GF','N']],['s2','sweets','Mysore pak',9,['V','GF']],['s3','sweets','Rava kesari',9,['V','N']],['s4','sweets','Elaneer payasam',12,['V','GF']],
+    ['d1','drinks','Filter coffee',6,['V','GF']],['d2','drinks','Neer mor',6,['V','GF']],['d3','drinks','Nannari sherbet',7,['VG','GF']],['d4','drinks','Panakam',7,['VG','GF']],['d5','drinks','Rose milk',7,['V','GF']]
+  ].map(function (r) { return { id: r[0], category: r[1], name: r[2], price: r[3], diet: r[4] }; });
+  var CAT_NAMES = { tiffin: 'Tiffin', leaf: 'Banana-leaf meals', curries: 'Curries', rice: 'Rice and breads', sweets: 'Sweets', drinks: 'Drinks' };
+  function catName(c) { c = String(c || 'Other'); return CAT_NAMES[c.toLowerCase()] || c.charAt(0).toUpperCase() + c.slice(1); }
+  function getMenu() {
+    var m = arr('menu');
+    var ok = m.filter(function (d) { return d && d.id && d.name && typeof d.price === 'number'; });
+    return ok.length ? ok : FALLBACK_MENU;
+  }
+  function isLeaf(d) { return !!d.dineIn || /leaf|sadya|banana/i.test(String(d.category) + ' ' + d.name); }
+  function effPrice(d, ov) { var o = (ov || obj('menu-overrides'))[d.id]; return o && typeof o.price === 'number' && o.price > 0 ? o.price : d.price; }
+
+  /* ---------- time (Sydney; the trading day runs 4 am to 4 am) ---------- */
+  var TZ = 'Australia/Sydney';
+  var fmtParts;
+  try { fmtParts = new Intl.DateTimeFormat('en-AU', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }); } catch (e) { fmtParts = null; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function syd(d) {
+    d = d instanceof Date ? d : new Date(d);
+    if (isNaN(d)) d = new Date();
+    if (!fmtParts) return { y: d.getFullYear(), m: d.getMonth() + 1, d: d.getDate(), h: d.getHours(), mi: d.getMinutes() };
+    var p = {}; fmtParts.formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute };
+  }
+  function keyOf(s) { return s.y + '-' + pad(s.m) + '-' + pad(s.d); }
+  function tradingKey(d) { return keyOf(syd(new Date((d instanceof Date ? d : new Date(d)).getTime() - 4 * 3600e3))); }
+  function todayKey() { return tradingKey(new Date()); }
+  // minutes into the trading day (4 am = 240 ... 3.59 am next day = 1679)
+  function tradingMins(d) { var s = syd(d); var m = s.h * 60 + s.mi; return m < 240 ? m + 1440 : m; }
+  function clock(d) { var s = syd(d); return hm(s.h * 60 + s.mi); }
+  function hm(mins) { mins = ((mins % 1440) + 1440) % 1440; var h = Math.floor(mins / 60), m = mins % 60; return (h % 12 || 12) + '.' + pad(m) + ' ' + (h >= 12 ? 'pm' : 'am'); }
+  function hmStr(t) { var a = String(t || '0:0').split(':'); return hm(+a[0] * 60 + +a[1]); }
+  function ago(iso) {
+    var s = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+    if (s < 45) return 'just now';
+    var m = Math.round(s / 60); if (m < 60) return m + ' min ago';
+    var h = Math.floor(m / 60); return h + ' h ' + (m % 60) + ' min ago';
+  }
+  function keyDate(k) { var a = k.split('-'); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2], 12)); }
+  function addDays(k, n) { var d = keyDate(k); d.setUTCDate(d.getUTCDate() + n); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  var DOWL = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dow(k) { return keyDate(k).getUTCDay(); }
+  function dayLabel(k) { var d = keyDate(k); return DOWL[d.getUTCDay()] + ' ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; }
+  // a Sydney wall time on a given date, as a real Date (good enough for seeding)
+  function sydDate(k, mins) {
+    var a = k.split('-'), guess = Date.UTC(+a[0], +a[1] - 1, +a[2], Math.floor(mins / 60), mins % 60);
+    var s = syd(new Date(guess)); var off = Date.UTC(s.y, s.m - 1, s.d, s.h, s.mi) - guess;
+    return new Date(guess - off);
+  }
+
+  /* ---------- helpers ---------- */
+  function money(n) { var neg = n < 0; n = Math.abs(Math.round(n * 100) / 100); var s = n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); return (neg ? '-' : '') + 'A$' + s; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hash(str) { var h = 2166136261 >>> 0; str = String(str); for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function newId(prefix, taken) { var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', r; do { r = prefix + '-'; for (var i = 0; i < 4; i++) r += A[Math.floor(Math.random() * A.length)]; } while (taken.indexOf(r) > -1); return r; }
+  function nowIso() { return new Date().toISOString(); }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- payment methods ---------- */
+  function cardBrand(seed, given) {
+    if (given) { var g = String(given).toLowerCase(); if (g.indexOf('master') > -1) return 'mastercard'; if (g.indexOf('amex') > -1 || g.indexOf('american') > -1) return 'amex'; if (g.indexOf('visa') > -1) return 'visa'; }
+    var v = hash(seed) % 10; return v < 6 ? 'visa' : v < 9 ? 'mastercard' : 'amex';
+  }
+  function methodOf(paid, seed) {
+    paid = paid || {};
+    var m = String(paid.method || 'card').toLowerCase();
+    var last4 = paid.last4 || String(1000 + hash(seed + 'l4') % 9000);
+    if (m.indexOf('apple') > -1) return { key: 'apple', label: 'Apple Pay', sub: '' };
+    if (m.indexOf('google') > -1) return { key: 'google', label: 'Google Pay', sub: '' };
+    var b = cardBrand(seed, paid.brand);
+    return { key: b, label: { visa: 'Visa', mastercard: 'Mastercard', amex: 'Amex' }[b], sub: '••' + last4 };
+  }
+  function mark(key) {
+    if (key === 'mastercard') return '<span class="brandmark" aria-hidden="true"><svg width="26" height="16" viewBox="0 0 26 16"><circle cx="9" cy="8" r="7" fill="#eb001b"/><circle cx="17" cy="8" r="7" fill="#f79e1b" fill-opacity=".9"/></svg></span>';
+    if (key === 'visa') return '<span class="brandmark visa" aria-hidden="true">VISA</span>';
+    if (key === 'amex') return '<span class="brandmark amex" aria-hidden="true">AMEX</span>';
+    if (key === 'apple') return '<span class="brandmark apple" aria-hidden="true">Pay</span>'.replace('', '');
+    return '<span class="brandmark google" aria-hidden="true"><b style="color:#4285f4">G</b>&nbsp;Pay</span>';
+  }
+
+  /* ---------- derived data ---------- */
+  function todaysOrders() { var k = todayKey(); return arr('orders').filter(function (o) { return o && o.createdAt && tradingKey(o.createdAt) === k; }); }
+  function custName(c) { return (c && c.name) || 'Guest'; }
+  function orderType(o) { return o.type === 'delivery' || o.mode === 'delivery' ? 'delivery' : 'pickup'; }
+  function orderTotal(o) {
+    if (typeof o.total === 'number') return o.total;
+    var s = (o.items || []).reduce(function (a, i) { return a + (i.price || 0) * (i.qty || 1); }, 0);
+    return s + (o.deliveryFee || 0) + (o.tip || 0) - (o.discount || 0);
+  }
+  var PROCESS_MS = 1800;
+  function payments() {
+    var k = todayKey(), list = [];
+    arr('orders').forEach(function (o) {
+      if (!o || !o.paid || !o.createdAt) return;
+      var t = new Date(o.createdAt).getTime(), mth = methodOf(o.paid, o.id), amt = orderTotal(o);
+      var cancelled = o.status === 'cancelled';
+      if (tradingKey(o.createdAt) === k) list.push({ id: 'py_' + o.id, ref: o.id, label: 'Order', t: t, cust: custName(o.customer), m: mth, amount: amt, status: cancelled ? 'refunded' : (Date.now() - t < PROCESS_MS ? 'processing' : 'succeeded') });
+      if (cancelled) {
+        var rt = new Date(o.refundedAt || o.updatedAt || o.createdAt).getTime();
+        if (tradingKey(new Date(rt)) === k) list.push({ id: 're_' + o.id, ref: o.id, label: 'Refund', t: rt, cust: custName(o.customer), m: mth, amount: -amt, refund: true, status: Date.now() - rt < PROCESS_MS ? 'processing' : 'refunded' });
+      }
+    });
+    arr('bookings').forEach(function (b) {
+      if (!b || !b.deposit || !b.deposit.paid || !b.createdAt) return;
+      var t = new Date(b.createdAt).getTime(), mth = methodOf(b.deposit, b.id), amt = +b.deposit.amount || 0;
+      var cancelled = b.status === 'cancelled';
+      if (tradingKey(b.createdAt) === k) list.push({ id: 'py_' + b.id, ref: b.id, label: 'Booking deposit', t: t, cust: b.name || 'Guest', m: mth, amount: amt, status: cancelled ? 'refunded' : (Date.now() - t < PROCESS_MS ? 'processing' : 'succeeded') });
+      if (cancelled) {
+        var rt = new Date(b.refundedAt || b.updatedAt || b.createdAt).getTime();
+        if (tradingKey(new Date(rt)) === k) list.push({ id: 're_' + b.id, ref: b.id, label: 'Deposit refund', t: rt, cust: b.name || 'Guest', m: mth, amount: -amt, refund: true, status: Date.now() - rt < PROCESS_MS ? 'processing' : 'refunded' });
+      }
+    });
+    list.sort(function (a, b) { return b.t - a.t; });
+    return list;
+  }
+  function totals(pays) {
+    var g = 0, r = 0, n = 0;
+    pays.forEach(function (p) { if (p.refund) r += -p.amount; else { g += p.amount; n++; } });
+    return { gross: g, refunds: r, net: g - r, count: n };
+  }
+
+  /* ---------- sound ---------- */
+  var actx = null;
+  var chimeOn = true;
+  try { chimeOn = localStorage.getItem(P + ':kitchen-chime') !== 'off'; } catch (e) {}
+  function ctx() {
+    try {
+      if (!actx) { var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; actx = new C(); }
+      if (actx.state === 'suspended') actx.resume();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function chime() {
+    if (!chimeOn) return;
+    var c = ctx(); if (!c) return;
+    try {
+      var t0 = c.currentTime;
+      [[880, 0], [1318.5, 0.16], [1760, 0.32]].forEach(function (n) {
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t0 + n[1]);
+        g.gain.exponentialRampToValueAtTime(0.18, t0 + n[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + 1.1);
+        o.connect(g); g.connect(c.destination); o.start(t0 + n[1]); o.stop(t0 + n[1] + 1.2);
+      });
+    } catch (e) {}
+  }
+  document.addEventListener('pointerdown', function once() { ctx(); document.removeEventListener('pointerdown', once); }, { passive: true });
+
+  function toast(html) {
+    var t = document.createElement('div'); t.className = 'toast'; t.innerHTML = html;
+    $('toasts').appendChild(t);
+    setTimeout(function () { t.remove(); }, 5200);
+    var all = $('toasts').children; if (all.length > 3) all[0].remove();
+  }
+
+  /* ---------- tabs ---------- */
+  var current = 'orders';
+  try { var savedTab = localStorage.getItem(P + ':kitchen-tab'); if (savedTab && $('t-' + savedTab)) current = savedTab; } catch (e) {}
+  function showTab(name) {
+    current = name;
+    ['orders', 'bookings', 'menu', 'payments'].forEach(function (n) {
+      $('t-' + n).setAttribute('aria-selected', String(n === name));
+      $('v-' + n).classList.toggle('on', n === name);
+    });
+    if (name === 'payments') $('c-payments').classList.remove('on');
+    try { localStorage.setItem(P + ':kitchen-tab', name); } catch (e) {}
+    renderAll();
+    var nav = document.querySelector('nav.tabs');
+    if (userSwitched && nav.getBoundingClientRect().top <= 1) window.scrollTo({ top: document.querySelector('main').offsetTop - nav.offsetHeight, behavior: 'auto' });
+  }
+  var userSwitched = false;
+  document.querySelectorAll('.tab').forEach(function (b) { b.addEventListener('click', function () { userSwitched = true; showTab(b.id.slice(2)); }); });
+  document.querySelector('nav.tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var names = ['orders', 'bookings', 'menu', 'payments'], i = names.indexOf(current);
+    i = (i + (e.key === 'ArrowRight' ? 1 : 3)) % 4; showTab(names[i]); $('t-' + names[i]).focus();
+  });
+
+  /* ---------- order actions ---------- */
+  function updateOrder(id, fn) {
+    var list = arr('orders'), hit = null;
+    list.forEach(function (o) { if (o.id === id) { fn(o); o.updatedAt = nowIso(); hit = o; } });
+    if (hit) { wr('orders', list); refresh(); }
+    return hit;
+  }
+  function act(id, what, val) {
+    if (what === 'accept') updateOrder(id, function (o) { o.status = 'cooking'; o.prepMins = val; o.acceptedAt = nowIso(); });
+    else if (what === 'ready') updateOrder(id, function (o) { o.status = 'ready'; o.readyAt = nowIso(); });
+    else if (what === 'out') updateOrder(id, function (o) { o.status = 'out'; o.outAt = nowIso(); });
+    else if (what === 'done') updateOrder(id, function (o) { o.status = 'done'; o.doneAt = nowIso(); });
+    else if (what === 'cancel') {
+      var o = updateOrder(id, function (o) { o.status = 'cancelled'; o.refundedAt = nowIso(); o.refund = { amount: orderTotal(o), at: o.refundedAt }; });
+      if (o) toast('Refunded <b>' + money(orderTotal(o)) + '</b> to ' + esc(custName(o.customer)) + ' for ' + esc(o.id) + '.');
+    }
+  }
+  function armCancel(btn, run) {
+    if (btn.classList.contains('armed')) { run(); return; }
+    var orig = btn.innerHTML; btn.classList.add('armed'); btn.innerHTML = 'Tap again to confirm';
+    setTimeout(function () { if (btn.isConnected) { btn.classList.remove('armed'); btn.innerHTML = orig; } }, 3500);
+  }
+  $('board').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var id = b.closest('[data-id]').getAttribute('data-id'), a = b.getAttribute('data-act');
+    if (a === 'cancel') armCancel(b, function () { act(id, 'cancel'); });
+    else act(id, a, +b.getAttribute('data-v') || undefined);
+  });
+
+  /* ---------- board ---------- */
+  var segCol = 'new';
+  $('seg').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-col]'); if (!b) return;
+    segCol = b.getAttribute('data-col');
+    $('seg').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    renderBoard();
+  });
+  var flashIds = {};
+  function itemsHtml(o) {
+    return '<ul class="items">' + (o.items || []).map(function (i) {
+      return '<li><span class="q">' + (i.qty || 1) + '×</span><span>' + esc(i.name) + (i.notes ? '<span class="n">' + esc(i.notes) + '</span>' : '') + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function whenFor(o) {
+    if (!o.time || o.time === 'ASAP') return 'ASAP';
+    var d = new Date(o.time); return isNaN(d) ? esc(o.time) : clock(d);
+  }
+  function card(o) {
+    var type = orderType(o), del = type === 'delivery', m = o.paid ? methodOf(o.paid, o.id) : null, tot = orderTotal(o);
+    var h = '<article class="card' + (flashIds[o.id] ? ' flash' : '') + '" data-id="' + esc(o.id) + '" data-s="' + esc(o.status) + '">';
+    h += '<div class="row1"><span class="oid">' + esc(o.id) + '</span><span class="tag ' + type + '">' + (del ? 'Delivery' : 'Pick-up') + '</span>' +
+      (m ? '<span class="tag paid" title="Paid by ' + esc(m.label + (m.sub ? ' ' + m.sub : '')) + '">Paid</span>' : '<span class="tag plain">Unpaid</span>') + '</div>';
+    h += '<div class="meta">Placed <b>' + clock(o.createdAt) + '</b> · <span data-ago="' + esc(o.createdAt) + '">' + ago(o.createdAt) + '</span> · For <b>' + whenFor(o) + '</b></div>';
+    h += '<div class="cust">' + esc(custName(o.customer)) + (o.customer && o.customer.mobile ? ' · <a href="tel:' + esc(String(o.customer.mobile).replace(/\s/g, '')) + '">' + esc(o.customer.mobile) + '</a>' : '') + '</div>';
+    if (del && o.address) h += '<div class="addr">' + esc(o.address) + '</div>';
+    h += itemsHtml(o);
+    h += '<div class="tot"><span class="muted">' + (m ? esc(m.label + (m.sub ? ' ' + m.sub : '')) : '') + '</span><b>' + money(tot) + '</b></div>';
+    if (o.status === 'new') {
+      h += '<div class="accept"><span class="lbl">Accept, ready in</span>' + [10, 15, 20, 30].map(function (v) { return '<button class="btn go" data-act="accept" data-v="' + v + '">' + v + ' min</button>'; }).join('') + '</div>';
+      h += '<div class="acts"><button class="btn warn small" data-act="cancel">Cancel and refund</button></div>';
+    } else if (o.status === 'cooking') {
+      var start = new Date(o.acceptedAt || o.updatedAt || o.createdAt).getTime(), due = start + (o.prepMins || 15) * 60000;
+      h += '<div class="timer" data-start="' + start + '" data-due="' + due + '"><div class="bar"><i></i></div><p><span>Due <b>' + clock(new Date(due)) + '</b> (' + (o.prepMins || 15) + ' min)</span><span class="left"></span></p></div>';
+      h += '<div class="acts"><button class="btn go" data-act="ready">Mark ready</button><button class="btn warn small" data-act="cancel">Cancel and refund</button></div>';
+    } else if (o.status === 'ready') {
+      h += '<div class="acts">' + (del ? '<button class="btn dark" data-act="out">Out for delivery</button>' : '<button class="btn go" data-act="done">Collected</button>') + '<button class="btn warn small" data-act="cancel">Cancel and refund</button></div>';
+    } else if (o.status === 'out') {
+      h += '<div class="acts"><button class="btn go" data-act="done">Delivered</button></div>';
+    }
+    return h + '</article>';
+  }
+  function renderBoard() {
+    var os = todaysOrders();
+    var by = { new: [], cooking: [], ready: [], out: [], done: [], cancelled: [] };
+    os.forEach(function (o) { (by[o.status] || by.new).push(o); });
+    var asc = function (a, b) { return new Date(a.createdAt) - new Date(b.createdAt); };
+    var desc = function (a, b) { return new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt); };
+    by.new.sort(asc); by.cooking.sort(function (a, b) { return (new Date(a.acceptedAt || a.updatedAt) - 0 + (a.prepMins || 15) * 6e4) - (new Date(b.acceptedAt || b.updatedAt) - 0 + (b.prepMins || 15) * 6e4); });
+    by.ready.sort(asc); by.out.sort(asc); by.done.sort(desc); by.cancelled.sort(desc);
+    var cols = [
+      ['new', 'New', by.new, 'No new orders. New ones chime and flash here.'],
+      ['cooking', 'Cooking', by.cooking, 'Nothing on the pass.'],
+      ['ready', 'Ready', by.ready, 'Nothing waiting.'],
+      ['out', 'Out for delivery / Collected', by.out, '']
+    ];
+    var html = cols.map(function (c) {
+      var inner = c[2].map(card).join('');
+      if (c[0] === 'out') {
+        if (!c[2].length) inner = '<div class="empty">No drivers out.</div>';
+        var fin = by.done.slice(0, 8).map(function (o) {
+          return '<div class="mrow"><span><b>' + esc(o.id) + '</b> · ' + (orderType(o) === 'delivery' ? 'Delivered' : 'Collected') + ' ' + clock(o.doneAt || o.updatedAt || o.createdAt) + '</span><span>' + money(orderTotal(o)) + '</span></div>';
+        }).join('');
+        if (by.done.length > 8) fin += '<div class="mrow"><span class="muted">' + (by.done.length - 8) + ' more earlier today</span></div>';
+        var can = by.cancelled.map(function (o) {
+          return '<div class="mrow x"><span><b>' + esc(o.id) + '</b> · Cancelled</span><span class="tag refund">Refunded ' + money(orderTotal(o)) + '</span></div>';
+        }).join('');
+        inner += '<div class="mini">' + (fin ? '<h4>Done today (' + by.done.length + ')</h4>' + fin : '') + (can ? '<h4>Cancelled (' + by.cancelled.length + ')</h4>' + can : '') + '</div>';
+      } else if (!inner) inner = '<div class="empty">' + c[3] + '</div>';
+      return '<div class="col' + (segCol === c[0] ? ' show' : '') + '" data-col="' + c[0] + '"><h3><i></i>' + c[1] + ' <span class="count' + (c[0] === 'new' && c[2].length ? ' hot' : '') + '">' + (c[2].length || '') + '</span></h3><div class="stack">' + inner + '</div></div>';
+    }).join('');
+    $('board').innerHTML = html;
+    var segCounts = { new: by.new.length, cooking: by.cooking.length, ready: by.ready.length, out: by.out.length };
+    $('seg').querySelectorAll('button').forEach(function (b) { var c = b.getAttribute('data-col'); b.textContent = b.textContent.replace(/\s\d+$/, '') + (segCounts[c] ? ' ' + segCounts[c] : ''); });
+    tickTimers();
+  }
+  function tickTimers() {
+    document.querySelectorAll('[data-ago]').forEach(function (el) { el.textContent = ago(el.getAttribute('data-ago')); });
+    document.querySelectorAll('.timer').forEach(function (el) {
+      var s = +el.getAttribute('data-start'), d = +el.getAttribute('data-due'), now = Date.now();
+      var pct = Math.min(100, Math.max(0, (now - s) / (d - s) * 100));
+      el.querySelector('i').style.width = pct + '%';
+      var left = Math.round((d - now) / 60000);
+      el.classList.toggle('late', now > d);
+      el.querySelector('.left').textContent = now > d ? Math.max(1, -left) + ' min over' : (left < 1 ? 'under a minute' : left + ' min left');
+    });
+  }
+
+  /* ---------- bookings ---------- */
+  var TABLES = [];
+  for (var ti = 1; ti <= 14; ti++) TABLES.push('H' + ti);
+  for (var tj = 1; tj <= 6; tj++) TABLES.push('C' + tj);
+  var bkDate = null;
+  function bkKey() { return bkDate || todayKey(); }
+  function updateBooking(id, fn) {
+    var list = arr('bookings'), hit = null;
+    list.forEach(function (b) { if (b.id === id) { fn(b); b.updatedAt = nowIso(); hit = b; } });
+    if (hit) { wr('bookings', list); refresh(); }
+    return hit;
+  }
+  function tMins(t) { var a = String(t || '0:0').split(':'); return +a[0] * 60 + +a[1]; }
+  function seatingLabel(s) { s = String(s || '').toLowerCase(); if (!s || s === 'any' || s === 'no preference') return ''; if (s.indexOf('court') > -1) return 'Courtyard'; if (s.indexOf('hall') > -1 || s.indexOf('inside') > -1) return 'Hall'; if (s.indexOf('leaf') > -1) return 'Banana leaf'; return s.charAt(0).toUpperCase() + s.slice(1); }
+  function renderBookings() {
+    var k = bkKey();
+    $('bk-date').value = k;
+    var all = arr('bookings').filter(function (b) { return b && b.date === k; });
+    all.sort(function (a, b) { return tMins(a.time) - tMins(b.time) || String(a.name).localeCompare(String(b.name)); });
+    var live = all.filter(function (b) { return b.status !== 'cancelled' && b.status !== 'noshow'; });
+    var covers = live.reduce(function (a, b) { return a + (+b.party || 0); }, 0);
+    var seated = all.filter(function (b) { return b.status === 'seated'; }).reduce(function (a, b) { return a + (+b.party || 0); }, 0);
+    $('bk-title').textContent = (k === todayKey() ? 'Today, ' : '') + dayLabel(k);
+    var h = '';
+    var d = dow(k);
+    if (d === 0 || d === 6) {
+      var lunch = live.filter(function (b) { return tMins(b.time) < 15 * 60; }).reduce(function (a, b) { return a + (+b.party || 0); }, 0);
+      h += '<div class="leafbox"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26C8 10 20 4 29 3c-1 10-7 22-23 25z" fill="#2f5b37"/><path d="M6 26L26 6" stroke="#dde9da" stroke-width="1.5"/></svg><div><b>' + lunch + '</b> banana-leaf covers for weekend lunch</div><span class="muted" style="margin-left:auto">Leaves to cut: ' + (lunch ? lunch + Math.ceil(lunch / 10) : 0) + ' (with spares)</span></div>';
+    }
+    h += '<div class="bk-sum"><span><b>' + live.length + '</b> bookings</span><span><b>' + covers + '</b> covers</span><span><b>' + seated + '</b> seated</span><span><b>' + all.filter(function (b) { return b.deposit && b.deposit.paid; }).length + '</b> with deposit</span></div>';
+    if (!all.length) {
+      h += '<div class="empty">No bookings for ' + dayLabel(k) + '. New bookings from the customer site appear here as they come in.</div>';
+      $('bk-body').innerHTML = h; return;
+    }
+    var groups = {};
+    all.forEach(function (b) { (groups[b.time] = groups[b.time] || []).push(b); });
+    Object.keys(groups).sort(function (a, b) { return tMins(a) - tMins(b); }).forEach(function (t) {
+      var g = groups[t], cv = g.filter(function (b) { return b.status !== 'cancelled' && b.status !== 'noshow'; }).reduce(function (a, b) { return a + (+b.party || 0); }, 0);
+      h += '<div class="slot"><div class="t">' + hmStr(t) + '<small>' + cv + ' covers</small></div><div class="rows">';
+      g.forEach(function (b) {
+        var takenBy = {};
+        all.forEach(function (o) { if (o.id !== b.id && o.table && o.status !== 'cancelled' && o.status !== 'noshow' && Math.abs(tMins(o.time) - tMins(b.time)) < 105) takenBy[o.table] = o.name; });
+        var seat = seatingLabel(b.seating);
+        h += '<div class="bk' + (flashIds[b.id] ? ' flash' : '') + '" data-id="' + esc(b.id) + '" data-s="' + esc(b.status || 'booked') + '">';
+        h += '<div class="party"><div><b>' + esc(b.party) + '</b><small>guests</small></div></div>';
+        h += '<div class="who"><b>' + esc(b.name || 'Guest') + '</b><p>' + hmStr(b.time) + (b.mobile ? ' · <a href="tel:' + esc(String(b.mobile).replace(/\s/g, '')) + '">' + esc(b.mobile) + '</a>' : '') + ' · ' + esc(b.id) + '</p>';
+        if (b.notes) h += '<p class="note">' + esc(b.notes) + '</p>';
+        h += '<div class="tags">' + (seat ? '<span class="tag plain">' + esc(seat) + '</span>' : '') + (b.occasion && !/^none$/i.test(b.occasion) ? '<span class="tag pickup">' + esc(b.occasion) + '</span>' : '') +
+          (b.deposit && b.deposit.paid ? (b.status === 'cancelled' ? '<span class="tag refund">Deposit refunded ' + money(+b.deposit.amount || 0) + '</span>' : '<span class="tag dep">Deposit paid ' + money(+b.deposit.amount || 0) + '</span>') : '') + '</div></div>';
+        h += '<div class="ctl">';
+        if (b.status === 'cancelled' || b.status === 'noshow') {
+          h += '<span class="state ' + b.status + '">' + (b.status === 'noshow' ? 'No-show' : 'Cancelled') + '</span>' + (b.status === 'noshow' ? '<button class="btn small" data-bact="undo">Undo</button>' : '');
+        } else {
+          h += '<label class="sr" for="tb-' + esc(b.id) + '">Table for ' + esc(b.name) + '</label><select id="tb-' + esc(b.id) + '" data-bact="table"><option value="">Table</option>' +
+            '<optgroup label="Hall">' + TABLES.filter(function (x) { return x[0] === 'H'; }).map(opt).join('') + '</optgroup>' +
+            '<optgroup label="Courtyard">' + TABLES.filter(function (x) { return x[0] === 'C'; }).map(opt).join('') + '</optgroup></select>';
+          if (b.status === 'seated') h += '<span class="state seated">Seated</span><button class="btn small" data-bact="undo">Undo</button>';
+          else h += '<button class="btn go small" data-bact="seat">Seat</button><button class="btn small" data-bact="noshow">No-show</button><button class="btn warn small" data-bact="cancel">Cancel</button>';
+        }
+        h += '</div></div>';
+        function opt(x) { return '<option value="' + x + '"' + (b.table === x ? ' selected' : '') + '>' + x + (takenBy[x] ? ' (' + esc(String(takenBy[x]).split(' ')[0]) + ')' : '') + '</option>'; }
+      });
+      h += '</div></div>';
+    });
+    $('bk-body').innerHTML = h;
+  }
+  $('bk-body').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-bact]'); if (!b) return;
+    var id = b.closest('[data-id]').getAttribute('data-id'), a = b.getAttribute('data-bact');
+    if (a === 'seat') updateBooking(id, function (x) { x.status = 'seated'; x.seatedAt = nowIso(); });
+    else if (a === 'noshow') updateBooking(id, function (x) { x.status = 'noshow'; });
+    else if (a === 'undo') updateBooking(id, function (x) { x.status = 'booked'; });
+    else if (a === 'cancel') armCancel(b, function () {
+      var x = updateBooking(id, function (x) { x.status = 'cancelled'; if (x.deposit && x.deposit.paid) x.refundedAt = nowIso(); });
+      if (x && x.deposit && x.deposit.paid) toast('Deposit of <b>' + money(+x.deposit.amount || 0) + '</b> refunded to ' + esc(x.name) + '.');
+    });
+  });
+  $('bk-body').addEventListener('change', function (e) {
+    var s = e.target.closest('select[data-bact="table"]'); if (!s) return;
+    var id = s.closest('[data-id]').getAttribute('data-id');
+    updateBooking(id, function (x) { if (s.value) x.table = s.value; else delete x.table; });
+  });
+  $('bk-date').addEventListener('change', function () { if (this.value) { bkDate = this.value; renderBookings(); } });
+  $('bk-prev').addEventListener('click', function () { bkDate = addDays(bkKey(), -1); renderBookings(); });
+  $('bk-next').addEventListener('click', function () { bkDate = addDays(bkKey(), 1); renderBookings(); });
+  $('bk-today').addEventListener('click', function () { bkDate = null; renderBookings(); });
+
+  /* ---------- menu ---------- */
+  function renderMenu(force) {
+    var act = document.activeElement;
+    if (!force && act && act.closest && act.closest('#menu-body') && act.tagName === 'INPUT') return; // don't clobber typing
+    var menu = getMenu(), ov = obj('menu-overrides'), cats = [], by = {};
+    menu.forEach(function (d) { var c = d.category || 'other'; if (!by[c]) { by[c] = []; cats.push(c); } by[c].push(d); });
+    var soldOut = 0, changed = 0;
+    $('menu-body').innerHTML = cats.map(function (c) {
+      var so = by[c].filter(function (d) { return ov[d.id] && ov[d.id].soldOut; }).length;
+      return '<div class="mcat"><h3>' + esc(catName(c)) + '<small>' + by[c].length + ' dishes' + (so ? ' · ' + so + ' sold out' : '') + '</small></h3>' + by[c].map(function (d) {
+        var o = ov[d.id] || {}, out = !!o.soldOut, hasP = typeof o.price === 'number' && o.price > 0 && o.price !== d.price;
+        if (out) soldOut++; if (hasP) changed++;
+        return '<div class="dish' + (out ? ' out' : '') + '" data-id="' + esc(d.id) + '"><div><div class="dn">' + esc(d.name) + '</div><div class="dd">' + (d.diet || []).map(esc).join(' · ') +
+          (hasP ? ' <span class="chg">was ' + money(d.price) + '</span> <button class="switch" data-mact="resetprice" style="min-height:24px;font-size:12px;text-decoration:underline">reset</button>' : '') + '</div></div>' +
+          '<label class="pricebox' + (hasP ? ' changed' : '') + '"><span>A$</span><span class="sr">Price of ' + esc(d.name) + '</span><input type="number" inputmode="decimal" min="0.5" step="0.5" value="' + (hasP ? o.price : d.price) + '" data-mact="price"></label>' +
+          '<button class="switch" role="switch" aria-label="Sold out: ' + esc(d.name) + '" aria-checked="' + out + '" data-mact="sold"><i></i><span class="lab">' + (out ? 'Sold out' : 'Available') + '</span></button></div>';
+      }).join('') + '</div>';
+    }).join('');
+    $('menu-note').textContent = (soldOut ? soldOut + ' sold out' : 'All available') + (changed ? ' · ' + changed + ' price change' + (changed > 1 ? 's' : '') : '');
+    $('c-menu').textContent = soldOut || '';
+  }
+  function setOverride(id, fn) {
+    var ov = obj('menu-overrides'), o = ov[id] || { soldOut: false };
+    fn(o);
+    if (!o.soldOut && typeof o.price !== 'number') delete ov[id]; else ov[id] = o;
+    wr('menu-overrides', ov);
+  }
+  $('menu-body').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-mact]'); if (!b) return;
+    var id = b.closest('[data-id]').getAttribute('data-id'), a = b.getAttribute('data-mact');
+    var d = getMenu().filter(function (x) { return x.id === id; })[0];
+    if (a === 'sold') {
+      setOverride(id, function (o) { o.soldOut = !o.soldOut; });
+      var now = obj('menu-overrides')[id];
+      toast(esc(d ? d.name : id) + ' is ' + (now && now.soldOut ? '<b>sold out</b> on the customer site.' : '<b>back on</b> the customer site.'));
+    } else if (a === 'resetprice') setOverride(id, function (o) { delete o.price; });
+    renderMenu(true); renderSummary();
+  });
+  $('menu-body').addEventListener('change', function (e) {
+    var inp = e.target.closest('input[data-mact="price"]'); if (!inp) return;
+    var id = inp.closest('[data-id]').getAttribute('data-id');
+    var d = getMenu().filter(function (x) { return x.id === id; })[0];
+    var v = Math.round(parseFloat(inp.value) * 100) / 100;
+    if (!(v > 0) || !d) { inp.value = d ? effPrice(d) : ''; return; }
+    setOverride(id, function (o) { if (v === d.price) delete o.price; else o.price = v; });
+    inp.blur();
+    renderMenu(true);
+    toast(esc(d.name) + ' now <b>' + money(v) + '</b> on the customer site.');
+  });
+  $('menu-body').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.matches('input')) e.target.dispatchEvent(new Event('change', { bubbles: true })); });
+  $('menu-reset').addEventListener('click', function () { armCancel(this, function () { wr('menu-overrides', {}); renderMenu(true); toast('Menu back to the printed prices, everything available.'); }); });
+
+  /* ---------- payments ---------- */
+  var seenPay = null, procTimer = null;
+  function renderPayments() {
+    var pays = payments(), t = totals(pays);
+    $('p-gross').textContent = money(t.gross);
+    $('p-ref').textContent = t.refunds ? money(-t.refunds) : money(0);
+    $('p-net').textContent = money(t.net);
+    $('p-count').textContent = t.count;
+    $('p-payout').textContent = money(Math.max(0, t.net));
+    var tk = todayKey();
+    $('p-payout-when').textContent = 'Tomorrow, ' + dayLabel(addDays(tk, 1)) + '. Today’s net takings, test mode.';
+    renderSpark(pays);
+    var first = seenPay === null; if (first) seenPay = {};
+    var html = pays.map(function (p) {
+      var isNew = !first && !seenPay[p.id];
+      seenPay[p.id] = 1;
+      var st = p.status === 'processing' ? 'Processing' : p.status === 'refunded' ? 'Refunded' : 'Succeeded';
+      return '<div class="prow' + (isNew ? ' enter' : '') + '"><span class="tm">' + clock(new Date(p.t)) + '</span>' +
+        '<span class="id">' + esc(p.ref) + '<small>' + esc(p.label) + '</small></span>' +
+        '<span class="cu">' + esc(p.cust) + '</span>' +
+        '<span class="pmc"><span class="pm">' + mark(p.m.key) + '<span>' + esc(p.m.label) + (p.m.sub ? ' <span class="muted">' + esc(p.m.sub) + '</span>' : '') + '</span></span></span>' +
+        '<span class="amt' + (p.amount < 0 ? ' neg' : '') + '">' + money(p.amount) + '</span>' +
+        '<span class="st" style="text-align:right"><span class="status ' + p.status + '">' + st + '</span></span></div>';
+    }).join('');
+    $('p-feed').innerHTML = html || '<div class="empty" style="margin:14px">No payments yet today. Use “Load sample day” or “Simulate a new order”.</div>';
+    clearTimeout(procTimer);
+    var pending = pays.filter(function (p) { return p.status === 'processing'; });
+    if (pending.length) {
+      var wait = Math.max(120, Math.min.apply(null, pending.map(function (p) { return PROCESS_MS - (Date.now() - p.t); })) + 60);
+      procTimer = setTimeout(function () { renderPayments(); renderSummary(); }, wait);
+    }
+  }
+  function renderSpark(pays) {
+    var nowM = tradingMins(new Date()), nowH = Math.floor(nowM / 60);
+    var charges = pays.filter(function (p) { return !p.refund; });
+    var startH = nowH - 6;
+    charges.forEach(function (p) { startH = Math.min(startH, Math.floor(tradingMins(new Date(p.t)) / 60)); });
+    startH = Math.max(4, startH);
+    var n = nowH - startH + 1, b = [];
+    for (var i = 0; i < n; i++) b.push(0);
+    pays.forEach(function (p) { var hIdx = Math.floor(tradingMins(new Date(p.t)) / 60) - startH; if (hIdx >= 0 && hIdx < n) b[hIdx] += p.amount; });
+    var max = Math.max.apply(null, b.concat([1])), W = 600, H = 120, pad = 10;
+    var x = function (i) { return n === 1 ? W / 2 : pad + i * (W - pad * 2) / (n - 1); };
+    var y = function (v) { return H - pad - Math.max(0, v) / max * (H - pad * 2 - 14); };
+    var pts = b.map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); });
+    var area = 'M' + x(0) + ',' + (H - pad) + ' L' + pts.join(' L') + ' L' + x(n - 1) + ',' + (H - pad) + ' Z';
+    var peak = b.indexOf(Math.max.apply(null, b));
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="Takings by hour, peak ' + money(b[peak] || 0) + ' at ' + hm(((startH + peak) % 24) * 60) + '">' +
+      '<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ee8a22" stop-opacity=".35"/><stop offset="1" stop-color="#ee8a22" stop-opacity="0"/></linearGradient></defs>' +
+      '<line x1="' + pad + '" x2="' + (W - pad) + '" y1="' + (H - pad) + '" y2="' + (H - pad) + '" stroke="#ddd3c1" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + area + '" fill="url(#sg)"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#a8281d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>' +
+      '</svg>';
+    var lab = function (hh) { return hm((hh % 24) * 60).replace('.00', ''); };
+    $('p-spark').innerHTML = svg + '<div class="axis"><span>' + lab(startH) + '</span><span>' + (b[peak] > 0 ? 'Busiest: ' + lab(startH + peak) + ', ' + money(b[peak]) : 'No takings yet') + '</span><span>Now</span></div>';
+  }
+
+  /* ---------- summary ---------- */
+  function renderSummary() {
+    var os = todaysOrders(), live = os.filter(function (o) { return o.status !== 'cancelled'; });
+    var open = os.filter(function (o) { return ['new', 'cooking', 'ready', 'out'].indexOf(o.status) > -1; }).length;
+    var nNew = os.filter(function (o) { return o.status === 'new'; }).length;
+    $('s-orders').textContent = live.length;
+    $('s-orders-sub').textContent = open ? open + ' open' + (nNew ? ', ' + nNew + ' new' : '') : 'none open';
+    var k = todayKey();
+    var bks = arr('bookings').filter(function (b) { return b && b.date === k && b.status !== 'cancelled' && b.status !== 'noshow'; });
+    var cov = bks.reduce(function (a, b) { return a + (+b.party || 0); }, 0);
+    var seated = bks.filter(function (b) { return b.status === 'seated'; }).reduce(function (a, b) { return a + (+b.party || 0); }, 0);
+    $('s-covers').textContent = cov;
+    $('s-covers-sub').textContent = bks.length ? bks.length + ' bookings, ' + seated + ' seated' : 'no bookings';
+    var t = totals(payments());
+    $('s-rev').textContent = money(Math.round(t.net)).replace(/\.00$/, '');
+    $('s-pay').textContent = t.count;
+    $('s-pay-sub').textContent = t.refunds ? money(t.refunds) + ' refunded' : 'test mode';
+    $('c-orders').textContent = nNew || '';
+    var upcoming = bks.filter(function (b) { return b.status === 'booked'; }).length;
+    $('c-bookings').textContent = upcoming || '';
+  }
+
+  /* ---------- live sync ---------- */
+  var knownOrders = null, knownBookings = null, knownPayCount = null;
+  function detect() {
+    var os = arr('orders'), bs = arr('bookings');
+    var first = knownOrders === null;
+    if (first) { knownOrders = {}; knownBookings = {}; }
+    var fresh = [], freshB = [];
+    os.forEach(function (o) { if (o && o.id && !knownOrders[o.id]) { knownOrders[o.id] = 1; if (!first && o.status === 'new') fresh.push(o); } });
+    bs.forEach(function (b) { if (b && b.id && !knownBookings[b.id]) { knownBookings[b.id] = 1; if (!first && b.status !== 'cancelled') freshB.push(b); } });
+    fresh.forEach(function (o) {
+      flashIds[o.id] = 1; setTimeout(function () { delete flashIds[o.id]; }, 4500);
+      toast('New order <b>' + esc(o.id) + '</b> · ' + (orderType(o) === 'delivery' ? 'Delivery' : 'Pick-up') + ' · ' + money(orderTotal(o)));
+    });
+    if (fresh.length) chime();
+    freshB.forEach(function (b) {
+      flashIds[b.id] = 1; setTimeout(function () { delete flashIds[b.id]; }, 4500);
+      toast('New booking: <b>' + esc(b.name || 'Guest') + '</b>, ' + esc(b.party) + ' at ' + hmStr(b.time) + ', ' + dayLabel(b.date));
+    });
+    var pc = payments().length;
+    if (knownPayCount !== null && pc > knownPayCount && current !== 'payments') $('c-payments').classList.add('on');
+    knownPayCount = pc;
+  }
+  function renderAll() {
+    renderSummary();
+    if (current === 'orders') renderBoard();
+    if (current === 'bookings') renderBookings();
+    if (current === 'menu') renderMenu();
+    if (current === 'payments') renderPayments();
+  }
+  function refresh() { detect(); renderAll(); }
+  window.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf(P + ':') === 0) refresh(); });
+  window.addEventListener('demo-sync', function () { setTimeout(refresh, 0); });
+  setInterval(function () {
+    $('clock').textContent = clock(new Date());
+    tickTimers();
+  }, 1000);
+  setInterval(function () { if (current === 'payments') renderPayments(); }, 30000);
+
+  /* ---------- sample data ---------- */
+  var NAMES = ['Priya Raman', 'Tom Nguyen', 'Aisha Karim', 'Daniel Costa', 'Meena Subramaniam', 'Liam O’Connor', 'Harini Venkat', 'Sam Whitlock', 'Grace Liu', 'Arjun Pillai', 'Fatima Haddad', 'Ben Kowalski', 'Divya Krishnan', 'Chloe Martin', 'Ravi Shankar', 'Nadia Petrovic', 'Kavya Iyer', 'James Okafor', 'Lakshmi Nair', 'Oliver Brennan', 'Siddharth Rao', 'Emily Tran', 'Karthik Menon', 'Hannah Walsh'];
+  var ADDR = ['12 Marion St, Harris Park NSW 2150', '5/40 Good St, Granville NSW 2142', '8 Hassall St, Parramatta NSW 2150', '21 Darcy Rd, Westmead NSW 2145', '3 Church St, North Parramatta NSW 2151', '17 Kirby St, Rydalmere NSW 2116', '9/2 Wigram St, Harris Park NSW 2150', '44 Windsor Rd, Northmead NSW 2152'];
+  var NOTES = ['No onion', 'Extra coconut chutney', 'Mild please', 'Crispy', 'Sambar on the side', 'No peanuts, allergy', 'Less oil', 'Extra spicy', 'Cut in half for a child'];
+  var BK_NOTES = ['High chair needed', 'One guest is vegan', 'Window table if possible', 'Celebrating, small cake ok?', 'Wheelchair access', 'Nut allergy at the table', 'Running 10 minutes late maybe', ''];
+  function mobile() { return '04' + rint(10, 99) + ' ' + rint(100, 999) + ' ' + rint(100, 999); }
+  function email(name) { return name.toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/\s+/g, '.') + '@example.com'; }
+  function randomPaid() { var r = Math.random(); if (r < 0.58) return { method: 'card', last4: String(rint(1000, 9999)) }; if (r < 0.84) return { method: 'apple' }; return { method: 'google' }; }
+  function makeOrder(createdAt, taken, opts) {
+    opts = opts || {};
+    var ov = obj('menu-overrides');
+    var menu = getMenu().filter(function (d) { return !isLeaf(d) && !(ov[d.id] && ov[d.id].soldOut); });
+    var mains = menu.filter(function (d) { return !/drinks|sweets/i.test(d.category); });
+    var extras = menu.filter(function (d) { return /drinks|sweets/i.test(d.category); });
+    var n = Math.random() < 0.5 ? 1 : rint(2, 3), items = [], used = {};
+    for (var i = 0; i < n && mains.length; i++) {
+      var d = pick(mains); if (used[d.id]) continue; used[d.id] = 1;
+      items.push({ id: d.id, name: d.name, qty: Math.random() < 0.2 ? 2 : 1, price: effPrice(d, ov), notes: Math.random() < 0.3 ? pick(NOTES) : '' });
+    }
+    if (extras.length && Math.random() < 0.65) { var x = pick(extras); items.push({ id: x.id, name: x.name, qty: rint(1, 2), price: effPrice(x, ov), notes: '' }); }
+    if (!items.length) items.push({ id: 'custom', name: 'Masala dosa', qty: 1, price: 19, notes: '' });
+    var type = opts.type || (Math.random() < 0.45 ? 'delivery' : 'pickup');
+    var sub = items.reduce(function (a, i) { return a + i.price * i.qty; }, 0);
+    var fee = type === 'delivery' ? 7 : 0, tip = Math.random() < 0.3 ? pick([2, 3, 5]) : 0;
+    var name = pick(NAMES);
+    var o = {
+      id: newId('VLK', taken), createdAt: createdAt.toISOString(), updatedAt: createdAt.toISOString(), type: type, items: items,
+      subtotal: sub, deliveryFee: fee, tip: tip, discount: 0, total: Math.round((sub + fee + tip) * 100) / 100,
+      customer: { name: name, mobile: mobile(), email: email(name) }, time: 'ASAP', status: 'new', paid: randomPaid()
+    };
+    if (type === 'delivery') o.address = pick(ADDR);
+    taken.push(o.id);
+    return o;
+  }
+  function seedDay() {
+    var orders = arr('orders'), bookings = arr('bookings'), k = todayKey();
+    var already = orders.some(function (o) { return o.sample && tradingKey(o.createdAt) === k; });
+    if (already) { toast('The sample day is already loaded. Use <b>Simulate a new order</b> to add more.'); return; }
+    var taken = orders.map(function (o) { return o.id; }).concat(bookings.map(function (b) { return b.id; }));
+    var now = Date.now(), sinceStart = tradingMins(new Date()) - 240;
+    var offs = [255, 238, 221, 204, 190, 172, 158, 141, 126, 112, 97, 84, 71, 58, 46, 35, 26, 18, 11, 6, 2.5];
+    var scale = Math.min(1, Math.max(0.05, (sinceStart - 5) / 255));
+    var seeded = [];
+    offs.forEach(function (m, i) {
+      var at = new Date(now - m * scale * 60000);
+      var o = makeOrder(at, taken, { type: i === 17 || i === 15 ? 'delivery' : i === 16 || i === 18 ? 'pickup' : undefined });
+      o.sample = true;
+      var mm = m * scale;
+      var upd = function (mins) { return new Date(at.getTime() + mins * 60000).toISOString(); };
+      if (i === 5) { o.status = 'cancelled'; o.refundedAt = upd(3); o.refund = { amount: o.total, at: o.refundedAt }; o.updatedAt = o.refundedAt; }
+      else if (mm > 30 || i < 15) { o.status = 'done'; o.prepMins = pick([15, 20]); o.acceptedAt = upd(1); o.doneAt = upd(o.type === 'delivery' ? 38 : 24); o.updatedAt = o.doneAt; }
+      else if (i === 15) { o.status = 'out'; o.prepMins = 20; o.acceptedAt = upd(1); o.outAt = upd(Math.min(22, mm - 1)); o.updatedAt = o.outAt; }
+      else if (i === 16) { o.status = 'ready'; o.prepMins = 15; o.acceptedAt = upd(1); o.readyAt = upd(Math.min(16, mm - 0.5)); o.updatedAt = o.readyAt; }
+      else if (i === 17 || i === 18) { o.status = 'cooking'; o.prepMins = i === 17 ? 20 : 15; o.acceptedAt = upd(Math.min(1, mm / 3)); o.updatedAt = o.acceptedAt; }
+      seeded.push(o);
+    });
+    // bookings: today and tomorrow (so the date picker has something), plus the next weekend lunch
+    var tomorrow = addDays(k, 1);
+    var days = [k, tomorrow];
+    for (var a = 1; a <= 7; a++) { var dd = addDays(k, a); if (dow(dd) === 6) { if (days.indexOf(dd) < 0) days.push(dd); break; } }
+    var nowTM = tradingMins(new Date());
+    var newB = [], usedT = {};
+    function freeTable(day, court) {
+      var pool = TABLES.filter(function (t) { return (t[0] === 'C') === court && !usedT[day + t]; });
+      if (!pool.length) pool = TABLES.filter(function (t) { return !usedT[day + t]; });
+      var t = pool.length ? pick(pool) : pick(TABLES); usedT[day + t] = 1; return t;
+    }
+    days.forEach(function (day, di) {
+      var isToday = day === k, d = dow(day);
+      var slots = [];
+      if (d === 0 || d === 6) slots = slots.concat(['12:00', '12:00', '12:15', '12:30', '12:30', '12:45', '13:00', '13:30', '14:00']);
+      if (d !== 1) slots = slots.concat(['17:30', '18:00', '18:00', '18:15', '18:30', '18:45', '19:00', '19:00', '19:30', '19:45', '20:00', '20:30', '21:00']);
+      slots.forEach(function (t, si) {
+        if (!isToday && Math.random() < 0.25) return;
+        var party = pick([2, 2, 2, 3, 4, 4, 5, 6, 8]);
+        var name = pick(NAMES);
+        var created = new Date(Date.now() - rint(60 * 26, 60 * 24 * 9) * 60000);
+        if (isToday && si % 6 === 0) created = new Date(Date.now() - rint(20, Math.max(25, Math.round(240 * scale))) * 60000); // some booked earlier today
+        var b = {
+          id: newId('VB', taken), createdAt: created.toISOString(), date: day, time: t, party: party,
+          seating: pick(['hall', 'hall', 'courtyard', 'any']), name: name, mobile: mobile(), email: email(name),
+          occasion: Math.random() < 0.2 ? pick(['Birthday', 'Anniversary', 'Family visit']) : '', notes: pick(BK_NOTES), status: 'booked', sample: true
+        };
+        if (party >= 6) b.deposit = { amount: party * 20, paid: true, method: pick(['card', 'card', 'apple']), last4: String(rint(1000, 9999)) };
+        if (isToday) {
+          var bm = tMins(t); if (bm < 240) bm += 1440;
+          if (bm < nowTM - 15) { b.status = si === 3 ? 'noshow' : 'seated'; }
+          if (b.status === 'seated') b.table = freeTable(day, b.seating === 'courtyard');
+        }
+        taken.push(b.id);
+        newB.push(b);
+      });
+    });
+    seeded.forEach(function (o) { knownOrders[o.id] = 1; });
+    newB.forEach(function (b) { knownBookings[b.id] = 1; });
+    seenPay = null; // don't animate the whole backlog
+    wr('orders', orders.concat(seeded));
+    wr('bookings', bookings.concat(newB));
+    refresh();
+    toast('Sample day loaded: <b>' + seeded.length + ' orders</b> and <b>' + newB.filter(function (b) { return b.date === k; }).length + ' bookings</b> today.');
+  }
+  function simulate() {
+    var orders = arr('orders'), taken = orders.map(function (o) { return o.id; });
+    var o = makeOrder(new Date(), taken);
+    orders.push(o);
+    if (current === 'orders' && window.matchMedia && window.matchMedia('(max-width:720px)').matches) {
+      segCol = 'new'; $('seg').querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-col') === 'new')); });
+    }
+    wr('orders', orders);
+    refresh();
+  }
+  $('seed').addEventListener('click', seedDay);
+  $('sim').addEventListener('click', function () { ctx(); simulate(); });
+  $('chime').addEventListener('click', function () {
+    chimeOn = !chimeOn; this.setAttribute('aria-pressed', String(chimeOn));
+    try { localStorage.setItem(P + ':kitchen-chime', chimeOn ? 'on' : 'off'); } catch (e) {}
+    if (chimeOn) { ctx(); chime(); }
+  });
+  $('reset').addEventListener('click', function () {
+    var btn = this;
+    armCancel(btn, function () {
+      wr('orders', []); wr('bookings', []); wr('menu-overrides', {});
+      knownOrders = null; knownBookings = null; seenPay = null; knownPayCount = null;
+      refresh(); toast('Demo data cleared.');
+    });
+  });
+
+  /* ---------- start ---------- */
+  $('chime').setAttribute('aria-pressed', String(chimeOn));
+  $('clock').textContent = clock(new Date());
+  showTab(current);
+  detect();
+  renderAll();
+})();
+</script>
+</body>
+</html>

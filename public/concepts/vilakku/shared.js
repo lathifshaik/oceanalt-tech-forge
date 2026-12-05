@@ -2,28 +2,43 @@
    All state lives in localStorage under one key (vilakku.v1). Every access is wrapped in try/catch. */
 (function (g) {
   'use strict';
-  var NS = 'vilakku.v1';
-  var mem = null; // fallback when storage is blocked
-
-  function blank() {
-    return { cart: [], orders: [], bookings: [], user: null, accounts: {}, favs: [], menu: {}, beat: 0, enquiries: [], seeded: false };
+  var P = 'vilakku:';
+  // field in the in-memory state -> localStorage key (shared contract with the staff page)
+  var KEYS = { cart: 'cart', orders: 'orders', bookings: 'bookings', user: 'user', accounts: 'accounts', favs: 'favs', menu: 'menu-overrides', enquiries: 'enquiries', mine: 'mine' };
+  var DEF = { cart: [], orders: [], bookings: [], user: null, accounts: {}, favs: [], menu: {}, enquiries: [], mine: { orders: [], bookings: [] } };
+  var mem = {}, last = {};
+  function rd(k) { try { var v = localStorage.getItem(P + k); if (v != null) return JSON.parse(v); } catch (e) {} return mem[k] !== undefined ? JSON.parse(mem[k]) : undefined; }
+  function wr(k, v) {
+    var j = JSON.stringify(v); mem[k] = j;
+    if (last[k] === j) return false;
+    last[k] = j;
+    try { localStorage.setItem(P + k, j); } catch (e) {}
+    return true;
   }
   function load() {
-    var s = null;
-    try { s = JSON.parse(localStorage.getItem(NS)); } catch (e) { s = null; }
-    if (!s) s = mem ? JSON.parse(JSON.stringify(mem)) : blank();
-    var b = blank();
-    for (var k in b) if (s[k] === undefined) s[k] = b[k];
+    var s = {};
+    for (var f in KEYS) { var v = rd(KEYS[f]); s[f] = v === undefined || v === null && f !== 'user' ? JSON.parse(JSON.stringify(DEF[f])) : v; last[KEYS[f]] = JSON.stringify(s[f]); }
+    if (!Array.isArray(s.orders)) s.orders = []; if (!Array.isArray(s.bookings)) s.bookings = []; if (!Array.isArray(s.cart)) s.cart = [];
+    if (!s.menu || typeof s.menu !== 'object') s.menu = {};
+    if (!s.mine || !Array.isArray(s.mine.orders)) s.mine = { orders: [], bookings: [] };
     return s;
   }
   function save(s) {
-    mem = s;
-    try { localStorage.setItem(NS, JSON.stringify(s)); } catch (e) { /* private mode: keep in memory */ }
+    var changed = false;
+    for (var f in KEYS) if (wr(KEYS[f], s[f])) changed = true;
+    if (changed) try { window.dispatchEvent(new Event('demo-sync')); } catch (e) {}
   }
   function update(fn) { var s = load(); fn(s); save(s); return s; }
   function onChange(fn) {
-    try { g.addEventListener('storage', function (e) { if (e.key === NS) fn(); }); } catch (e) {}
+    try {
+      g.addEventListener('storage', function (e) { if (!e.key || e.key.indexOf(P) === 0) fn(); });
+      g.addEventListener('demo-sync', function () { fn(); });
+    } catch (e) {}
   }
+  function publishMenu() {
+    try { localStorage.setItem(P + 'menu', JSON.stringify(MENU.map(function (d) { return { id: d.id, name: d.name, category: catName(d.cat), price: d.price, diet: d.diet, dineIn: !!d.dineIn }; }))); } catch (e) {}
+  }
+  function catName(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return id; }
 
   var MENU = [
     // Tiffin
@@ -140,15 +155,15 @@
     if ((dow === 0 || dow === 6) && t >= 720 && t < 900) return true;
     return t >= 1050 && t < 1290; // orders until 9.30 pm
   }
-  var ORDER_STEPS = ['new', 'cooking', 'ready', 'done'];
+  var ORDER_STEPS = ['new', 'cooking', 'ready', 'out', 'done'];
   function statusLabel(o) {
-    var del = o.mode === 'delivery';
-    return { new: 'Received', cooking: 'Cooking', ready: del ? 'Out for delivery' : 'Ready for pick-up', done: del ? 'Delivered' : 'Collected', cancelled: 'Cancelled' }[o.status] || o.status;
+    var del = o.type === 'delivery';
+    return { new: 'Received', cooking: 'Cooking', ready: del ? 'Packed, waiting for the driver' : 'Ready for pick-up', out: 'Out for delivery', done: del ? 'Delivered' : 'Collected', cancelled: 'Cancelled' }[o.status] || o.status;
   }
   var DELIVERY = { '2150': 'Harris Park and Parramatta', '2151': 'North Parramatta', '2142': 'Granville', '2145': 'Westmead', '2116': 'Rydalmere', '2152': 'Northmead', '2117': 'Dundas' };
 
   g.V = {
-    NS: NS, load: load, save: save, update: update, onChange: onChange,
+    P: P, publishMenu: publishMenu, catName: catName, load: load, save: save, update: update, onChange: onChange,
     MENU: MENU, CATS: CATS, DIET: DIET, dish: dish, DELIVERY: DELIVERY,
     sydNow: sydNow, dayKey: dayKey, parseKey: parseKey, fmtTime: fmtTime, fmtDay: fmtDay, fmtDayLong: fmtDayLong,
     money: money, price: price, hash: hash, esc: esc, ref: ref, slotsFor: slotsFor, isOpenAt: isOpenAt,

@@ -72,15 +72,58 @@
   };
   A.set = function (k, v) {
     mem[k] = v;
-    try { w.localStorage.setItem(P + k, JSON.stringify(v)); A.storageOk = true; return true; }
-    catch (e) { A.storageOk = false; return false; }
+    var ok = true;
+    try { w.localStorage.setItem(P + k, JSON.stringify(v)); A.storageOk = true; }
+    catch (e) { A.storageOk = false; ok = false; }
+    try { w.dispatchEvent(new Event('demo-sync')); } catch (e) { }
+    return ok;
   };
   A.del = function (k) { delete mem[k]; try { w.localStorage.removeItem(P + k); } catch (e) { } };
   A.isOurKey = function (k) { return !k || k.indexOf(P) === 0; };
   A.list = function (k) { var v = A.get(k, []); return Array.isArray(v) ? v : []; };
 
-  A.appts = function () { return A.list('appointments'); };
-  A.saveAppts = function (a) { return A.set('appointments', a); };
+  /* appointments are stored in the shared contract shape (scratchpad contract/DATA.md),
+     with extra fields this page needs kept alongside. Internally: ref, pid, time in minutes, modality. */
+  function hm(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function mins(t) { if (typeof t === 'number') return t; var x = String(t || '0:0').split(':'); return (+x[0]) * 60 + (+x[1] || 0); }
+  A.hm = hm; A.mins = mins;
+  function splitName(n) { var p = String(n || '').trim().split(/\s+/); return { first: p[0] || '', last: p.slice(1).join(' ') }; }
+  function fromStore(r) {
+    var o = {}; for (var k in r) o[k] = r[k];
+    o.ref = r.id || r.ref; o.pid = r.practitionerId || r.pid; o.time = mins(r.time);
+    o.modality = r.mode || r.modality || 'in-person';
+    o.status = r.status === 'noshow' ? 'no-show' : (r.status || 'booked');
+    var pt = r.patient || {};
+    if (pt.name && (r.first == null || (r.first + ' ' + r.last).trim() !== pt.name)) { var nm = splitName(pt.name); o.first = nm.first; o.last = nm.last; }
+    if (pt.dob) o.dob = pt.dob; if (pt.mobile) o.mobile = A.normMobile(pt.mobile); if (pt.email) o.email = pt.email;
+    if (!o.type) o.type = pt.isNew ? 'new' : 'returning';
+    if (!o.created) o.created = Date.parse(r.createdAt) || Date.now();
+    if (!o.accountMobile) o.accountMobile = o.mobile;
+    if (!A.SVC[o.serviceId]) o.serviceId = 'gp-standard';
+    if (!A.PRAC[o.pid]) o.pid = A.SVC[o.serviceId].pracs[0];
+    return o;
+  }
+  function toStore(o) {
+    var r = {}; for (var k in o) r[k] = o[k];
+    var s = A.SVC[o.serviceId], p = A.PRAC[o.pid];
+    r.id = o.ref; r.createdAt = new Date(o.created || Date.now()).toISOString();
+    r.serviceName = s.name; r.practitionerId = o.pid; r.practitionerName = p.name;
+    r.time = hm(o.time); r.mins = s.dur; r.mode = o.modality;
+    r.status = o.status === 'no-show' ? 'noshow' : o.status;
+    r.patient = { name: (o.first + ' ' + o.last).trim(), dob: o.dob || '', mobile: o.mobile, email: o.email || '', isNew: o.type === 'new' };
+    if (o.paid) r.paid = { amount: o.paid.amount, method: o.paid.method, last4: o.paid.last4, id: o.paid.id, at: o.paid.at };
+    delete r.ref; delete r.pid; delete r.modality;
+    return r;
+  }
+  A.appts = function () { return A.list('appointments').filter(function (r) { return r && (r.id || r.ref); }).map(fromStore); };
+  A.saveAppts = function (a) { return A.set('appointments', a.map(toStore)); };
+  A.publishReference = function () {
+    A.set('services', A.SERVICES.map(function (s) { return { id: s.id, name: s.name, mins: s.dur, fee: s.fee, modes: s.tele ? ['in-person', 'telehealth'] : ['in-person'] }; }));
+    A.set('practitioners', A.PRACS.map(function (p) {
+      var ds = Object.keys(p.days).map(Number).sort(), wk = ds.filter(function (d) { return d !== 6; })[0] || ds[0];
+      return { id: p.id, name: p.name, role: p.role, days: ds, start: hm(p.days[wk][0]), end: hm(p.days[wk][1]), hours: ds.reduce(function (m, d) { m[d] = [hm(p.days[d][0]), hm(p.days[d][1])]; return m; }, {}) };
+    }));
+  };
   A.findRef = function (r) {
     r = String(r || '').toUpperCase().replace(/\s/g, '');
     if (/^\d{5}$/.test(r)) r = 'AH-' + r; if (/^AH\d{5}$/.test(r)) r = 'AH-' + r.slice(2);
@@ -108,7 +151,13 @@
   };
   A.isLunch = function (wd, t, dur) { return wd !== 6 && t < 810 && t + dur > 750; };
   A.TAKEN = {};
-  A.blocksFor = function (pid, k) { return A.list('blocks').filter(function (b) { return b.pid === pid && b.date === k; }); };
+  A.blocksFor = function (pid, k) {
+    return A.list('blocks').filter(function (b) { return b && (b.practitionerId || b.pid) === pid && b.date === k; }).map(function (b) {
+      var st = b.start != null ? mins(b.start) : mins(b.time);
+      var en = b.end != null ? mins(b.end) : st + (b.mins || 15);
+      return { start: st, end: en };
+    });
+  };
   A.isPast = function (k, m) { return A.dateAt(k, m).getTime() < A.now() + 30 * 60000; };
   A.slotsFor = function (svc, pid, k, excl) {
     var p = A.PRAC[pid], d = A.parseKey(k), wd = d.getDay(), hrs = p.days[wd], out = [];
@@ -207,7 +256,7 @@
   A.recordPayment = function (a, method, detail) {
     var pay = { id: 'RC-' + (100000 + Math.floor(Math.random() * 900000)), ref: a.ref, amount: A.amountDue(a), method: method, detail: detail || '', at: A.now(), name: a.first + ' ' + a.last, mobile: a.accountMobile || a.mobile, serviceId: a.serviceId, pid: a.pid, date: a.date, time: a.time, test: true };
     var all = A.payments(); all.push(pay); A.set('payments', all);
-    A.updateAppt(a.ref, function (x) { x.paid = { id: pay.id, at: pay.at, amount: pay.amount, method: method }; });
+    A.updateAppt(a.ref, function (x) { x.paid = { id: pay.id, at: pay.at, amount: pay.amount, method: method, last4: (String(detail || '').match(/\d{4}$/) || [])[0] }; });
     return pay;
   };
   A.receiptHTML = function (pay) {
@@ -255,8 +304,25 @@
   A.mine = function (a) { var ms = A.myMobiles(); return ms.indexOf(a.accountMobile) >= 0 || ms.indexOf(a.mobile) >= 0; };
 
   /* ---------- waitlist ---------- */
-  A.waitlist = function () { return A.list('waitlist'); };
-  A.updateWait = function (id, fn) { var all = A.waitlist(), x = all.filter(function (e) { return e.id === id; })[0]; if (!x) return null; fn(x); A.set('waitlist', all); return x; };
+  function wFrom(r) {
+    var o = {}; for (var k in r) o[k] = r[k]; var nm = splitName(r.name);
+    o.pid = r.practitionerId || 'any'; o.first = r.first || nm.first; o.last = r.last != null ? r.last : nm.last;
+    if (r.first && r.name && (r.first + ' ' + r.last).trim() !== r.name) { o.first = nm.first; o.last = nm.last; }
+    o.mobile = A.normMobile(r.mobile); o.created = Date.parse(r.createdAt) || r.created || Date.now();
+    o.offer = r.offered ? { pid: r.offered.practitionerId, t: mins(r.offered.time), date: r.offered.date || r.date } : null;
+    o.status = r.offered ? 'offered' : 'waiting';
+    return o;
+  }
+  function wTo(o) {
+    var r = { id: o.id, createdAt: new Date(o.created || Date.now()).toISOString(), serviceId: o.serviceId, practitionerId: o.pid === 'any' ? null : o.pid, date: o.date, name: (o.first + ' ' + o.last).trim(), mobile: o.mobile, first: o.first, last: o.last };
+    if (o.offer) r.offered = { date: o.offer.date || o.date, time: hm(o.offer.t), practitionerId: o.offer.pid };
+    return r;
+  }
+  A.waitlist = function () { return A.list('waitlist').filter(function (r) { return r && r.id; }).map(wFrom); };
+  A.saveWait = function (all) { return A.set('waitlist', all.map(wTo)); };
+  A.addWait = function (e) { var all = A.waitlist(); all.push(e); A.saveWait(all); };
+  A.removeWait = function (id) { A.saveWait(A.waitlist().filter(function (e) { return e.id !== id; })); };
+  A.offerWait = function (id, slot) { var all = A.waitlist(); all.forEach(function (e) { if (e.id === id) e.offer = { pid: slot.pid, t: slot.t, date: e.date }; }); A.saveWait(all); };
   A.offerFor = function (e) { var svc = A.SVC[e.serviceId]; var s = A.daySlots(svc, e.pid, e.date, null); return s[0] || null; };
 
   /* ---------- activity log (what reception sees happen) ---------- */

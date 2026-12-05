@@ -410,6 +410,101 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .foot-base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .foot :focus-visible{outline-color:var(--oak-soft)}
 @media (min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+
+/* ---------- account app ---------- */
+.app{padding:40px 0 100px;min-height:70vh}
+.app[hidden],#site[hidden]{display:none}
+.app-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:24px}
+.app-head h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+.app-head h1:focus{outline:none}
+.app-crumb{font-size:14.5px;margin:0 0 8px}
+.app-lede{color:var(--muted);margin:10px 0 0;max-width:52ch}
+.app-who{display:flex;gap:12px;align-items:center;font-size:14.5px;color:var(--muted)}
+.app-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line-strong);margin-bottom:28px;overflow-x:auto;scrollbar-width:none}
+.app-tabs a{padding:12px 14px;text-decoration:none;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.app-tabs a[aria-current="page"]{color:var(--forest);border-bottom-color:var(--forest)}
+.app-tabs a:hover{color:var(--forest)}
+.app-sec{margin-bottom:40px}
+.app-sec h2,.app-panel h2{font-size:1.6rem;margin-bottom:14px}
+.app-sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.app-sec-head h2{margin:0}
+.app-panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px 18px}
+@media (min-width:600px){.app-panel{padding:30px 32px}}
+.app-panel.narrow{max-width:520px}
+.app-msg{margin-bottom:22px;background:var(--sage-soft)}
+.demo-clock{padding:10px 14px;border-radius:12px;background:var(--oak-soft);margin-bottom:18px;font-size:15px}
+.demo-code{padding:14px 16px;border-radius:12px;background:var(--heather-soft);margin:14px 0 18px}
+.demo-code strong{font-family:var(--serif);font-size:1.6rem;letter-spacing:.12em;color:var(--forest)}
+.demo-code span{font-size:14px;color:var(--muted)}
+.appts{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.appt{display:grid;grid-template-columns:1fr;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px}
+.appt:focus{outline:3px solid var(--heather);outline-offset:2px}
+.appt.offer{border-color:var(--heather);background:#FBF8FA}
+.appt-when{display:flex;gap:10px;align-items:baseline}
+.appt-day{font-size:14.5px;color:var(--muted)}
+.appt-time{font-family:var(--serif);font-size:1.5rem;color:var(--forest)}
+.appt-title{font-weight:600;margin:0}
+.appt-meta{color:var(--muted);font-size:14.5px;margin:2px 0 8px}
+.appt-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;background:var(--lime-2);color:var(--ink)}
+.appt-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ci-wait{font-size:14px;color:var(--muted);flex-basis:100%}
+.danger-link{color:var(--err)}
+.live-msg{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--sage-soft);color:var(--forest);font-weight:500}
+.live-msg.s-with{background:var(--forest);color:#fff}
+.live-msg.s-no-show{background:var(--err-soft);color:var(--err)}
+@media (min-width:760px){.appt{grid-template-columns:160px 1fr;padding:22px 24px}.appt-when{flex-direction:column;gap:0}}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.rows li div{display:flex;flex-direction:column}
+.rows li span{color:var(--muted);font-size:14.5px}
+.inv .sub{display:block;font-size:13.5px;color:var(--muted);font-weight:400}
+.inv td:nth-child(2){white-space:normal;color:var(--ink)}
+.checks{display:grid;gap:10px}
+@media (min-width:760px){.checks{grid-template-columns:1fr 1fr}}
+.inline-radios{display:flex;flex-wrap:wrap;gap:18px}
+.status-pill.s-checked-in{background:var(--oak-soft);color:#5d4126}
+.status-pill.s-with{background:var(--forest);color:#fff}
+.status-pill.s-done,.status-pill.s-past{background:var(--lime-2);color:var(--muted)}
+.status-pill.s-no-show,.status-pill.s-cancelled{background:var(--err-soft);color:var(--err)}
+.chip-row.live{background:var(--sage-soft)}
+.chip-row.live.s-with{background:var(--forest)}
+.chip-row.live.s-with .chip,.chip-row.live.s-with a{color:#fff}
+.chip-row.offer{background:var(--oak-soft)}
+.wait-box{padding:18px;border-radius:14px;background:var(--lime);border:1px dashed var(--line-strong)}
+.wait-box h4{font:600 17px var(--sans);margin:0 0 6px}
+.after-book{display:grid;gap:12px;margin:22px 0 6px}
+.after-item{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 18px;border-radius:14px;background:var(--lime)}
+.after-item h4{font:600 16px var(--sans);margin:0 0 2px}
+.after-item p{margin:0;color:var(--muted);font-size:15px}
+/* payment dialog */
+.pay-dlg{border:0;padding:0;border-radius:22px;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(22,36,29,.25)}
+.pay-dlg::backdrop{background:rgba(22,36,29,.45)}
+.pay{padding:22px 20px 18px}
+@media (min-width:600px){.pay{padding:28px 30px 22px}}
+.pay-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pay-head h2{font-size:1.5rem}
+.pay-head h2:focus{outline:none}
+.test-pill{display:inline-block;margin:10px 0 0;padding:3px 12px;border-radius:999px;background:var(--heather-soft);font-size:13.5px;font-weight:600;color:var(--heather)}
+.pay-amt{font-family:var(--serif);font-size:2.6rem;color:var(--forest);margin:10px 0 0;line-height:1.1}
+.pay-for{color:var(--muted);font-size:15px}
+.wallets{display:grid;gap:10px}
+.wallet{min-height:50px;border-radius:12px;border:1px solid #000;background:#000;color:#fff;font:600 16px var(--sans);cursor:pointer}
+.wallet.light{background:#fff;color:#000;border-color:#9aa39d}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line-strong)}
+.card-num{position:relative}
+.card-num input{padding-right:130px}
+.card-brand{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13.5px;font-weight:600;color:var(--forest)}
+.pay-sheet{text-align:center;padding:26px 0 10px}
+.pay-sheet p{margin:12px 0 0;font-weight:500}
+.ring svg{width:72px;height:72px;fill:none;stroke:var(--forest);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ring circle{stroke:var(--sage);stroke-dasharray:176;stroke-dashoffset:132;transform-origin:center;animation:spin 1s linear infinite}
+.ring path{stroke-dasharray:40;stroke-dashoffset:40}
+.pay-sheet.ok circle{animation:none;stroke:var(--forest);stroke-dashoffset:0;transition:stroke-dashoffset .5s var(--ease)}
+.pay-sheet.ok path{stroke-dashoffset:0;transition:stroke-dashoffset .45s var(--ease) .15s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pay-ok{padding:14px 16px;border-radius:12px;background:var(--sage-soft);color:var(--forest)}
 </style>
 </head>
 <body>
@@ -454,7 +549,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
         <li><a href="#fees">Fees</a></li>
         <li><a href="#visit">Find us</a></li>
         <li><a href="#faq">Questions</a></li>
-        <li><a href="#account" class="acct-link">Sign in</a></li>
       </ul>
     </nav>
     <a class="head-phone" href="tel:+61255504120"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>(02) 5550 4120</a>
@@ -470,7 +564,6 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
         <li><a href="#visit">Find us and hours</a></li>
         <li><a href="#faq">Questions</a></li>
         <li><a href="#manage" data-open-manage>Manage a booking</a></li>
-        <li><a href="#account" class="acct-link">Sign in</a></li>
       </ul>
       <a class="btn" href="#book" data-open-book>Book an appointment</a>
       <a class="m-phone" href="tel:+61255504120"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Call (02) 5550 4120</a>
@@ -663,7 +756,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
                 <div><h4>What to bring</h4><ul id="bring"></ul></div>
                 <div><h4>Need to change or cancel?</h4><p>Please give us 24 hours notice so someone else can have the time. Use <button class="linkbtn" type="button" id="to-manage">Manage a booking</button> with your reference and mobile, or call <a href="tel:+61255504120">(02) 5550 4120</a>.</p></div>
               </div>
-              <p class="demo-note">Demo only: no real appointment was made. No real appointment, data or payment is used.</p>
+              <p class="demo-note">Demo only: no real appointment was made.</p>
             </section>
           </div>
 
@@ -831,12 +924,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
         <p><a href="tel:+61255504120">(02) 5550 4120</a></p>
       </div>
       <div><h2>Hours</h2><p>Monday to Friday, 8 am to 6 pm</p><p>Saturday, 9 am to 1 pm</p><p>Sunday, closed</p></div>
-      <div><h2>Appointments</h2><ul><li><a href="#book" data-open-book>Book an appointment</a></li><li><a href="#manage" data-open-manage>Manage a booking</a></li><li><a href="#fees">Fees and billing</a></li><li><a href="#account">Your account</a></li></ul></div>
+      <div><h2>Appointments</h2><ul><li><a href="#book" data-open-book>Book an appointment</a></li><li><a href="#manage" data-open-manage>Manage a booking</a></li><li><a href="#fees">Fees and billing</a></li></ul></div>
       <div><h2>Urgent help</h2><p>In an emergency call 000.</p><p>healthdirect, after hours: <a href="tel:1800022222">1800 022 222</a></p></div>
     </div>
     <div class="foot-base">
       <p>Sample design by Oceanalt. Alder House Medical is a fictional clinic.</p>
-      <p>Demo only: no real appointment, data or payment is used. Photos are illustrative. <a href="reception/" style="color:#C4D1C2">Staff view (demo)</a></p>
+      <p>Demo only: no real appointment is made. Photos are illustrative.</p>
     </div>
   </div>
 </footer>
@@ -883,106 +976,31 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <script>
 (function(){
 'use strict';
+var A=window.Alder,esc=A.esc;
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-
-/* ---------- data ---------- */
-var CLINIC={name:'Alder House Medical',address:'27 Fenwick Lane, Paddington NSW 2021',phone:'(02) 5550 4120'};
-var GPS=['okafor','lindqvist','tan','mehta','haddad'];
-var PRACS=[
- {id:'okafor',name:'Dr Amara Okafor',short:'Dr Okafor',role:'General practitioner',init:'AO',tone:'t-forest',langs:'English, Igbo',interests:"Women's health, skin checks and long-term conditions",days:{1:[480,960],2:[480,960],4:[480,960],5:[480,960]}},
- {id:'lindqvist',name:'Dr Hugo Lindqvist',short:'Dr Lindqvist',role:'General practitioner',init:'HL',tone:'t-oak',langs:'English, Swedish',interests:"Travel medicine, men's health and sport",days:{1:[600,1080],3:[600,1080],4:[600,1080],6:[540,780]}},
- {id:'tan',name:'Dr Mei Lin Tan',short:'Dr Tan',role:'General practitioner',init:'MT',tone:'t-heather',langs:'English, Mandarin, Cantonese',interests:"Children's health, families and mental health",days:{2:[480,1020],3:[480,1020],5:[480,1020],6:[540,780]}},
- {id:'mehta',name:'Dr Rohan Mehta',short:'Dr Mehta',role:'General practitioner',init:'RM',tone:'t-moss',langs:'English, Hindi, Gujarati',interests:"Skin checks, men's health and travel",days:{1:[540,1080],2:[540,1080],3:[540,1080],5:[540,1080]}},
- {id:'haddad',name:'Dr Nadia Haddad',short:'Dr Haddad',role:'General practitioner',init:'NH',tone:'t-clay',langs:'English, Arabic, French',interests:"Women's health, pregnancy and mental health",days:{2:[510,930],4:[510,930],5:[510,930]}},
- {id:'marchetti',name:'Sofia Marchetti',short:'Sofia',role:'Physiotherapist',init:'SM',tone:'t-sage',langs:'English, Italian',interests:'Back and neck pain, running injuries and recovery after surgery',days:{1:[480,1080],3:[480,1080],4:[480,1080],6:[540,780]}}
-];
-var SERVICES=[
- {id:'gp-standard',name:'Standard GP consultation',dur:15,fee:95,tele:true,group:'gp',desc:'For one straightforward concern, a script review or a follow-up.',pracs:GPS},
- {id:'gp-long',name:'Long GP consultation',dur:30,fee:165,tele:true,group:'gp',desc:'For more than one concern, something new that needs time, or a full check-up.',pracs:GPS},
- {id:'skin',name:'Skin check',dur:30,fee:150,tele:false,group:'gp',desc:'A head-to-toe look at your skin with a dermatoscope, and a plan for anything to watch.',pracs:['okafor','mehta']},
- {id:'women',name:"Women's health",dur:30,fee:165,tele:true,group:'gp',desc:'Cervical screening, contraception, pregnancy planning, menopause and anything else on your mind.',pracs:['okafor','haddad']},
- {id:'men',name:"Men's health",dur:30,fee:165,tele:true,group:'gp',desc:'Heart, prostate and general health checks, with time to ask questions.',pracs:['lindqvist','mehta']},
- {id:'children',name:"Children's health",dur:15,fee:95,tele:true,group:'gp',desc:'For babies, children and teenagers, from immunisations to the odd rash. Under 16s are bulk billed.',pracs:['tan','lindqvist']},
- {id:'travel',name:'Travel and vaccinations',dur:30,fee:150,tele:false,group:'more',desc:'Advice before you go and the vaccines you need. Vaccines are charged separately.',pracs:['lindqvist','mehta']},
- {id:'physio',name:'Physiotherapy',dur:45,fee:135,tele:false,group:'more',desc:'An assessment and treatment plan for back, neck, joint and sports injuries.',pracs:['marchetti']},
- {id:'mhcp',name:'Mental health care plan',dur:45,fee:220,tele:true,group:'more',desc:"A longer visit to talk about how you're going and, if it helps, set up a plan and referral to a psychologist.",pracs:['tan','haddad']}
-];
-var PRAC={},SVC={};PRACS.forEach(function(p){PRAC[p.id]=p});SERVICES.forEach(function(s){SVC[s.id]=s});
-var MAX_DAYS=41, MAX_WEEK=5, HOLD_MIN=10;
-
-/* ---------- dates ---------- */
-var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function pad(n){return (n<10?'0':'')+n}
-function midnight(d){var x=new Date(d);x.setHours(0,0,0,0);return x}
-function today(){return midnight(new Date())}
-function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
-function keyOf(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
-function parseKey(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])}
-function dateAt(k,m){var d=parseKey(k);d.setHours(Math.floor(m/60),m%60,0,0);return d}
-function dayDiff(d){return Math.round((midnight(d)-today())/864e5)}
-function fmtTime(m){var h=Math.floor(m/60),mm=m%60;return (h%12||12)+':'+pad(mm)+' '+(h<12?'am':'pm')}
-function fmtShort(k){var d=parseKey(k);return DN[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MN[d.getMonth()].slice(0,3)}
-function fmtLong(k){var d=parseKey(k);return DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]}
-function fmtRel(k){var n=dayDiff(parseKey(k));return n===0?'Today':n===1?'Tomorrow':fmtLong(k)}
-function money(n){return '$'+n.toFixed(0)}
-function monday(d){var x=midnight(d);var w=x.getDay();x.setDate(x.getDate()-((w+6)%7));return x}
-
-/* ---------- storage ---------- */
-var KEY='alderhouse.appointments.v1', mem=null, storageOk=true;
-function load(){if(mem)return mem;try{var raw=window.localStorage.getItem(KEY);var a=raw?JSON.parse(raw):[];mem=Array.isArray(a)?a:[]}catch(e){storageOk=false;mem=[]}return mem}
-function save(){try{window.localStorage.setItem(KEY,JSON.stringify(mem||[]));storageOk=true}catch(e){storageOk=false}}
-function active(){return load().filter(function(a){return a.status==='booked'})}
-function upcoming(){var now=Date.now();return active().filter(function(a){return dateAt(a.date,a.time).getTime()>now}).sort(function(a,b){return dateAt(a.date,a.time)-dateAt(b.date,b.time)})}
-
-/* ---------- availability (deterministic simulation) ---------- */
-function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
-function blockBusy(pid,k,m){var n=dayDiff(parseKey(k));var pct=n<=1?60:n<=7?46:32;return hash(pid+'|'+k+'|'+m)%100<pct}
-var TAKEN={};
-function isPast(k,m){return dateAt(k,m).getTime()<Date.now()+30*60000}
-function slotsFor(svc,pid,k,excl){
-  var p=PRAC[pid],d=parseKey(k),wd=d.getDay(),hrs=p.days[wd],out=[];
-  if(!hrs||wd===0)return out;
-  var n=dayDiff(d);if(n<0||n>MAX_DAYS)return out;
-  var step=svc.dur===15?15:30;
-  var booked=active().filter(function(a){return a.pid===pid&&a.date===k&&a.ref!==excl});
-  for(var t=hrs[0];t+svc.dur<=hrs[1];t+=step){
-    if(wd!==6&&t<810&&t+svc.dur>750)continue;
-    if(isPast(k,t))continue;
-    var ok=true;for(var b=t;b<t+svc.dur;b+=15){if(blockBusy(pid,k,b)){ok=false;break}}
-    if(!ok)continue;
-    if(booked.some(function(a){return t<a.time+SVC[a.serviceId].dur&&a.time<t+svc.dur}))continue;
-    if(TAKEN[pid+'|'+k+'|'+t])continue;
-    out.push(t);
-  }
-  return out;
-}
-function daySlots(svc,sel,k,excl){
-  if(sel!=='any')return slotsFor(svc,sel,k,excl).map(function(t){return {t:t,pid:sel}});
-  var ps=svc.pracs.slice(),r=hash(k)%ps.length;ps=ps.slice(r).concat(ps.slice(0,r));
-  var map={};ps.forEach(function(pid){slotsFor(svc,pid,k,excl).forEach(function(t){if(!(t in map))map[t]=pid})});
-  return Object.keys(map).map(Number).sort(function(a,b){return a-b}).map(function(t){return {t:t,pid:map[t]}});
-}
-function nextAvail(svc,sel,excl){for(var i=0;i<=MAX_DAYS;i++){var k=keyOf(addDays(today(),i));var s=daySlots(svc,sel,k,excl);if(s.length)return {date:k,t:s[0].t,pid:s[0].pid}}return null}
+var SERVICES=A.SERVICES,PRACS=A.PRACS,SVC=A.SVC,PRAC=A.PRAC,DN=A.DN,MN=A.MN,pad=A.pad;
+var fmtTime=A.fmtTime,fmtLong=A.fmtLong,fmtShort=A.fmtShort,fmtRel=A.fmtRel,money=A.money,keyOf=A.keyOf,parseKey=A.parseKey,addDays=A.addDays,today=A.today,dateAt=A.dateAt,dayDiff=A.dayDiff,findRef=A.findRef;
+var MAX_WEEK=A.MAX_WEEK,MAX_DAYS=A.MAX_DAYS,HOLD_MIN=A.HOLD_MIN;
+function mine(){return A.appts().filter(A.mine)}
+function upcoming(){var now=A.now();return mine().filter(function(a){return a.status==='booked'&&A.startOf(a)>now}).sort(function(a,b){return A.startOf(a)-A.startOf(b)})}
 
 /* ---------- state ---------- */
-var state={step:1,maxStep:1,mode:'book',serviceId:null,modality:'in-person',pid:'any',date:null,time:null,slotPid:null,hold:0,week:0,day:null,reschedRef:null,notice:'',lastBooked:null};
+var state={step:1,maxStep:1,mode:'book',serviceId:null,modality:'in-person',pid:'any',date:null,time:null,slotPid:null,hold:0,week:0,day:null,reschedRef:null,notice:'',lastBooked:null,forKey:'self'};
 function svc(){return SVC[state.serviceId]}
 function clearSlot(){state.date=null;state.time=null;state.slotPid=null;state.hold=0}
 
-/* ---------- services section, fees, team ---------- */
+/* ---------- static sections ---------- */
 function svcRow(s){
   return '<li class="svc"><span class="svc-name">'+esc(s.name)+'</span><span class="svc-fee">'+money(s.fee)+'</span><p class="svc-desc">'+esc(s.desc)+'</p><p class="svc-meta"><span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>'+s.dur+' min</span><span><svg class="ico" aria-hidden="true"><use href="#'+(s.tele?'i-video':'i-pin')+'"/></svg>'+(s.tele?'In person or video':'In person only')+'</span><button class="linkbtn" type="button" data-book-svc="'+s.id+'">Book<span class="vh"> '+esc(s.name)+'</span></button></p></li>';
 }
 $('#svc-groups').innerHTML='<div class="svc-group"><h3>General practice</h3><ul class="svc-list">'+SERVICES.filter(function(s){return s.group==='gp'}).map(svcRow).join('')+'</ul></div><div class="svc-group"><h3>Travel, physio and mental health</h3><ul class="svc-list">'+SERVICES.filter(function(s){return s.group==='more'}).map(svcRow).join('')+'</ul></div>';
 $('#fee-rows').innerHTML=SERVICES.map(function(s){return '<tr><th scope="row">'+esc(s.name)+'</th><td>'+s.dur+' min</td><td>'+money(s.fee)+'</td></tr>'}).join('');
-function daysText(p){var ks=Object.keys(p.days).map(Number).sort();return ks.map(function(d){return DN[d].slice(0,3)}).join(', ')}
+function daysText(p){return Object.keys(p.days).map(Number).sort().map(function(d){return DN[d].slice(0,3)}).join(', ')}
 $('#team').innerHTML=PRACS.map(function(p){
   return '<li class="person"><span class="mono '+p.tone+'" aria-hidden="true">'+p.init+'</span><h3>'+esc(p.name)+'</h3><p class="p-role">'+esc(p.role)+'</p><dl class="p-detail"><div><dt>Interests</dt><dd>'+esc(p.interests)+'</dd></div><div><dt>Languages</dt><dd>'+esc(p.langs)+'</dd></div><div><dt>Days</dt><dd>'+daysText(p)+'</dd></div></dl><button class="linkbtn" type="button" data-book-prac="'+p.id+'">Book with '+esc(p.short)+'</button></li>';
 }).join('');
-(function(){var d=new Date().getDay();var row=$('#hours [data-d="'+d+'"]');if(row)row.classList.add('today')})();
+(function(){var row=$('#hours [data-d="'+new Date().getDay()+'"]');if(row)row.classList.add('today')})();
 
 /* ---------- tabs ---------- */
 function showTab(which,focus){
@@ -994,17 +1012,17 @@ function showTab(which,focus){
 }
 $('#tab-book').addEventListener('click',function(){showTab('book')});
 $('#tab-manage').addEventListener('click',function(){showTab('manage')});
-$('.tabs').addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='Home'||e.key==='End'){e.preventDefault();showTab($('#tab-book').getAttribute('aria-selected')==='true'?'manage':'book',true)}});
+$('.tabs').addEventListener('keydown',function(e){if(['ArrowRight','ArrowLeft','Home','End'].indexOf(e.key)>=0){e.preventDefault();showTab($('#tab-book').getAttribute('aria-selected')==='true'?'manage':'book',true)}});
+function showSite(){if(/^#account/.test(location.hash)){history.pushState(null,'','#book')}$('#app').hidden=true;$('#site').hidden=false}
+function scrollToBook(){showSite();$('#book').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 
-function scrollToBook(){var el=$('#book');el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-
-/* ---------- progress ---------- */
+/* ---------- progress + summary ---------- */
 var LABELS=['Service','Practitioner','Time','Your details','Review','Done'];
 function renderProgress(){
   var resched=state.mode==='reschedule';
   $('#progress').hidden=resched;$('#p-count').hidden=resched;
   $('#progress').innerHTML=LABELS.map(function(l,i){
-    var n=i+1,cur=n===state.step,done=n<state.step||(state.step===6);
+    var n=i+1,cur=n===state.step,done=n<state.step||state.step===6;
     var canJump=!cur&&state.step!==6&&n<=state.maxStep&&n<6;
     var inner='<span class="p-dot" aria-hidden="true">'+(done&&!cur?'<svg class="ico" style="width:14px;height:14px;stroke-width:2.2"><use href="#i-check"/></svg>':n)+'</span><span class="p-lbl">'+l+'</span>';
     var sr='<span class="vh">'+(cur?' (current step)':done?' (done)':'')+'</span>';
@@ -1014,12 +1032,9 @@ function renderProgress(){
   var b=$('#resched-banner');
   if(resched){var a=findRef(state.reschedRef);b.hidden=false;b.innerHTML='<p>Moving booking <strong>'+esc(a.ref)+'</strong>, '+esc(SVC[a.serviceId].name)+' with '+esc(PRAC[a.pid].name)+'. Currently '+esc(fmtLong(a.date))+' at '+fmtTime(a.time)+'.</p>'}else b.hidden=true;
 }
-
-/* ---------- summary aside ---------- */
 function renderSummary(){
   var s=svc(),rows=[];
-  if(s){rows.push(['Service',s.name+', '+s.dur+' min']);rows.push(['How',state.modality==='telehealth'?'Telehealth video':'In person']);}
-  if(s)rows.push(['With',state.slotPid?PRAC[state.slotPid].name:(state.pid==='any'?'First available':PRAC[state.pid].name)]);
+  if(s){rows.push(['Service',s.name+', '+s.dur+' min']);rows.push(['How',state.modality==='telehealth'?'Telehealth video':'In person']);rows.push(['With',state.slotPid?PRAC[state.slotPid].name:(state.pid==='any'?'First available':PRAC[state.pid].name)])}
   if(state.date)rows.push(['When',fmtLong(state.date)+', '+fmtTime(state.time)]);
   if(s)rows.push(['Private fee',money(s.fee)]);
   $('#sum').innerHTML=rows.length?'<dl>'+rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+'</dl>':'<p class="sum-empty">Choose a service to start. Your choices will show here.</p>';
@@ -1042,7 +1057,7 @@ $('#svc-options').addEventListener('change',function(e){
   if(e.target.name!=='svc')return;
   state.serviceId=e.target.value;var s=svc();
   if(state.pid!=='any'&&s.pracs.indexOf(state.pid)<0)state.pid='any';
-  clearSlot();state.maxStep=Math.min(state.maxStep,2);
+  clearSlot();state.day=null;state.maxStep=Math.min(state.maxStep,2);
   $('#s1-err').hidden=true;updateModality();renderSummary();renderProgress();
 });
 $('#modality').addEventListener('change',function(e){if(e.target.name==='modality'){state.modality=e.target.value;renderSummary()}});
@@ -1052,8 +1067,8 @@ function renderStep2(){
   var s=svc();
   $('#s2-intro').textContent=s.name+' is offered by '+(s.pracs.length===1?PRAC[s.pracs[0]].name+'.':s.pracs.length+' of our practitioners. Pick someone, or take the first time that suits.');
   var opts=[];
-  if(s.pracs.length>1){var na=nextAvail(s,'any');opts.push('<label class="opt"><input type="radio" name="prac" value="any"'+(state.pid==='any'?' checked':'')+'><span class="mono t-sage" aria-hidden="true" style="font-size:.85rem">Any</span><span class="opt-body"><span class="opt-title">First available</span><span class="opt-meta">The earliest time with any of them</span>'+(na?'<span class="opt-next">Next: '+esc(fmtRel(na.date))+', '+fmtTime(na.t)+'</span>':'')+'</span></label>')}
-  s.pracs.forEach(function(pid){var p=PRAC[pid],na=nextAvail(s,pid);
+  if(s.pracs.length>1){var na=A.nextAvail(s,'any');opts.push('<label class="opt"><input type="radio" name="prac" value="any"'+(state.pid==='any'?' checked':'')+'><span class="mono t-sage" aria-hidden="true" style="font-size:.85rem">Any</span><span class="opt-body"><span class="opt-title">First available</span><span class="opt-meta">The earliest time with any of them</span>'+(na?'<span class="opt-next">Next: '+esc(fmtRel(na.date))+', '+fmtTime(na.t)+'</span>':'')+'</span></label>')}
+  s.pracs.forEach(function(pid){var p=PRAC[pid],na=A.nextAvail(s,pid);
     opts.push('<label class="opt"><input type="radio" name="prac" value="'+pid+'"'+(state.pid===pid?' checked':'')+'><span class="mono '+p.tone+'" aria-hidden="true">'+p.init+'</span><span class="opt-body"><span class="opt-title">'+esc(p.name)+'</span><span class="opt-meta"><span>'+esc(p.role)+'</span><span>Speaks '+esc(p.langs)+'</span></span><span class="opt-next">'+(na?'Next: '+esc(fmtRel(na.date))+', '+fmtTime(na.t):'No times in the next six weeks')+'</span></span></label>')});
   $('#prac-options').innerHTML=opts.join('');
 }
@@ -1063,12 +1078,12 @@ $('#prac-options').addEventListener('change',function(e){if(e.target.name!=='pra
 function exclRef(){return state.mode==='reschedule'?state.reschedRef:null}
 function placeWeek(){
   var s=svc(),target=state.date;
-  if(!target){var na=nextAvail(s,state.pid,exclRef());target=na?na.date:keyOf(today())}
-  var w=Math.round((monday(parseKey(target))-monday(today()))/(7*864e5));
+  if(!target){var na=A.nextAvail(s,state.pid,exclRef());target=na?na.date:keyOf(today())}
+  var w=Math.round((A.monday(parseKey(target))-A.monday(today()))/(7*864e5));
   state.week=Math.max(0,Math.min(MAX_WEEK,w));state.day=target;
 }
 function renderStep3(restore){
-  var s=svc(),ex=exclRef(),ws=addDays(monday(today()),state.week*7),we=addDays(ws,6);
+  var s=svc(),ex=exclRef(),ws=addDays(A.monday(today()),state.week*7),we=addDays(ws,6);
   var who=state.pid==='any'?'the first available practitioner':PRAC[state.pid].name;
   $('#s3-intro').textContent=s.name+' ('+s.dur+' min) with '+who+(state.modality==='telehealth'?', by video.':', in person.');
   $('#s3-notice').innerHTML=state.notice?'<p>'+esc(state.notice)+'</p>':'';
@@ -1076,31 +1091,57 @@ function renderStep3(restore){
   $('#wk-prev').disabled=state.week<=0;$('#wk-next').disabled=state.week>=MAX_WEEK;
   var days=[];
   for(var i=0;i<7;i++){var d=addDays(ws,i),k=keyOf(d),n=dayDiff(d),st,sl=[];
-    if(n<0)st='past';else if(d.getDay()===0)st='closed';else if(n>MAX_DAYS)st='later';else{sl=daySlots(s,state.pid,k,ex);st=sl.length?'open':'full'}
+    var works=(state.pid==='any'?s.pracs:[state.pid]).some(function(pid){return PRAC[pid].days[d.getDay()]});
+    if(n<0)st='past';else if(d.getDay()===0)st='closed';else if(n>MAX_DAYS)st='later';else if(!works)st='away';else{sl=A.daySlots(s,state.pid,k,ex);st=sl.length?'open':'full'}
     days.push({d:d,k:k,st:st,sl:sl});}
-  var sel=days.filter(function(x){return x.k===state.day&&x.st==='open'})[0];
+  var sel=days.filter(function(x){return x.k===state.day&&(x.st==='open'||x.st==='full')})[0];
   if(!sel){sel=days.filter(function(x){return x.st==='open'})[0];state.day=sel?sel.k:null}
-  var lbl={past:'Past',closed:'Closed',later:'Not yet',full:'Full'};
+  var lbl={past:'Past',closed:'Closed',later:'Not yet',full:'Full',away:'Away'};
   $('#days').innerHTML=days.map(function(x){
     var stTxt=x.st==='open'?x.sl.length+' free':lbl[x.st];
-    var aria=DN[x.d.getDay()]+' '+x.d.getDate()+' '+MN[x.d.getMonth()]+', '+(x.st==='open'?x.sl.length+' times available':x.st==='closed'?'closed':x.st==='past'?'past':x.st==='later'?'not open for booking yet':'fully booked');
-    return '<button type="button" class="day '+x.st+'" data-day="'+x.k+'" aria-pressed="'+(x.k===state.day)+'" aria-label="'+aria+'"'+(x.st!=='open'?' disabled':'')+'><span class="d-name" aria-hidden="true">'+DN[x.d.getDay()].slice(0,3)+'</span><span class="d-num" aria-hidden="true">'+x.d.getDate()+'</span><span class="d-st" aria-hidden="true">'+stTxt+'</span></button>';
+    var aria=DN[x.d.getDay()]+' '+x.d.getDate()+' '+MN[x.d.getMonth()]+', '+({open:x.sl.length+' times available',closed:'closed',past:'past',later:'not open for booking yet',full:'fully booked, waitlist open',away:'not working this day'})[x.st];
+    var enabled=x.st==='open'||x.st==='full';
+    return '<button type="button" class="day '+x.st+'" data-day="'+x.k+'" aria-pressed="'+(x.k===state.day)+'" aria-label="'+aria+'"'+(enabled?'':' disabled')+'><span class="d-name" aria-hidden="true">'+DN[x.d.getDay()].slice(0,3)+'</span><span class="d-num" aria-hidden="true">'+x.d.getDate()+'</span><span class="d-st" aria-hidden="true">'+stTxt+'</span></button>';
   }).join('');
   var area=$('#slot-area');
   if(!sel){area.innerHTML='<p class="empty">No times left this week. Try the next week'+(state.week<MAX_WEEK?'':' or call reception')+'.</p>'}
+  else if(sel.st==='full'){area.innerHTML=waitlistHTML(sel.k)}
   else{
-    var cur=state.mode==='reschedule'?findRef(state.reschedRef):null;
-    var showWho=state.pid==='any';
-    function btn(x){var isCur=cur&&cur.date===sel.k&&cur.time===x.t&&cur.pid===x.pid;var pressed=state.date===sel.k&&state.time===x.t&&state.slotPid===x.pid;
-      return '<button type="button" class="slot" data-t="'+x.t+'" data-pid="'+x.pid+'" aria-pressed="'+pressed+'"'+(isCur?' disabled':'')+'>'+fmtTime(x.t)+(isCur?'<small>Your current time</small>':showWho?'<small>'+esc(PRAC[x.pid].short)+'</small>':'')+(showWho?'<span class="vh"> with '+esc(PRAC[x.pid].name)+'</span>':'')+'</button>'}
-    var am=sel.sl.filter(function(x){return x.t<720}),pm=sel.sl.filter(function(x){return x.t>=720});
-    var h='';
+    var cur=state.mode==='reschedule'?findRef(state.reschedRef):null,showWho=state.pid==='any';
+    var btn=function(x){var isCur=cur&&cur.date===sel.k&&cur.time===x.t&&cur.pid===x.pid;var pressed=state.date===sel.k&&state.time===x.t&&state.slotPid===x.pid;
+      return '<button type="button" class="slot" data-t="'+x.t+'" data-pid="'+x.pid+'" aria-pressed="'+pressed+'"'+(isCur?' disabled':'')+'>'+fmtTime(x.t)+(isCur?'<small>Your current time</small>':showWho?'<small>'+esc(PRAC[x.pid].short)+'</small>':'')+(showWho?'<span class="vh"> with '+esc(PRAC[x.pid].name)+'</span>':'')+'</button>'};
+    var am=sel.sl.filter(function(x){return x.t<720}),pm=sel.sl.filter(function(x){return x.t>=720}),h='';
     if(am.length)h+='<div class="slot-group" role="group" aria-label="Morning, '+esc(fmtLong(sel.k))+'"><h4 aria-hidden="true">Morning</h4><div class="slots">'+am.map(btn).join('')+'</div></div>';
     if(pm.length)h+='<div class="slot-group" role="group" aria-label="Afternoon, '+esc(fmtLong(sel.k))+'"><h4 aria-hidden="true">Afternoon</h4><div class="slots">'+pm.map(btn).join('')+'</div></div>';
     area.innerHTML=h;
   }
   renderSlotSummary();
   if(restore){var el=$(restore);if(el&&!el.disabled)el.focus()}
+}
+function waitlistHTML(k){
+  var who=state.pid==='any'?'any of our practitioners':PRAC[state.pid].name;
+  var already=A.waitlist().filter(function(e){return e.date===k&&e.serviceId===state.serviceId&&e.pid===state.pid&&!e.offer&&A.myMobiles().indexOf(e.mobile)>=0})[0];
+  if(already)return '<div class="wait-box"><h4>You\'re on the waitlist</h4><p>We\'ll show an offer at the top of this page and in your account if a time with '+esc(who)+' comes up on '+esc(fmtLong(k))+'.</p></div>';
+  var acc=A.session()&&A.account(A.session().mobile);
+  return '<div class="wait-box"><h4>'+esc(fmtLong(k))+' is fully booked</h4><p>Join the waitlist and we\'ll offer you a time with '+esc(who)+' if one frees up. You can still book another day.</p>'+
+    (acc?'<p>We\'ll use '+esc(acc.first+' '+acc.last)+', '+esc(A.prettyMobile(acc.mobile))+'.</p>':
+    '<div class="form-grid two"><div class="field"><label for="w-name">Your name</label><input id="w-name" type="text" autocomplete="name" aria-describedby="w-name-err"><p class="err" id="w-name-err" hidden></p></div><div class="field"><label for="w-mobile">Mobile number</label><input id="w-mobile" type="tel" autocomplete="tel" aria-describedby="w-mobile-err"><p class="err" id="w-mobile-err" hidden></p></div></div>')+
+    '<button class="btn" type="button" id="w-join" data-k="'+k+'" style="margin-top:14px">Join the waitlist</button></div>';
+}
+function joinWait(k){
+  var acc=A.session()&&A.account(A.session().mobile),first,last,mobile;
+  if(acc){first=acc.first;last=acc.last;mobile=acc.mobile}
+  else{
+    clearErr(['w-name','w-mobile']);var nm=$('#w-name').value.trim(),mb=$('#w-mobile').value.trim(),bad=false;
+    if(!nm){setErr('w-name','Enter your name');bad=true}
+    if(!A.validMobile(mb)){setErr('w-mobile','Enter an Australian mobile number, like 0412 345 678');bad=true}
+    if(bad){$('#slot-area [aria-invalid="true"]').focus();return}
+    var parts=nm.split(/\s+/);first=parts[0];last=parts.slice(1).join(' ')||'';mobile=A.normMobile(mb);
+  }
+  var e={id:A.uid('W'),serviceId:state.serviceId,pid:state.pid,date:k,first:first,last:last,mobile:mobile,status:'waiting',created:Date.now()};
+  A.addWait(e);A.rememberMobile(mobile);
+  A.log(first+' '+last+' joined the waitlist for '+fmtShort(k)+' ('+SVC[e.serviceId].name+')','wait');
+  renderStep3('#days [data-day="'+k+'"]');
 }
 function renderSlotSummary(){
   var el=$('#slot-summary');
@@ -1111,152 +1152,161 @@ function renderSlotSummary(){
 $('#wk-prev').addEventListener('click',function(){if(state.week>0){state.week--;state.day=null;renderStep3(state.week>0?'#wk-prev':'#wk-next')}});
 $('#wk-next').addEventListener('click',function(){if(state.week<MAX_WEEK){state.week++;state.day=null;renderStep3(state.week<MAX_WEEK?'#wk-next':'#wk-prev')}});
 $('#days').addEventListener('click',function(e){var b=e.target.closest('[data-day]');if(!b||b.disabled)return;state.day=b.getAttribute('data-day');renderStep3('[data-day="'+state.day+'"]')});
-$('#slot-area').addEventListener('click',function(e){var b=e.target.closest('.slot');if(!b||b.disabled)return;
-  state.date=state.day;state.time=+b.getAttribute('data-t');state.slotPid=b.getAttribute('data-pid');state.hold=Date.now()+HOLD_MIN*60000;state.notice='';
+$('#slot-area').addEventListener('click',function(e){
+  var w=e.target.closest('#w-join');if(w){joinWait(w.getAttribute('data-k'));return}
+  var b=e.target.closest('.slot');if(!b||b.disabled)return;
+  state.date=state.day;state.time=+b.getAttribute('data-t');state.slotPid=b.getAttribute('data-pid');state.hold=A.now()+HOLD_MIN*60000;state.notice='';
   $('#s3-err').hidden=true;renderStep3('.slot[data-t="'+state.time+'"][data-pid="'+state.slotPid+'"]');renderSummary()});
 
+/* ---------- errors ---------- */
+function setErr(id,msg,inputs){
+  var e=$('#'+id+'-err');if(!e)return;e.innerHTML='<svg class="ico" style="width:18px;height:18px;margin-top:2px" aria-hidden="true"><use href="#i-alert"/></svg><span>'+esc(msg)+'</span>';e.hidden=false;
+  (inputs||[id]).forEach(function(x){var el=$('#'+x);if(el)el.setAttribute('aria-invalid','true')});
+}
+function clearErr(ids){ids.forEach(function(id){var e=$('#'+id+'-err');if(e)e.hidden=true;var inp=id==='f-dob'?['f-dob-d','f-dob-m','f-dob-y']:[id];inp.forEach(function(x){var el=$('#'+x);if(el)el.removeAttribute('aria-invalid')})})}
+function summaryBox(box,errs){
+  box.innerHTML='<h4>'+(errs.length===1?'There is 1 thing to fix':'There are '+errs.length+' things to fix')+'</h4><ul>'+errs.map(function(e){return '<li><a href="#'+(e[2]||e[0])+'" data-focus="'+(e[2]||e[0])+'">'+esc(e[1])+'</a></li>'}).join('')+'</ul>';
+  box.hidden=false;box.focus();
+}
+document.addEventListener('click',function(e){var a=e.target.closest('.err-summary [data-focus]');if(!a)return;e.preventDefault();var el=$('#'+a.getAttribute('data-focus'));if(el){el.focus();el.scrollIntoView({block:'center'})}});
+
 /* ---------- step 4: details ---------- */
-function normMobile(v){var d=String(v||'').replace(/[\s\-().]/g,'');if(/^\+61/.test(d))d='0'+d.slice(3);else if(/^61\d{9}$/.test(d))d='0'+d.slice(2);return d}
-function prettyMobile(d){return d.slice(0,4)+' '+d.slice(4,7)+' '+d.slice(7)}
 function isNew(){return $('input[name=ptype]:checked').value==='new'}
 function syncPtype(){$('#new-only').hidden=!isNew()}
 $$('input[name=ptype]').forEach(function(i){i.addEventListener('change',function(){syncPtype();clearErr(['f-street','f-suburb','f-postcode','f-medicare'])})});
 $('#f-reason').addEventListener('input',function(){var left=200-this.value.length;$('#f-reason-count').textContent=left+' character'+(left===1?'':'s')+' left'});
-function setErr(id,msg,inputs){
-  var e=$('#'+id+'-err');e.innerHTML='<svg class="ico" style="width:18px;height:18px;margin-top:2px" aria-hidden="true"><use href="#i-alert"/></svg><span>'+esc(msg)+'</span>';e.hidden=false;
-  (inputs||[id]).forEach(function(x){$('#'+x).setAttribute('aria-invalid','true')});
+function setDob(s){var m=String(s||'').split('/');$('#f-dob-d').value=m[0]||'';$('#f-dob-m').value=m[1]||'';$('#f-dob-y').value=m[2]||''}
+function people(acc){if(!acc)return [];return [{key:'self',first:acc.first,last:acc.last,dob:acc.dob,label:'Me'}].concat((acc.family||[]).map(function(f){return {key:f.id,first:f.first,last:f.last,dob:f.dob,label:f.relation}}))}
+function renderFor(){
+  var ses=A.session(),acc=ses&&A.account(ses.mobile),wrap=$('#for-wrap');
+  if(!acc){wrap.hidden=true;return}
+  wrap.hidden=false;
+  var ps=people(acc);
+  if(!ps.some(function(p){return p.key===state.forKey})&&state.forKey!=='other')state.forKey='self';
+  $('#for-opts').innerHTML=ps.map(function(p){return '<label class="opt"><input type="radio" name="forwho" value="'+esc(p.key)+'"'+(state.forKey===p.key?' checked':'')+'><span class="opt-body"><span class="opt-title">'+esc((p.first||'')+' '+(p.last||''))+'</span><span class="opt-meta">'+esc(p.label)+'</span></span></label>'}).join('')+
+    '<label class="opt"><input type="radio" name="forwho" value="other"'+(state.forKey==='other'?' checked':'')+'><span class="opt-body"><span class="opt-title">Someone else</span><span class="opt-meta">Type their details below</span></span></label>';
 }
-function clearErr(ids){ids.forEach(function(id){var e=$('#'+id+'-err');if(e)e.hidden=true;var inp=id==='f-dob'?['f-dob-d','f-dob-m','f-dob-y']:[id];inp.forEach(function(x){var el=$('#'+x);if(el)el.removeAttribute('aria-invalid')})})}
+function fillFor(key){
+  var ses=A.session(),acc=ses&&A.account(ses.mobile);if(!acc)return;
+  state.forKey=key;
+  var p=people(acc).filter(function(x){return x.key===key})[0];
+  if(p){$('#f-first').value=p.first||'';$('#f-last').value=p.last||'';setDob(p.dob)}else{$('#f-first').value='';$('#f-last').value='';setDob('')}
+  $('#f-mobile').value=A.prettyMobile(acc.mobile);$('#f-email').value=acc.email||'';
+  var been=A.appts().some(function(a){return a.accountMobile===acc.mobile&&a.first===(p&&p.first)&&a.status!=='cancelled'});
+  $$('input[name=ptype]').forEach(function(i){i.checked=i.value===(been?'returning':'new')});syncPtype();
+  clearErr(ALL);$('#s4-err').hidden=true;
+}
+$('#for-opts').addEventListener('change',function(e){if(e.target.name==='forwho')fillFor(e.target.value)});
 function checkDetails(){
   var errs=[],v=function(id){return $('#'+id).value.trim()};
-  if(!v('f-first'))errs.push(['f-first','Enter your first name']);
-  if(!v('f-last'))errs.push(['f-last','Enter your last name']);
+  if(!v('f-first'))errs.push(['f-first','Enter the patient\'s first name']);
+  if(!v('f-last'))errs.push(['f-last','Enter the patient\'s last name']);
   var dd=v('f-dob-d'),mm=v('f-dob-m'),yy=v('f-dob-y');
-  if(!dd&&!mm&&!yy)errs.push(['f-dob','Enter your date of birth','f-dob-d']);
-  else if(!/^\d{1,2}$/.test(dd)||!/^\d{1,2}$/.test(mm)||!/^\d{4}$/.test(yy))errs.push(['f-dob','Date of birth must be a real date, like 27 3 1985','f-dob-d']);
-  else{var dt=new Date(+yy,+mm-1,+dd);if(dt.getFullYear()!==+yy||dt.getMonth()!==+mm-1||dt.getDate()!==+dd)errs.push(['f-dob','Date of birth must be a real date, like 27 3 1985','f-dob-d']);else if(dt>new Date())errs.push(['f-dob','Date of birth must be in the past','f-dob-d']);else if(+yy<new Date().getFullYear()-120)errs.push(['f-dob','Check the year of birth','f-dob-y'])}
+  if(!dd&&!mm&&!yy)errs.push(['f-dob','Enter the date of birth','f-dob-d']);
+  else{var dt=A.parseDob(dd+'/'+mm+'/'+yy);if(!dt||!/^\d{4}$/.test(yy))errs.push(['f-dob','Date of birth must be a real date, like 27 3 1985','f-dob-d']);else if(dt>new Date())errs.push(['f-dob','Date of birth must be in the past','f-dob-d']);else if(+yy<new Date().getFullYear()-120)errs.push(['f-dob','Check the year of birth','f-dob-y'])}
   var mob=v('f-mobile');
-  if(!mob)errs.push(['f-mobile','Enter your mobile number']);else if(!/^04\d{8}$/.test(normMobile(mob)))errs.push(['f-mobile','Enter an Australian mobile number, like 0412 345 678']);
+  if(!mob)errs.push(['f-mobile','Enter your mobile number']);else if(!A.validMobile(mob))errs.push(['f-mobile','Enter an Australian mobile number, like 0412 345 678']);
   var em=v('f-email');
-  if(!em)errs.push(['f-email','Enter your email address']);else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))errs.push(['f-email','Enter an email address like name@example.com']);
+  if(!em)errs.push(['f-email','Enter your email address']);else if(!A.validEmail(em))errs.push(['f-email','Enter an email address like name@example.com']);
   if(isNew()){
-    if(!v('f-street'))errs.push(['f-street','Enter your street address']);
-    if(!v('f-suburb'))errs.push(['f-suburb','Enter your suburb']);
-    var pc=v('f-postcode');if(!pc)errs.push(['f-postcode','Enter your postcode']);else if(!/^\d{4}$/.test(pc))errs.push(['f-postcode','Postcode must be 4 digits']);
+    if(!v('f-street'))errs.push(['f-street','Enter the street address']);
+    if(!v('f-suburb'))errs.push(['f-suburb','Enter the suburb']);
+    var pc=v('f-postcode');if(!pc)errs.push(['f-postcode','Enter the postcode']);else if(!/^\d{4}$/.test(pc))errs.push(['f-postcode','Postcode must be 4 digits']);
     var mc=v('f-medicare').replace(/[\s-]/g,'');if(mc&&!/^\d{10}$/.test(mc))errs.push(['f-medicare','Medicare number must be 10 digits. Leave it blank if you don\'t have it handy']);
   }
   return errs;
 }
 var ALL=['f-first','f-last','f-dob','f-mobile','f-email','f-street','f-suburb','f-postcode','f-medicare'];
 function showDetailErrors(errs){
-  clearErr(ALL);
-  var box=$('#s4-err');
+  clearErr(ALL);var box=$('#s4-err');
   if(!errs.length){box.hidden=true;return true}
   errs.forEach(function(e){setErr(e[0],e[1],e[0]==='f-dob'?['f-dob-d','f-dob-m','f-dob-y']:null)});
-  box.innerHTML='<h4>'+(errs.length===1?'There is 1 thing to fix':'There are '+errs.length+' things to fix')+'</h4><ul>'+errs.map(function(e){return '<li><a href="#'+(e[2]||e[0])+'" data-focus="'+(e[2]||e[0])+'">'+esc(e[1])+'</a></li>'}).join('')+'</ul>';
-  box.hidden=false;box.focus();
-  return false;
+  summaryBox(box,errs);return false;
 }
-$('#s4-err').addEventListener('click',function(e){var a=e.target.closest('[data-focus]');if(!a)return;e.preventDefault();var el=$('#'+a.getAttribute('data-focus'));el.focus();el.scrollIntoView({block:'center'})});
-// re-check a field once it has an error, as the person fixes it
 $('#details').addEventListener('input',function(e){
   var id=e.target.id.indexOf('f-dob')===0?'f-dob':e.target.id;var er=$('#'+id+'-err');if(!er||er.hidden)return;
-  var still=checkDetails().filter(function(x){return x[0]===id})[0];
-  if(!still)clearErr([id]);
+  if(!checkDetails().filter(function(x){return x[0]===id})[0])clearErr([id]);
 });
 $('#details').addEventListener('submit',function(e){e.preventDefault();next(4)});
+function patient(){var v=function(id){return $('#'+id).value.trim()};return {type:isNew()?'new':'returning',first:v('f-first'),last:v('f-last'),dob:pad(+v('f-dob-d'))+'/'+pad(+v('f-dob-m'))+'/'+v('f-dob-y'),mobile:A.normMobile(v('f-mobile')),email:v('f-email'),street:v('f-street'),suburb:v('f-suburb'),postcode:v('f-postcode'),hasMedicare:!!v('f-medicare'),reason:v('f-reason'),sms:$('#f-sms').checked,concession:$('#f-concession').checked}}
 
-/* ---------- step 5: review ---------- */
-function patient(){var v=function(id){return $('#'+id).value.trim()};return {type:isNew()?'new':'returning',first:v('f-first'),last:v('f-last'),dob:pad(+v('f-dob-d'))+'/'+pad(+v('f-dob-m'))+'/'+v('f-dob-y'),mobile:normMobile(v('f-mobile')),email:v('f-email'),street:v('f-street'),suburb:v('f-suburb'),postcode:v('f-postcode'),hasMedicare:!!v('f-medicare'),reason:v('f-reason'),sms:$('#f-sms').checked}}
-function billingNote(s){return s.id==='physio'?'Physio is billed privately. Private health extras can be claimed on the spot.':'Medicare rebates apply to eligible services. Children under 16 and concession card holders are bulk billed.'}
+/* ---------- step 5 ---------- */
 function renderStep5(){
-  var s=svc(),p=PRAC[state.slotPid],resched=state.mode==='reschedule';
-  var rows=[];
+  var s=svc(),p=PRAC[state.slotPid],resched=state.mode==='reschedule',rows=[];
   if(resched){var a=findRef(state.reschedRef);
     rows.push(['Current time',fmtLong(a.date)+' at '+fmtTime(a.time),0]);
     rows.push(['New time',fmtLong(state.date)+' at '+fmtTime(state.time),3]);
     rows.push(['Appointment',s.name+' with '+p.name+(a.modality==='telehealth'?', by video':', in person'),0]);
-    $('#s5-intro').textContent='Check the new time, then confirm the move.';
-    $('#confirm-btn').textContent='Move appointment';
+    $('#s5-intro').textContent='Check the new time, then confirm the move.';$('#confirm-btn').textContent='Move appointment';
+    $('#fee-note').textContent='';
   }else{
-    var pt=patient();
+    var pt=patient(),bulk=A.isBulk(s.id,pt.dob,pt.concession);
     rows.push(['Service',s.name+', '+s.dur+' min, '+(state.modality==='telehealth'?'telehealth video call':'in person'),1]);
     rows.push(['Practitioner',p.name+(state.pid==='any'?' (first available)':''),2]);
     rows.push(['Date and time',fmtLong(state.date)+' at '+fmtTime(state.time),3]);
-    var det=pt.first+' '+pt.last+', born '+pt.dob+'\n'+prettyMobile(pt.mobile)+', '+pt.email;
-    if(pt.type==='new')det+='\n'+pt.street+', '+pt.suburb+' '+pt.postcode+(pt.hasMedicare?'\nMedicare number given (not stored)':'');
+    var det=pt.first+' '+pt.last+', born '+pt.dob+'\n'+A.prettyMobile(pt.mobile)+', '+pt.email;
+    if(pt.type==='new')det+='\n'+pt.street+', '+pt.suburb+' '+pt.postcode+(pt.hasMedicare?'\nMedicare number checked (not stored)':'');
     det+='\n'+(pt.type==='new'?'New patient':'Returning patient')+(pt.sms?', SMS reminder on':', no SMS reminder');
     if(pt.reason)det+='\nReason: '+pt.reason;
-    rows.push(['Your details',det,4]);
-    $('#s5-intro').textContent='Have a quick look. You can change anything before you confirm.';
-    $('#confirm-btn').textContent='Confirm appointment';
+    rows.push(['Patient details',det,4]);
+    $('#s5-intro').textContent='Have a quick look. You can change anything before you confirm.';$('#confirm-btn').textContent='Confirm appointment';
+    $('#fee-note').textContent=bulk?'Bulk billed: nothing to pay for this appointment.':'Private fee '+money(s.fee)+', paid on the day. '+A.billingNote(s);
   }
   $('#review').innerHTML=rows.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1]).replace(/\n/g,'<br>')+'</dd>'+(r[2]?'<button class="linkbtn" type="button" data-goto="'+r[2]+'">Edit<span class="vh"> '+r[0].toLowerCase()+'</span></button>':'')+'</div>'}).join('');
-  $('#fee-note').textContent='Private fee '+money(s.fee)+'. '+billingNote(s);
 }
 
 /* ---------- confirm ---------- */
-function newRef(){var r;do{r='AH-'+(10000+Math.floor(Math.random()*90000))}while(findRef(r));return r}
-function findRef(r){r=String(r||'').toUpperCase().replace(/\s/g,'');if(/^\d{5}$/.test(r))r='AH-'+r;if(/^AH\d{5}$/.test(r))r='AH-'+r.slice(2);return load().filter(function(a){return a.ref===r})[0]||null}
 $('#confirm-btn').addEventListener('click',function(){
   var s=svc(),k=state.slotPid+'|'+state.date+'|'+state.time;
-  var free=slotsFor(s,state.slotPid,state.date,exclRef()).indexOf(state.time)>=0;
+  var free=A.slotsFor(s,state.slotPid,state.date,exclRef()).indexOf(state.time)>=0;
   var forced=window.ALDER_FORCE_TAKEN===true;if(forced)window.ALDER_FORCE_TAKEN=false;
   var rate=typeof window.ALDER_TAKEN_RATE==='number'?window.ALDER_TAKEN_RATE:0.04;
   if(!free||forced||Math.random()<rate){
-    TAKEN[k]=1;
+    A.TAKEN[k]=1;
     state.notice='Sorry, '+fmtTime(state.time)+' on '+fmtLong(state.date)+' was booked by someone else just before you confirmed. Everything else is saved. Please choose another time.';
-    clearSlot();state.maxStep=3;placeWeek();go(3);renderSummary();return;
+    clearSlot();state.maxStep=3;state.day=null;placeWeek();go(3);return;
   }
   if(state.mode==='reschedule'){
-    var a=findRef(state.reschedRef);a.prev={date:a.date,time:a.time};a.date=state.date;a.time=state.time;a.updated=Date.now();save();
-    state.lastBooked=a.ref;go(6);renderChip();renderHero();return;
+    var a=A.updateAppt(state.reschedRef,function(x){x.prev={date:x.date,time:x.time};x.date=state.date;x.time=state.time;x.status='booked'});
+    A.log(a.first+' '+a.last+' moved to '+fmtShort(a.date)+', '+fmtTime(a.time)+' with '+PRAC[a.pid].short,'move');
+    state.lastBooked=a.ref;go(6);refreshLive();return;
   }
-  var pt=patient();
-  var appt={ref:newRef(),serviceId:s.id,modality:state.modality,pid:state.slotPid,date:state.date,time:state.time,first:pt.first,last:pt.last,mobile:pt.mobile,email:pt.email,type:pt.type,sms:pt.sms,reason:pt.reason,status:'booked',created:Date.now()};
-  load().push(appt);save();state.lastBooked=appt.ref;state.maxStep=6;go(6);renderChip();renderHero();
+  var pt=patient(),ses=A.session();
+  var appt={ref:A.newRef(),serviceId:s.id,modality:state.modality,pid:state.slotPid,date:state.date,time:state.time,first:pt.first,last:pt.last,dob:pt.dob,mobile:pt.mobile,email:pt.email,type:pt.type,sms:pt.sms,reason:pt.reason,concession:pt.concession,bulk:A.isBulk(s.id,pt.dob,pt.concession),accountMobile:ses?ses.mobile:pt.mobile,forKey:ses?state.forKey:'self',status:'booked',formDone:false,created:Date.now()};
+  A.addAppt(appt);A.rememberMobile(appt.accountMobile);
+  A.log('New booking: '+pt.first+' '+pt.last+', '+fmtShort(appt.date)+' '+fmtTime(appt.time)+' with '+PRAC[appt.pid].short,'booking');
+  state.lastBooked=appt.ref;state.maxStep=6;go(6);refreshLive();
 });
 
 /* ---------- step 6 ---------- */
+function payLine(a){
+  var ps=A.payState(a);
+  if(ps==='bulk')return 'Bulk billed. Nothing to pay.';
+  if(ps==='paid')return 'Paid '+money(a.paid.amount)+' (test mode), receipt '+a.paid.id+'.';
+  return money(A.amountDue(a))+', paid on the day. '+A.billingNote(SVC[a.serviceId]);
+}
 function ticketHTML(a){
   var s=SVC[a.serviceId],p=PRAC[a.pid];
   return '<div class="ticket"><div class="ticket-top"><span class="t-when">'+esc(fmtLong(a.date))+', '+fmtTime(a.time)+'</span><span class="t-ref">Reference '+esc(a.ref)+'</span></div><dl>'+
     '<div><dt>Appointment</dt><dd>'+esc(s.name)+', '+s.dur+' min</dd></div>'+
     '<div><dt>With</dt><dd>'+esc(p.name)+', '+esc(p.role.toLowerCase())+'</dd></div>'+
-    '<div><dt>Where</dt><dd>'+(a.modality==='telehealth'?'Telehealth video call. We\'ll text a link to '+esc(prettyMobile(a.mobile))+' ten minutes before.':esc(CLINIC.address))+'</dd></div>'+
+    '<div><dt>Where</dt><dd>'+(a.modality==='telehealth'?'Telehealth video call. We\'ll text a link to '+esc(A.prettyMobile(a.mobile))+' ten minutes before.':esc(A.CLINIC.address))+'</dd></div>'+
     '<div><dt>Patient</dt><dd>'+esc(a.first+' '+a.last)+'</dd></div>'+
-    '<div><dt>Private fee</dt><dd>'+money(s.fee)+'. '+esc(billingNote(s))+'</dd></div></dl></div>';
+    '<div><dt>Fee</dt><dd>'+esc(payLine(a))+'</dd></div></dl></div>';
 }
 function renderStep6(){
   var a=findRef(state.lastBooked),resched=state.mode==='reschedule';
   $('#s6-h').textContent=resched?'Your appointment has moved':'You\'re booked in';
-  $('#s6-lede').innerHTML=resched?'We\'ve moved booking <span class="ref">'+esc(a.ref)+'</span> to the new time. The old time is free for someone else.':'Your reference is <span class="ref">'+esc(a.ref)+'</span>. Keep it with your mobile number to change or cancel.'+(storageOk?'':' Your browser blocked storage, so this booking will be forgotten when you leave the page.');
+  $('#s6-lede').innerHTML=resched?'We\'ve moved booking <span class="ref">'+esc(a.ref)+'</span> to the new time. The old time is free for someone else.':'Your reference is <span class="ref">'+esc(a.ref)+'</span>. Keep it with your mobile number to change or cancel.'+(A.storageOk?'':' Your browser blocked storage, so this booking will be forgotten when you leave the page.');
   $('#ticket').innerHTML=ticketHTML(a);
   var bring=a.modality==='telehealth'?['A quiet, private spot with good light','Your phone or computer, charged, with the camera on','Your Medicare card and any concession card','A list of the medicines you take']:['Your Medicare card and any concession card','A list of the medicines you take','Recent results or referral letters, if you have them',a.serviceId==='physio'?'Comfortable clothes you can move in':'Arrive ten minutes early if it\'s your first visit'];
   $('#bring').innerHTML=bring.map(function(b){return '<li>'+esc(b)+'</li>'}).join('');
+  var h='<div class="after-item"><div><h4>'+(A.payState(a)==='bulk'?'Bulk billed':'Paying')+'</h4><p>'+(A.payState(a)==='bulk'?'Nothing to pay for this appointment. Bring your Medicare card and any concession card.':'Pay '+money(A.amountDue(a))+' at the front desk on the day. We claim your Medicare rebate on the spot where it applies.')+'</p></div></div>';
+  $('#after-book').innerHTML=h;
 }
-
-/* ---------- .ics ---------- */
-function icsFor(a){
-  var s=SVC[a.serviceId],p=PRAC[a.pid],st=dateAt(a.date,a.time),en=new Date(st.getTime()+s.dur*60000);
-  var z=function(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')};
-  var e=function(t){return String(t).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')};
-  var fold=function(l){var out=[];while(l.length>74){out.push(l.slice(0,74));l=' '+l.slice(74)}out.push(l);return out.join('\r\n')};
-  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alder House Medical//Sample booking//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-    'UID:'+a.ref+'-'+(a.updated||a.created)+'@alderhouse.example','DTSTAMP:'+z(new Date()),'DTSTART:'+z(st),'DTEND:'+z(en),
-    'SUMMARY:'+e(s.name+' with '+p.name),
-    'LOCATION:'+e(a.modality==='telehealth'?'Telehealth video call (link sent by SMS)':CLINIC.name+', '+CLINIC.address),
-    'DESCRIPTION:'+e('Reference '+a.ref+'. To change or cancel, please give 24 hours notice: '+CLINIC.phone+'. Sample design by Oceanalt: no real appointment was made.'),
-    'STATUS:CONFIRMED','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e('Appointment at Alder House'),'TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR'];
-  return lines.map(fold).join('\r\n')+'\r\n';
-}
-function downloadIcs(a){
-  var blob=new Blob([icsFor(a)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),l=document.createElement('a');
-  l.href=url;l.download='alder-house-'+a.ref+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(url)},2000);
-}
-$('#ics-btn').addEventListener('click',function(){var a=findRef(state.lastBooked);if(a)downloadIcs(a)});
+$('#ics-btn').addEventListener('click',function(){var a=findRef(state.lastBooked);if(a)A.downloadIcs(a)});
 $('#again-btn').addEventListener('click',function(){resetBooking();go(1)});
-$('#to-manage').addEventListener('click',function(){var a=findRef(state.lastBooked);openManage(a)});
+$('#to-manage').addEventListener('click',function(){openManage(findRef(state.lastBooked))});
 
 /* ---------- navigation ---------- */
 function go(n){
@@ -1265,17 +1315,21 @@ function go(n){
   if(n===1)renderStep1();
   if(n===2)renderStep2();
   if(n===3){if(!state.day)placeWeek();renderStep3()}
+  if(n===4)renderFor();
   if(n===5)renderStep5();
   if(n===6)renderStep6();
   renderProgress();renderSummary();
-  var h=$('#s'+n+'-h');if(h){h.focus({preventScroll:true});var r=$('.booker').getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.5)$('.booker').scrollIntoView({block:'start',behavior:'auto'})}
+  var h=$('#s'+n+'-h');if(h&&!$('#site').hidden){h.focus({preventScroll:true});var r=$('.booker').getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*.5)$('.booker').scrollIntoView({block:'start',behavior:'auto'})}
 }
 function next(n){
   if(n===1){if(!state.serviceId){var b=$('#s1-err');b.innerHTML='<h4>Choose a service to continue</h4>';b.hidden=false;var f=$('#svc-options input');if(f)f.focus();return}
     var s=svc();if(s.pracs.length===1){state.pid=s.pracs[0];go(3)}else go(2);return}
   if(n===2){go(3);return}
   if(n===3){if(!state.date){var e=$('#s3-err');e.textContent='Choose a time to continue.';e.hidden=false;return}
-    state.notice='';if(state.mode==='reschedule'){go(5)}else go(4);return}
+    state.notice='';
+    if(state.mode==='reschedule'){go(5);return}
+    var ses=A.session();if(ses&&!$('#f-first').value&&state.forKey!=='other')fillFor(state.forKey||'self');
+    go(4);return}
   if(n===4){if(showDetailErrors(checkDetails()))go(5);return}
 }
 function back(n){
@@ -1286,70 +1340,344 @@ function back(n){
 }
 $$('[data-next]').forEach(function(b){b.addEventListener('click',function(){next(+b.getAttribute('data-next'))})});
 $$('[data-back]').forEach(function(b){b.addEventListener('click',function(){back(+b.getAttribute('data-back'))})});
+function startBooking(serviceId,pid,toStep){
+  endReschedule();state.serviceId=serviceId;state.pid=pid||'any';var s=svc();
+  if(state.pid!=='any'&&s.pracs.indexOf(state.pid)<0)state.pid='any';
+  if(s.pracs.length===1)state.pid=s.pracs[0];
+  clearSlot();state.day=null;if(!s.tele)state.modality='in-person';
+  showTab('book');state.maxStep=Math.max(state.maxStep,toStep||3);
+  showSite();go(toStep||(s.pracs.length===1||pid?3:2));scrollToBook();
+}
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-goto]');if(g){var n=+g.getAttribute('data-goto');if(n===2&&svc().pracs.length===1)n=1;go(n);return}
-  var bs=e.target.closest('[data-book-svc]');if(bs){endReschedule();state.serviceId=bs.getAttribute('data-book-svc');var s=svc();if(state.pid!=='any'&&s.pracs.indexOf(state.pid)<0)state.pid='any';clearSlot();state.day=null;if(!s.tele)state.modality='in-person';showTab('book');state.maxStep=Math.max(state.maxStep,2);if(s.pracs.length===1){state.pid=s.pracs[0];go(3)}else go(2);scrollToBook();return}
-  var bp=e.target.closest('[data-book-prac]');if(bp){endReschedule();var pid=bp.getAttribute('data-book-prac');var cur=svc();state.serviceId=(cur&&cur.pracs.indexOf(pid)>=0)?cur.id:(pid==='marchetti'?'physio':'gp-standard');state.pid=pid;clearSlot();state.day=null;if(!svc().tele)state.modality='in-person';state.maxStep=Math.max(state.maxStep,3);showTab('book');go(3);scrollToBook();return}
-  var ob=e.target.closest('[data-open-book]');if(ob){showTab('book');closeMenu();return}
+  var bs=e.target.closest('[data-book-svc]');if(bs){startBooking(bs.getAttribute('data-book-svc'),null,null);return}
+  var bp=e.target.closest('[data-book-prac]');if(bp){var pid=bp.getAttribute('data-book-prac'),cur=svc();startBooking((cur&&cur.pracs.indexOf(pid)>=0)?cur.id:(pid==='marchetti'?'physio':'gp-standard'),pid,3);return}
+  var ob=e.target.closest('[data-open-book]');if(ob){showTab('book');closeMenu();showSite();return}
   var om=e.target.closest('[data-open-manage]');if(om){e.preventDefault();closeMenu();openManage(null);return}
+  var py=e.target.closest('[data-pay]');if(py){openPay(py.getAttribute('data-pay'));return}
 });
 function resetBooking(){endReschedule();state.serviceId=null;state.pid='any';state.modality='in-person';clearSlot();state.day=null;state.maxStep=1;state.notice='';$('#details').reset();syncPtype();$('#f-reason-count').textContent='200 characters left';clearErr(ALL);$('#s4-err').hidden=true}
 function endReschedule(){if(state.mode==='reschedule'){state.mode='book';state.reschedRef=null;state.serviceId=null;state.pid='any';clearSlot();state.day=null;state.step=1;state.maxStep=1;for(var i=1;i<=6;i++)$('#step-'+i).hidden=i!==1;renderStep1();renderProgress();renderSummary()}}
+function startReschedule(a){
+  state.mode='reschedule';state.reschedRef=a.ref;state.serviceId=a.serviceId;state.pid=a.pid;state.modality=a.modality;clearSlot();state.day=null;state.notice='';state.maxStep=3;
+  showTab('book');showSite();placeWeek();go(3);$('.booker').scrollIntoView({block:'start'});
+}
 
-/* ---------- manage ---------- */
+/* ---------- manage (reference + mobile) ---------- */
 function openManage(a){
-  showTab('manage');
-  if(a){$('#m-ref').value=a.ref;$('#m-mobile').value=prettyMobile(a.mobile);lookup()}
-  else{var u=upcoming()[0];if(u&&!$('#m-ref').value){$('#m-ref').value=u.ref;$('#m-mobile').value=prettyMobile(u.mobile)}}
-  var sec=$('#book');sec.scrollIntoView({block:'start',behavior:'auto'});
+  showSite();showTab('manage');
+  if(a){$('#m-ref').value=a.ref;$('#m-mobile').value=A.prettyMobile(a.mobile);lookup()}
+  else{var u=upcoming()[0];if(u&&!$('#m-ref').value){$('#m-ref').value=u.ref;$('#m-mobile').value=A.prettyMobile(u.mobile)}}
+  $('#book').scrollIntoView({block:'start',behavior:'auto'});
   $(a?'#m-h':'#m-ref').focus({preventScroll:true});
 }
 function lookup(){
   clearErr(['m-ref','m-mobile']);$('#m-msg').textContent='';$('#m-card').hidden=true;
   var ref=$('#m-ref').value.trim(),mob=$('#m-mobile').value.trim(),bad=false;
   if(!ref){setErr('m-ref','Enter your booking reference');bad=true}else if(!/^(AH-?)?\d{5}$/i.test(ref.replace(/\s/g,''))){setErr('m-ref','A reference looks like AH-48271');bad=true}
-  if(!mob){setErr('m-mobile','Enter your mobile number');bad=true}else if(!/^04\d{8}$/.test(normMobile(mob))){setErr('m-mobile','Enter an Australian mobile number, like 0412 345 678');bad=true}
+  if(!mob){setErr('m-mobile','Enter your mobile number');bad=true}else if(!A.validMobile(mob)){setErr('m-mobile','Enter an Australian mobile number, like 0412 345 678');bad=true}
   if(bad){var f=$('#manage-form [aria-invalid="true"]');if(f)f.focus();return}
-  mem=null;var a=findRef(ref);
-  if(!a||a.mobile!==normMobile(mob)){$('#m-msg').innerHTML='<p class="notice" style="margin:0">We couldn\'t find a booking with that reference and mobile. Check both and try again, or call <a href="tel:+61255504120">(02) 5550 4120</a>.</p>';return}
+  var a=findRef(ref);
+  if(!a||(a.mobile!==A.normMobile(mob)&&a.accountMobile!==A.normMobile(mob))){$('#m-msg').innerHTML='<p class="notice" style="margin:0">We couldn\'t find a booking with that reference and mobile. Check both and try again, or call <a href="tel:+61255504120">(02) 5550 4120</a>.</p>';return}
+  A.rememberMobile(a.accountMobile||a.mobile);
   renderManageCard(a);
 }
+function statusKey(a){if(a.status==='cancelled')return 'cancelled';if(a.status!=='booked')return a.status;return A.endOf(a)<A.now()?'past':'booked'}
+function pillHTML(a){var k=statusKey(a);var t=k==='past'?'Past appointment':A.STATUS[k];return '<span class="status-pill s-'+k+'">'+esc(t)+'</span>'}
 function renderManageCard(a,msg){
-  var past=dateAt(a.date,a.time).getTime()<Date.now(),st=a.status==='cancelled'?'cancelled':past?'past':'booked';
-  var pill={booked:'Booked',cancelled:'Cancelled',past:'Past appointment'}[st];
-  var h='<p><span class="status-pill '+(st!=='booked'?st:'')+'">'+pill+'</span></p>'+ticketHTML(a);
-  if(st==='booked')h+='<div class="confirm-actions"><button class="btn" type="button" id="m-resched">Reschedule</button><button class="btn ghost" type="button" id="m-ics"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Add to calendar</button><button class="btn ghost" type="button" id="m-cancel">Cancel appointment</button></div>'+
-    '<div class="confirm-box" id="m-confirm" hidden><p id="m-confirm-q"><strong>Cancel your '+esc(SVC[a.serviceId].name.toLowerCase())+' on '+esc(fmtLong(a.date))+' at '+fmtTime(a.time)+'?</strong> '+(dateAt(a.date,a.time).getTime()-Date.now()<864e5?'It\'s less than 24 hours away, so please also call us if you can.':'The time will go back to the book for someone else.')+'</p><div class="confirm-actions"><button class="btn danger" type="button" id="m-yes">Yes, cancel it</button><button class="btn ghost" type="button" id="m-no">Keep my appointment</button></div></div>';
+  var st=statusKey(a),h='<p>'+pillHTML(a)+'</p>'+ticketHTML(a);
+  if(st==='booked')h+='<div class="confirm-actions"><button class="btn" type="button" id="m-resched">Reschedule</button><button class="btn ghost" type="button" id="m-ics"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg>Add to calendar</button>'+'<button class="btn ghost" type="button" id="m-cancel">Cancel appointment</button></div>'+
+    '<div class="confirm-box" id="m-confirm" hidden><p><strong>Cancel your '+esc(SVC[a.serviceId].name.toLowerCase())+' on '+esc(fmtLong(a.date))+' at '+fmtTime(a.time)+'?</strong> '+(A.startOf(a)-A.now()<864e5?'It\'s less than 24 hours away, so please also call us if you can.':'The time will go back to the book for someone else.')+'</p><div class="confirm-actions"><button class="btn danger" type="button" id="m-yes">Yes, cancel it</button><button class="btn ghost" type="button" id="m-no">Keep my appointment</button></div></div>';
   else if(st==='cancelled')h+='<div class="confirm-actions"><button class="btn" type="button" id="m-rebook">Book a new time</button></div>';
   var c=$('#m-card');c.innerHTML=h;c.hidden=false;c.setAttribute('data-ref',a.ref);
   if(msg)$('#m-msg').innerHTML='<p class="notice" style="margin:0;background:var(--sage-soft)">'+esc(msg)+'</p>';
 }
+function cancelAppt(a){A.updateAppt(a.ref,function(x){x.status='cancelled';x.cancelledAt=Date.now()});A.log(a.first+' '+a.last+' cancelled '+fmtShort(a.date)+', '+fmtTime(a.time)+' with '+PRAC[a.pid].short,'cancel');refreshLive()}
 $('#manage-form').addEventListener('submit',function(e){e.preventDefault();lookup()});
 $('#m-card').addEventListener('click',function(e){
   var a=findRef($('#m-card').getAttribute('data-ref'));if(!a)return;
-  var id=e.target.closest('button')&&e.target.closest('button').id;
-  if(id==='m-ics')downloadIcs(a);
+  var b=e.target.closest('button'),id=b&&b.id;
+  if(id==='m-ics')A.downloadIcs(a);
   if(id==='m-cancel'){$('#m-confirm').hidden=false;$('#m-yes').focus()}
   if(id==='m-no'){$('#m-confirm').hidden=true;$('#m-cancel').focus()}
-  if(id==='m-yes'){a.status='cancelled';a.cancelledAt=Date.now();save();renderManageCard(a,'Cancelled. Booking '+a.ref+' is cancelled and the time is free for someone else.');$('#m-h').focus();refreshAll()}
-  if(id==='m-resched'){
-    state.mode='reschedule';state.reschedRef=a.ref;state.serviceId=a.serviceId;state.pid=a.pid;state.modality=a.modality;clearSlot();state.day=null;state.notice='';state.maxStep=3;
-    showTab('book');placeWeek();go(3);
-  }
-  if(id==='m-rebook'){resetBooking();state.serviceId=a.serviceId;state.modality=a.modality;state.pid=a.pid;showTab('book');go(3)}
+  if(id==='m-yes'){cancelAppt(a);renderManageCard(findRef(a.ref),'Cancelled. Booking '+a.ref+' is cancelled and the time is free for someone else.');$('#m-h').focus()}
+  if(id==='m-resched')startReschedule(a);
+  if(id==='m-rebook')startBooking(a.serviceId,a.pid,3);
 });
 
-/* ---------- chip and hero ---------- */
+/* ---------- payments (test mode) ---------- */
+var payRef=null,lastPay=null,payOpener=null;
+var dlg=$('#pay-dlg');
+function openPay(ref){
+  var a=findRef(ref);if(!a||A.payState(a)!=='due')return;
+  payRef=ref;payOpener=document.activeElement;
+  $('#pay-amt').textContent=money(A.amountDue(a));
+  $('#pay-for').textContent=SVC[a.serviceId].name+' with '+PRAC[a.pid].name+', '+fmtLong(a.date)+' at '+fmtTime(a.time)+'. Patient: '+a.first+' '+a.last+'.';
+  $('#card-pay').textContent='Pay '+money(A.amountDue(a));
+  $('#pay-main').hidden=false;$('#pay-sheet').hidden=true;$('#pay-done').hidden=true;
+  $('#card-form').reset();$('#c-brand').textContent='';$('#card-err').hidden=true;clearErr(['c-name','c-number','c-exp','c-cvc']);
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  $('#pay-h').setAttribute('tabindex','-1');$('#pay-h').focus();
+}
+function closePay(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');if(payOpener&&document.body.contains(payOpener))payOpener.focus();refreshLive()}
+$('#pay-close').addEventListener('click',closePay);
+$('#pay-finish').addEventListener('click',closePay);
+dlg.addEventListener('cancel',function(){setTimeout(refreshLive,0)});
+$('#c-number').addEventListener('input',function(){var pos=this.value.length;this.value=A.formatCard(this.value);var b=A.brand(this.value);$('#c-brand').textContent=b});
+$('#c-exp').addEventListener('input',function(e){var d=A.digits(this.value).slice(0,4);this.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d});
+function sheet(msg,ok){var s=$('#pay-sheet');$('#pay-main').hidden=true;s.hidden=false;s.classList.toggle('ok',!!ok);$('#pay-sheet-msg').textContent=msg}
+function finishPay(method,detail){
+  var a=findRef(payRef);lastPay=A.recordPayment(a,method,detail);
+  A.log('Payment '+money(lastPay.amount)+' from '+a.first+' '+a.last+' ('+method+', test mode)','pay');
+  sheet('Payment approved',true);
+  setTimeout(function(){$('#pay-sheet').hidden=true;$('#pay-done').hidden=false;$('#pay-done-msg').textContent=money(lastPay.amount)+' paid with '+method+(detail?' '+detail:'')+'. Receipt '+lastPay.id+'. No real money moved.';$('#pay-receipt').focus()},reduced()?0:900);
+}
+function reduced(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
+$$('.wallet').forEach(function(b){b.addEventListener('click',function(){
+  var m=b.getAttribute('data-wallet');sheet('Confirming with '+m+' (test)');
+  setTimeout(function(){finishPay(m,'(test)')},reduced()?50:1400);
+})});
+$('#card-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var c={name:$('#c-name').value,number:$('#c-number').value,exp:$('#c-exp').value,cvc:$('#c-cvc').value};
+  var errs=A.checkCard(c).map(function(x){return ['c-'+x[0],x[1]]});
+  clearErr(['c-name','c-number','c-exp','c-cvc']);var box=$('#card-err');
+  if(errs.length){errs.forEach(function(x){setErr(x[0],x[1])});summaryBox(box,errs);return}
+  box.hidden=true;
+  var n=A.digits(c.number);
+  sheet('Processing your card (test)');
+  setTimeout(function(){
+    if(n===A.TEST_DECLINE){$('#pay-sheet').hidden=true;$('#pay-main').hidden=false;box.innerHTML='<h4>Your card was declined</h4><p style="margin:0">Nothing was charged. Try a different card. In test mode, 4242 4242 4242 4242 is approved.</p>';box.hidden=false;box.focus();A.log('Card declined for '+findRef(payRef).first+' (test mode)','pay');return}
+    finishPay(A.brand(n),'ending '+n.slice(-4));
+  },reduced()?50:1100);
+});
+$('#pay-receipt').addEventListener('click',function(){if(lastPay)A.download('alder-house-receipt-'+lastPay.id+'.html',A.receiptHTML(lastPay),'text/html;charset=utf-8')});
+
+/* ---------- account app ---------- */
+var signin={mobile:'',code:''},appMsg='';
+function navLinks(){var s=A.session();$$('.acct-link').forEach(function(l){l.textContent=s?'My account':'Sign in'})}
+function route(){
+  var h=location.hash||'';
+  if(/^#account/.test(h)){$('#site').hidden=true;$('#app').hidden=false;renderApp(true);appMsg='';window.scrollTo(0,0)}
+  else{var was=$('#site').hidden;$('#app').hidden=true;$('#site').hidden=false;if(was&&h.length>1){var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView()}if(h==='#manage')openManage(null)}
+  navLinks();closeMenu();
+}
+window.addEventListener('hashchange',route);
+function appShell(title,lede,body,tabs){
+  var ses=A.session(),cur=(location.hash.split('/')[1]||'appointments');
+  var t=tabs?'<nav class="app-tabs" aria-label="Your account">'+[['appointments','Appointments'],['payments','Payments'],['profile','Profile'],['family','Family']].map(function(x){return '<a href="#account/'+x[0]+'"'+(cur===x[0]?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</nav>':'';
+  return '<div class="app-head"><div><p class="app-crumb"><a href="#main" id="app-home">Alder House</a></p><h1 id="app-title" tabindex="-1">'+esc(title)+'</h1>'+(lede?'<p class="app-lede">'+lede+'</p>':'')+'</div>'+(ses?'<div class="app-who"><span>Signed in as '+esc(A.prettyMobile(ses.mobile))+'</span><button class="linkbtn" type="button" id="sign-out">Sign out</button></div>':'')+'</div>'+
+    (A.offset?'<div class="demo-clock" role="status">Demo clock: it\'s now '+esc(fmtShort(keyOf(new Date(A.now()))))+', '+fmtTime(A.minutesNow())+'. <button class="linkbtn" type="button" id="clock-reset">Back to the real time</button></div>':'')+
+    t+(appMsg?'<div class="notice app-msg" role="status"><p>'+esc(appMsg)+'</p></div>':'')+body+'<p class="demo-note">Demo only: no real appointment, data or payment is used.</p>';
+}
+function renderApp(focus){
+  var parts=(location.hash||'#account').split('/'),view=parts[1]||'appointments',ses=A.session(),html;
+  if(view==='form')html=formView(parts[2]);
+  else if(!ses)html=signinView();
+  else if(view==='profile')html=profileView();
+  else if(view==='family')html=familyView();
+  else if(view==='payments')html=paymentsView();
+  else html=apptsView();
+  $('#app-inner').innerHTML=html;
+  if(focus){var h=$('#app-title');if(h)h.focus({preventScroll:true})}
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,a');if(!t||!$('#app').contains(t))return;
+  if(t.id==='app-home'){e.preventDefault();history.pushState(null,'','#main');route();window.scrollTo(0,0);return}
+  if(t.id==='sign-out'){A.del('session');signin={mobile:'',code:''};location.hash='#account';renderApp(true);navLinks();return}
+  if(t.id==='clock-reset'){A.offset=0;renderApp();refreshLive();return}
+  var act=t.getAttribute('data-act'),ref=t.getAttribute('data-ref');if(!act)return;
+  var a=ref&&findRef(ref);
+  if(act==='checkin'){A.updateAppt(ref,function(x){x.status='checked-in';x.checkedInAt=A.now()});A.log(a.first+' '+a.last+' checked in for '+fmtTime(a.time)+' with '+PRAC[a.pid].short,'checkin');appMsg='You\'re checked in. Take a seat and '+PRAC[a.pid].short+' will come and get you.';renderApp();refreshLive();focusCard(ref);return}
+  if(act==='jump'){A.offset=A.startOf(a)-10*60000-Date.now();renderApp();refreshLive();focusCard(ref);return}
+  if(act==='resched'){startReschedule(a);return}
+  if(act==='again'){startBooking(a.serviceId,a.pid,3);return}
+  if(act==='ics'){A.downloadIcs(a);return}
+  if(act==='cancel'){var box=$('#cx-'+ref);box.hidden=false;box.querySelector('[data-act="cancel-yes"]').focus();return}
+  if(act==='cancel-no'){$('#cx-'+ref).hidden=true;return}
+  if(act==='cancel-yes'){cancelAppt(a);appMsg='Cancelled '+SVC[a.serviceId].name.toLowerCase()+' on '+fmtLong(a.date)+'. The time is free for someone else.';renderApp(true);return}
+  if(act==='receipt'){var p=A.payments().filter(function(x){return x.id===t.getAttribute('data-pay-id')})[0];if(p)A.download('alder-house-receipt-'+p.id+'.html',A.receiptHTML(p),'text/html;charset=utf-8');return}
+  if(act==='accept'||act==='decline'){offerAnswer(t.getAttribute('data-wait'),act==='accept');return}
+  if(act==='remove-member'){var acc=A.account(A.session().mobile);acc.family=(acc.family||[]).filter(function(f){return f.id!==t.getAttribute('data-id')});A.saveAccount(acc);appMsg='Removed from your family list.';renderApp(true);return}
+});
+function focusCard(ref){var c=$('#card-'+ref);if(c){c.setAttribute('tabindex','-1');c.focus()}}
+
+/* sign in */
+function signinView(){
+  var step2=!!signin.code;
+  var body='<div class="app-panel narrow">'+(!step2?
+    '<form id="si-form" novalidate><div class="field"><label for="si-mobile">Mobile number</label><p class="hint" id="si-hint">We\'ll text you a 6-digit code. No password needed.</p><input id="si-mobile" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(signin.mobile)+'" aria-describedby="si-hint si-mobile-err"><p class="err" id="si-mobile-err" hidden></p></div><button class="btn" type="submit" style="margin-top:18px">Text me a code</button></form>':
+    '<form id="code-form" novalidate><p>We\'ve sent a code to <strong>'+esc(A.prettyMobile(signin.mobile))+'</strong>.</p><p class="demo-code" role="status">Demo code: <strong>'+signin.code+'</strong><br><span>In a real app this arrives by SMS.</span></p><div class="field"><label for="si-code">6-digit code</label><input id="si-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="si-code-err"><p class="err" id="si-code-err" hidden></p></div><div class="confirm-actions" style="margin-top:18px"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="si-back">Use a different number</button></div></form>')+'</div>';
+  return appShell('Sign in','See your appointments, check in on the day, pay and manage your family\'s bookings.',body,false);
+}
+document.addEventListener('submit',function(e){
+  var f=e.target;if(!$('#app').contains(f))return;e.preventDefault();
+  if(f.id==='si-form'){clearErr(['si-mobile']);var m=$('#si-mobile').value;if(!A.validMobile(m)){setErr('si-mobile','Enter an Australian mobile number, like 0412 345 678');$('#si-mobile').focus();return}
+    signin.mobile=A.normMobile(m);signin.code=String(100000+Math.floor(Math.random()*900000));renderApp();$('#si-code').focus();return}
+  if(f.id==='code-form'){clearErr(['si-code']);var c=A.digits($('#si-code').value);if(c!==signin.code){setErr('si-code',c.length!==6?'Enter the 6-digit code':'That code doesn\'t match. Check it and try again');$('#si-code').focus();return}
+    var mob=signin.mobile;A.set('session',{mobile:mob,at:Date.now()});A.rememberMobile(mob);
+    if(!A.account(mob)){var last=A.appts().filter(function(a){return a.mobile===mob||a.accountMobile===mob}).sort(function(a,b){return b.created-a.created})[0];
+      A.saveAccount({mobile:mob,first:last?last.first:'',last:last?last.last:'',dob:last?last.dob:'',email:last?last.email:'',emergency:{name:'',phone:''},family:[],created:Date.now()})}
+    signin={mobile:'',code:''};appMsg='You\'re signed in.';navLinks();
+    if(location.hash==='#account'||location.hash==='#account/')renderApp(true);else location.hash='#account';
+    refreshLive();return}
+  if(f.id==='profile-form'){saveProfile();return}
+  if(f.id==='family-form'){addMember();return}
+  if(f.id==='pv-form'){submitForm(f.getAttribute('data-ref'));return}
+});
+document.addEventListener('click',function(e){if(e.target.id==='si-back'){signin.code='';renderApp();$('#si-mobile').focus()}});
+
+/* appointments */
+function liveMsg(a){
+  var p=PRAC[a.pid];
+  if(a.status==='checked-in')return 'You\'re checked in. Take a seat and '+p.short+' will come and get you.';
+  if(a.status==='with')return p.short+' is ready for you. Please come through to consult room '+p.room+'.';
+  if(a.status==='done')return A.payState(a)==='due'?'All done. You can pay '+money(A.amountDue(a))+' here or at the front desk.':'All done. Thanks for coming in.';
+  if(a.status==='no-show')return 'We missed you at '+fmtTime(a.time)+'. Call us or book again when it suits.';
+  return '';
+}
+function canCheckIn(a){var n=A.now(),s=A.startOf(a);return a.status==='booked'&&a.modality!=='telehealth'&&n>=s-15*60000&&n<=s+20*60000}
+function apptCard(a,up){
+  var s=SVC[a.serviceId],p=PRAC[a.pid],msg=liveMsg(a),ps=A.payState(a),acts=[];
+  if(up&&a.status==='booked'){
+    if(a.modality!=='telehealth'){
+      if(canCheckIn(a))acts.push('<button class="btn small" type="button" data-act="checkin" data-ref="'+a.ref+'">I\'m here</button>');
+      else acts.push('<span class="ci-wait">Check-in opens 15 minutes before your time. <button class="linkbtn" type="button" data-act="jump" data-ref="'+a.ref+'">Demo: skip to 10 minutes before</button></span>');
+    }
+    acts.push('<button class="btn small ghost" type="button" data-act="resched" data-ref="'+a.ref+'">Reschedule</button>');
+    acts.push('<button class="btn small ghost" type="button" data-act="ics" data-ref="'+a.ref+'">Add to calendar</button>');
+  }
+  if(a.type==='new'&&!a.formDone&&up&&a.status==='booked')acts.push('<a class="btn small ghost" href="#account/form/'+a.ref+'">New patient form</a>');
+  if(ps==='due'&&a.status!=='cancelled'&&a.status!=='no-show')acts.push('<button class="btn small ghost" type="button" data-pay="'+a.ref+'">Pay '+money(A.amountDue(a))+'</button>');
+  if(!up)acts.push('<button class="btn small ghost" type="button" data-act="again" data-ref="'+a.ref+'">Book again with '+esc(p.short)+'</button>');
+  if(up&&a.status==='booked')acts.push('<button class="linkbtn danger-link" type="button" data-act="cancel" data-ref="'+a.ref+'">Cancel</button>');
+  var tags=[];
+  tags.push(ps==='bulk'?'Bulk billed':ps==='paid'?'Paid':money(A.amountDue(a))+' to pay');
+  if(a.type==='new')tags.push(a.formDone?'Form done':'Form to do');
+  if(a.modality==='telehealth')tags.push('Video call');
+  return '<li class="appt" id="card-'+a.ref+'"><div class="appt-when"><span class="appt-day">'+esc(fmtRel(a.date))+'</span><span class="appt-time">'+fmtTime(a.time)+'</span></div><div class="appt-body"><p class="appt-title">'+esc(s.name)+' with '+esc(p.name)+'</p><p class="appt-meta">For '+esc(a.first+' '+a.last)+'. Reference '+esc(a.ref)+'.</p><p class="appt-tags">'+pillHTML(a)+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</p>'+
+    (msg?'<p class="live-msg s-'+a.status+'">'+esc(msg)+'</p>':'')+
+    (acts.length?'<div class="appt-acts">'+acts.join('')+'</div>':'')+
+    (up&&a.status==='booked'?'<div class="confirm-box" id="cx-'+a.ref+'" hidden><p><strong>Cancel this appointment?</strong> Please give 24 hours notice where you can.</p><div class="confirm-actions"><button class="btn danger small" type="button" data-act="cancel-yes" data-ref="'+a.ref+'">Yes, cancel it</button><button class="btn ghost small" type="button" data-act="cancel-no" data-ref="'+a.ref+'">Keep it</button></div></div>':'')+'</div></li>';
+}
+function myOffers(){var ms=A.myMobiles();return A.waitlist().filter(function(e){return e.status==='offered'&&ms.indexOf(e.mobile)>=0})}
+function offerAnswer(id,yes){
+  var e=A.waitlist().filter(function(x){return x.id===id})[0];if(!e)return;
+  if(!yes){A.removeWait(id);A.log(e.first+' declined the waitlist offer','wait');appMsg='Offer declined. You\'re off the waitlist for that day.';renderApp(true);refreshLive();return}
+  var o=e.offer,svcO=SVC[e.serviceId];
+  if(A.slotsFor(svcO,o.pid,e.date,null).indexOf(o.t)<0){var wl=A.waitlist();wl.forEach(function(x){if(x.id===id)x.offer=null});A.saveWait(wl);appMsg='Sorry, that time has just gone. You\'re still on the waitlist.';renderApp(true);refreshLive();return}
+  var acc=A.account(e.mobile);
+  var appt={ref:A.newRef(),serviceId:e.serviceId,modality:'in-person',pid:o.pid,date:e.date,time:o.t,first:e.first,last:e.last,dob:acc?acc.dob:'',mobile:e.mobile,email:acc?acc.email:'',type:'returning',sms:true,reason:'',concession:false,bulk:acc?A.isBulk(e.serviceId,acc.dob,false):false,accountMobile:e.mobile,status:'booked',formDone:false,created:Date.now(),fromWaitlist:true};
+  A.addAppt(appt);A.removeWait(id);
+  A.log('Waitlist offer accepted: '+e.first+' '+e.last+', '+fmtShort(e.date)+' '+fmtTime(o.t)+' with '+PRAC[o.pid].short,'booking');
+  appMsg='Booked. '+fmtLong(e.date)+' at '+fmtTime(o.t)+' with '+PRAC[o.pid].name+'. Reference '+appt.ref+'.';renderApp(true);refreshLive();
+}
+function apptsView(){
+  var acc=A.account(A.session().mobile),now=A.now();
+  var all=A.appts().filter(function(a){return a.accountMobile===acc.mobile||a.mobile===acc.mobile});
+  var up=all.filter(function(a){return a.status!=='cancelled'&&a.status!=='done'&&a.status!=='no-show'&&A.endOf(a)+60*60000>now}).sort(function(a,b){return A.startOf(a)-A.startOf(b)});
+  var past=all.filter(function(a){return up.indexOf(a)<0}).sort(function(a,b){return A.startOf(b)-A.startOf(a)});
+  var offers=myOffers(),h='';
+  if(offers.length)h+='<section class="app-sec" aria-labelledby="off-h"><h2 id="off-h">A time has come up</h2><ul class="appts">'+offers.map(function(e){return '<li class="appt offer"><div class="appt-when"><span class="appt-day">'+esc(fmtRel(e.date))+'</span><span class="appt-time">'+fmtTime(e.offer.t)+'</span></div><div class="appt-body"><p class="appt-title">'+esc(SVC[e.serviceId].name)+' with '+esc(PRAC[e.offer.pid].name)+'</p><p class="appt-meta">From the waitlist, for '+esc(e.first+' '+e.last)+'. We\'ll hold it for you for a little while.</p><div class="appt-acts"><button class="btn small" type="button" data-act="accept" data-wait="'+e.id+'">Accept this time</button><button class="btn small ghost" type="button" data-act="decline" data-wait="'+e.id+'">No thanks</button></div></div></li>'}).join('')+'</ul></section>';
+  h+='<section class="app-sec" aria-labelledby="up-h"><div class="app-sec-head"><h2 id="up-h">Upcoming</h2><a class="btn small" href="#book" data-open-book>Book an appointment</a></div>'+(up.length?'<ul class="appts">'+up.map(function(a){return apptCard(a,true)}).join('')+'</ul>':'<p class="empty">No upcoming appointments. When you book, they\'ll show here.</p>')+'</section>';
+  h+='<section class="app-sec" aria-labelledby="past-h"><h2 id="past-h">Past and cancelled</h2>'+(past.length?'<ul class="appts">'+past.map(function(a){return apptCard(a,false)}).join('')+'</ul>':'<p class="empty">Nothing here yet.</p>')+'</section>';
+  return appShell('Hello'+(acc.first?', '+acc.first:''),'Your appointments and your family\'s, in one place.',h,true);
+}
+
+/* payments */
+function paymentsView(){
+  var acc=A.account(A.session().mobile);
+  var due=A.appts().filter(function(a){return (a.accountMobile===acc.mobile||a.mobile===acc.mobile)&&A.payState(a)==='due'&&a.status!=='cancelled'&&a.status!=='no-show'});
+  var paid=A.payments().filter(function(p){return p.mobile===acc.mobile}).sort(function(a,b){return b.at-a.at});
+  var h='<section class="app-sec" aria-labelledby="due-h"><h2 id="due-h">To pay</h2>'+(due.length?'<ul class="rows">'+due.map(function(a){return '<li><div><strong>'+esc(SVC[a.serviceId].name)+'</strong><span>'+esc(a.first+' '+a.last)+', '+esc(fmtShort(a.date))+' '+fmtTime(a.time)+'</span></div><button class="btn small" type="button" data-pay="'+a.ref+'">Pay '+money(A.amountDue(a))+'</button></li>'}).join('')+'</ul>':'<p class="empty">Nothing to pay.</p>')+'</section>';
+  h+='<section class="app-sec" aria-labelledby="inv-h"><h2 id="inv-h">Receipts</h2>'+(paid.length?'<table class="fee-table inv"><caption class="vh">Your receipts</caption><thead><tr><th scope="col">Receipt</th><th scope="col">For</th><th scope="col">Amount</th></tr></thead><tbody>'+paid.map(function(p){var d=new Date(p.at);return '<tr><th scope="row">'+esc(p.id)+'<span class="sub">'+d.getDate()+' '+MN[d.getMonth()].slice(0,3)+' '+d.getFullYear()+'</span></th><td>'+esc(SVC[p.serviceId].name)+'<span class="sub">'+esc(p.name)+', '+esc(p.method)+'</span></td><td>'+money(p.amount)+'<span class="sub"><button class="linkbtn" type="button" data-act="receipt" data-pay-id="'+p.id+'">Receipt<span class="vh"> '+esc(p.id)+'</span></button></span></td></tr>'}).join('')+'</tbody></table>':'<p class="empty">No payments yet. Receipts for payments you make here will be listed.</p>')+'<p class="hint" style="margin-top:12px">All payments on this sample site are in test mode.</p></section>';
+  return appShell('Payments','Pay online, and download a receipt whenever you need one.',h,true);
+}
+
+/* profile */
+function field(id,label,val,type,extra,hint){return '<div class="field"><label for="'+id+'">'+label+'</label>'+(hint?'<p class="hint" id="'+id+'-hint">'+hint+'</p>':'')+'<input id="'+id+'" type="'+(type||'text')+'" value="'+esc(val||'')+'" '+(extra||'')+' aria-describedby="'+(hint?id+'-hint ':'')+id+'-err"><p class="err" id="'+id+'-err" hidden></p></div>'}
+function profileView(){
+  var a=A.account(A.session().mobile),em=a.emergency||{};
+  var h='<form class="app-panel" id="profile-form" novalidate><div class="err-summary" id="pr-err" tabindex="-1" role="alert" hidden></div><h2>Your details</h2><div class="form-grid two">'+field('pr-first','First name',a.first,'text','autocomplete="given-name"')+field('pr-last','Last name',a.last,'text','autocomplete="family-name"')+field('pr-dob','Date of birth',a.dob,'text','inputmode="numeric" placeholder="DD/MM/YYYY"','Like 27/03/1985')+field('pr-email','Email',a.email,'email','autocomplete="email"')+'</div>'+
+    '<div class="field" style="margin-top:18px"><span class="flabel">Mobile</span><p style="margin:0">'+esc(A.prettyMobile(a.mobile))+' <span class="hint">(you sign in with this)</span></p></div>'+
+    '<h2 style="margin-top:30px">Emergency contact</h2><div class="form-grid two">'+field('pr-ename','Name',em.name,'text','autocomplete="off"')+field('pr-ephone','Phone',em.phone,'tel','inputmode="tel"','A mobile or landline')+'</div>'+
+    '<button class="btn" type="submit" style="margin-top:22px">Save details</button><p class="hint" id="pr-saved" role="status" style="margin-top:10px"></p></form>';
+  return appShell('Profile','Keep your details up to date so we can reach you.',h,true);
+}
+function saveProfile(){
+  var v=function(id){return $('#'+id).value.trim()},errs=[];
+  if(!v('pr-first'))errs.push(['pr-first','Enter your first name']);
+  if(!v('pr-last'))errs.push(['pr-last','Enter your last name']);
+  if(!A.parseDob(v('pr-dob')))errs.push(['pr-dob','Date of birth must look like 27/03/1985']);
+  if(!A.validEmail(v('pr-email')))errs.push(['pr-email','Enter an email address like name@example.com']);
+  if(v('pr-ephone')&&!A.validPhone(v('pr-ephone')))errs.push(['pr-ephone','Enter an Australian phone number, like 0412 345 678 or 02 9876 5432']);
+  if(v('pr-ephone')&&!v('pr-ename'))errs.push(['pr-ename','Enter the emergency contact\'s name']);
+  clearErr(['pr-first','pr-last','pr-dob','pr-email','pr-ename','pr-ephone']);
+  if(errs.length){errs.forEach(function(e){setErr(e[0],e[1])});summaryBox($('#pr-err'),errs);return}
+  $('#pr-err').hidden=true;
+  var a=A.account(A.session().mobile);a.first=v('pr-first');a.last=v('pr-last');a.dob=v('pr-dob');a.email=v('pr-email');a.emergency={name:v('pr-ename'),phone:v('pr-ephone')};A.saveAccount(a);
+  $('#pr-saved').textContent='Saved.';
+}
+
+/* family */
+function familyView(){
+  var a=A.account(A.session().mobile),fam=a.family||[];
+  var h='<section class="app-sec" aria-labelledby="fam-h"><h2 id="fam-h">People you book for</h2>'+(fam.length?'<ul class="rows">'+fam.map(function(f){var ag=A.age(f.dob);return '<li><div><strong>'+esc(f.first+' '+f.last)+'</strong><span>'+esc(f.relation)+', born '+esc(f.dob)+(ag!==null&&ag<16?'. Bulk billed for GP visits':'')+'</span></div><button class="linkbtn" type="button" data-act="remove-member" data-id="'+f.id+'">Remove<span class="vh"> '+esc(f.first)+'</span></button></li>'}).join('')+'</ul>':'<p class="empty">No one added yet. Add a child or partner to book for them with your mobile.</p>')+'</section>'+
+    '<form class="app-panel" id="family-form" novalidate><h2>Add someone</h2><div class="err-summary" id="fm-err" tabindex="-1" role="alert" hidden></div><div class="form-grid two">'+field('fm-first','First name','','text','autocomplete="off"')+field('fm-last','Last name',a.last,'text','autocomplete="off"')+field('fm-dob','Date of birth','','text','inputmode="numeric" placeholder="DD/MM/YYYY"','Like 14/08/2017')+
+    '<div class="field"><label for="fm-rel">They are your</label><select id="fm-rel"><option>Child</option><option>Partner</option><option>Parent</option><option>Other</option></select></div></div><button class="btn" type="submit" style="margin-top:20px">Add to family</button></form>';
+  return appShell('Family','Book for a child, partner or parent from your account.',h,true);
+}
+function addMember(){
+  var v=function(id){return $('#'+id).value.trim()},errs=[];
+  if(!v('fm-first'))errs.push(['fm-first','Enter their first name']);
+  if(!v('fm-last'))errs.push(['fm-last','Enter their last name']);
+  var d=A.parseDob(v('fm-dob'));if(!d)errs.push(['fm-dob','Date of birth must look like 14/08/2017']);else if(d>new Date())errs.push(['fm-dob','Date of birth must be in the past']);
+  clearErr(['fm-first','fm-last','fm-dob']);
+  if(errs.length){errs.forEach(function(e){setErr(e[0],e[1])});summaryBox($('#fm-err'),errs);return}
+  var a=A.account(A.session().mobile);a.family=a.family||[];a.family.push({id:A.uid('F'),first:v('fm-first'),last:v('fm-last'),dob:v('fm-dob'),relation:$('#fm-rel').value});A.saveAccount(a);
+  appMsg=v('fm-first')+' has been added. Choose them under "Who is this appointment for?" when you book.';renderApp(true);
+}
+
+/* pre-visit form */
+var CONDS=['Asthma','Diabetes','Heart condition','High blood pressure','Thyroid condition','Depression or anxiety','Pregnant or might be'];
+function formView(ref){
+  var a=findRef(ref);
+  if(!a)return appShell('Form not found','We couldn\'t find that booking on this device.','<p><a href="#account">Go to your account</a></p>',false);
+  if(a.formDone)return appShell('Form already done','Thanks. Reception has marked the form for '+esc(a.ref)+' as done.','<p><a class="btn" href="#account">My appointments</a></p>',false);
+  var h='<form class="app-panel" id="pv-form" data-ref="'+a.ref+'" novalidate><p class="privacy">Demo only: your answers aren\'t sent or kept. We only mark the form as done.</p><div class="err-summary" id="pv-err" tabindex="-1" role="alert" hidden></div>'+
+    '<div class="field" style="margin-top:20px"><label for="pv-meds">Medicines you take <span class="opt-lbl">(optional)</span></label><p class="hint" id="pv-meds-hint">Include vitamins and anything from the chemist. Name and dose if you know it.</p><textarea id="pv-meds" aria-describedby="pv-meds-hint"></textarea></div>'+
+    '<fieldset class="field" style="margin-top:20px" aria-describedby="pv-all-err"><legend class="flabel">Allergies</legend><label class="check"><input type="checkbox" id="pv-nka"><span>No known allergies</span></label><label for="pv-allergies" class="hint" style="font-weight:400;margin-top:6px">Or list them, and what happens</label><textarea id="pv-allergies"></textarea><p class="err" id="pv-all-err" hidden></p></fieldset>'+
+    '<fieldset style="margin-top:20px"><legend>Do any of these apply?</legend><div class="checks">'+CONDS.map(function(c,i){return '<label class="check"><input type="checkbox" name="pv-cond" value="'+esc(c)+'"><span>'+esc(c)+'</span></label>'}).join('')+'</div></fieldset>'+
+    '<fieldset style="margin-top:20px"><legend>Do you smoke or vape?</legend><div class="inline-radios"><label class="check"><input type="radio" name="pv-smoke" value="no" checked><span>No</span></label><label class="check"><input type="radio" name="pv-smoke" value="yes"><span>Yes</span></label><label class="check"><input type="radio" name="pv-smoke" value="past"><span>I used to</span></label></div></fieldset>'+
+    '<div class="field" style="margin-top:20px"><label for="pv-other">Anything else we should know? <span class="opt-lbl">(optional)</span></label><textarea id="pv-other"></textarea></div>'+
+    '<button class="btn" type="submit" style="margin-top:22px">Send form</button></form>';
+  return appShell('New patient form',esc(a.first+' '+a.last)+', '+esc(SVC[a.serviceId].name.toLowerCase())+' on '+esc(fmtLong(a.date))+' at '+fmtTime(a.time)+'.',h,false);
+}
+function submitForm(ref){
+  var nka=$('#pv-nka').checked,al=$('#pv-allergies').value.trim();clearErr(['pv-all']);
+  if(!nka&&!al){$('#pv-all-err').innerHTML='<span>Tick "No known allergies" or list them</span>';$('#pv-all-err').hidden=false;$('#pv-allergies').setAttribute('aria-invalid','true');summaryBox($('#pv-err'),[['pv-allergies','Tick "No known allergies" or list them']]);return}
+  if(nka&&al){$('#pv-all-err').innerHTML='<span>You\'ve ticked no known allergies and listed some. Untick the box or clear the list</span>';$('#pv-all-err').hidden=false;summaryBox($('#pv-err'),[['pv-nka','Untick "No known allergies" or clear the list']]);return}
+  $('#pv-form').reset();// answers discarded, nothing kept
+  var a=A.updateAppt(ref,function(x){x.formDone=true;x.formAt=Date.now()});
+  A.log('New patient form done: '+a.first+' '+a.last,'form');
+  appMsg='Thanks, '+a.first+'. Your form is done. Nothing was sent: this is a demo.';
+  location.hash=A.session()?'#account/appointments':'#account';
+}
+
+/* ---------- live bar, hero ---------- */
 function renderChip(){
-  var u=upcoming()[0],row=$('#chip-row');
-  if(!u){row.hidden=true;return}
-  row.hidden=false;
-  $('#chip').innerHTML='<span>Your next appointment: <strong>'+esc(fmtShort(u.date))+', '+fmtTime(u.time)+'</strong> with '+esc(PRAC[u.pid].short)+'</span><a href="#manage" data-chip-ref="'+u.ref+'">Manage</a>';
+  var row=$('#chip-row'),chip=$('#chip'),offers=myOffers(),k=keyOf(today());
+  var live=mine().filter(function(a){return a.date===k&&['checked-in','with'].indexOf(a.status)>=0})[0];
+  var u=upcoming()[0];
+  if(offers.length){var e=offers[0];row.hidden=false;row.className='chip-row offer';chip.innerHTML='<span>A time has come up: <strong>'+esc(fmtShort(e.date))+', '+fmtTime(e.offer.t)+'</strong> with '+esc(PRAC[e.offer.pid].short)+'.</span><a href="#account">See the offer</a>';return}
+  if(live){row.hidden=false;row.className='chip-row live s-'+live.status;chip.innerHTML='<span>'+esc(liveMsg(live))+'</span><a href="#account">My appointments</a>';return}
+  if(u){row.hidden=false;row.className='chip-row';chip.innerHTML='<span>Your next appointment: <strong>'+esc(fmtShort(u.date))+', '+fmtTime(u.time)+'</strong> with '+esc(PRAC[u.pid].short)+'</span><a href="#manage" data-chip-ref="'+u.ref+'">Manage</a>';return}
+  row.hidden=true;
 }
 $('#chip').addEventListener('click',function(e){var l=e.target.closest('[data-chip-ref]');if(!l)return;e.preventDefault();openManage(findRef(l.getAttribute('data-chip-ref')))});
 var heroSlot=null;
 function renderHero(){
-  heroSlot=nextAvail(SVC['gp-standard'],'any');
+  heroSlot=A.nextAvail(SVC['gp-standard'],'any');
   if(!heroSlot){$('#next-when').textContent='Call us for the next time';$('#next-who').textContent='';$('#next-book').hidden=true;return}
   $('#next-when').textContent=fmtRel(heroSlot.date)+', '+fmtTime(heroSlot.t);
   $('#next-who').textContent='Standard consultation with '+PRAC[heroSlot.pid].name;
@@ -1357,10 +1685,17 @@ function renderHero(){
 }
 $('#next-book').addEventListener('click',function(){
   renderHero();if(!heroSlot)return;
-  endReschedule();state.serviceId='gp-standard';state.modality='in-person';state.pid='any';state.date=heroSlot.date;state.time=heroSlot.t;state.slotPid=heroSlot.pid;state.hold=Date.now()+HOLD_MIN*60000;state.day=heroSlot.date;placeWeek();
-  state.maxStep=4;showTab('book');go(4);
+  endReschedule();state.serviceId='gp-standard';state.modality='in-person';state.pid='any';state.date=heroSlot.date;state.time=heroSlot.t;state.slotPid=heroSlot.pid;state.hold=A.now()+HOLD_MIN*60000;state.day=heroSlot.date;placeWeek();
+  state.maxStep=4;showTab('book');
+  var ses=A.session();if(ses&&!$('#f-first').value)fillFor('self');
+  go(4);
 });
-function refreshAll(){mem=null;renderChip();renderHero();if(state.step===3&&!$('#step-3').hidden)renderStep3()}
+function refreshLive(){
+  renderChip();renderHero();navLinks();
+  if(!$('#step-3').hidden&&!$('#site').hidden)renderStep3();
+  if(!$('#app').hidden){var v=(location.hash.split('/')[1]||'appointments');if(v==='appointments'||v==='payments'){var foc=document.activeElement&&document.activeElement.id;renderApp(false);if(foc&&document.getElementById(foc))document.getElementById(foc).focus()}}
+  if(!$('#m-card').hidden&&!$('#panel-manage').hidden){var r=$('#m-card').getAttribute('data-ref');var a=r&&findRef(r);if(a&&$('#m-confirm')&&$('#m-confirm').hidden)renderManageCard(a)}
+}
 
 /* ---------- menu, header ---------- */
 var menuBtn=$('#menu-btn'),mnav=$('#mobile-nav');
@@ -1369,15 +1704,16 @@ menuBtn.addEventListener('click',function(){var open=mnav.hidden;mnav.hidden=!op
 mnav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mnav.hidden){closeMenu();menuBtn.focus()}});
 var head=$('.site-head');window.addEventListener('scroll',function(){head.classList.toggle('scrolled',window.scrollY>10)},{passive:true});
-
-/* ---------- images ---------- */
 $$('img').forEach(function(img){function miss(){img.classList.add('missing')}if(img.complete&&img.naturalWidth===0)miss();img.addEventListener('error',miss)});
 
 /* ---------- start ---------- */
-renderStep1();renderProgress();renderSummary();renderChip();renderHero();
+A.publishReference();
+renderStep1();renderProgress();renderSummary();renderChip();renderHero();navLinks();
+if(/^#account/.test(location.hash)||location.hash==='#manage')route();
 setInterval(function(){renderHero();renderChip()},60000);
-if(location.hash==='#manage')openManage(null);
-window.addEventListener('storage',function(e){if(e.key===KEY)refreshAll()});
+window.addEventListener('storage',function(e){if(A.isOurKey(e.key)){appMsg='';refreshLive()}});
+window.AlderPatient={state:state,refresh:refreshLive};
+
 })();
 </script>
 </body>

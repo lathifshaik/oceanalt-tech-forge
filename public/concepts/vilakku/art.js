@@ -211,7 +211,7 @@
         if (mid) {
           var ow = Math.min(bw * 0.6, 34), ox = bx + (bw - ow) / 2;
           t += '<rect x="' + f1(ox) + '" y="' + f1(wallTop + wh * 0.25) + '" width="' + f1(ow) + '" height="' + f1(wh * 0.72) + '" fill="' + deep + '"/><path d="M' + f1(ox - 3) + ' ' + f1(wallTop + wh * 0.27) + 'Q' + f1(ox + ow / 2) + ' ' + f1(wallTop - 4) + ' ' + f1(ox + ow + 3) + ' ' + f1(wallTop + wh * 0.27) + '" fill="none" stroke="' + lite + '" stroke-width="3"/>';
-          t += '<rect x="' + f1(ox) + '" y="' + f1(wallTop + wh * 0.25) + '" width="' + f1(ow) + '" height="' + f1(wh * 0.72) + '" fill="#ffb85a" opacity="' + Math.max(0.06, 0.3 - k * 0.05).toFixed(2) + '" class="win"/>';
+          t += '<rect x="' + f1(ox) + '" y="' + f1(wallTop + wh * 0.25) + '" width="' + f1(ow) + '" height="' + f1(wh * 0.72) + '" fill="#ffb85a" opacity="' + Math.max(0.04, 0.16 - k * 0.025).toFixed(2) + '" class="win"/>';
         } else if (q % 2 === 1) {
           var nw = bw * 0.46, nx = bx + (bw - nw) / 2 + 3;
           t += '<rect x="' + f1(nx) + '" y="' + f1(wallTop + wh * 0.22) + '" width="' + f1(nw) + '" height="' + f1(wh * 0.66) + '" fill="' + shade + '"/><rect x="' + f1(nx + 2) + '" y="' + f1(wallTop + wh * 0.3) + '" width="' + f1(nw - 4) + '" height="' + f1(wh * 0.55) + '" fill="' + deep + '" opacity=".75"/>';
@@ -221,10 +221,10 @@
         }
       }
       t += '<rect x="' + x0 + '" y="' + f1(yb - 5) + '" width="' + w + '" height="5" fill="' + shade + '"/><rect x="' + x0 + '" y="' + f1(yb - 7) + '" width="' + w + '" height="2" fill="' + lite + '"/><rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="url(#p-granite)" opacity=".55"/>';
-      t += '<rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="url(#g-side)"/>';
+      t += '<rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="url(#g-side)"/><rect x="' + x0 + '" y="' + f1(wallTop) + '" width="' + w + '" height="' + f1(yb - wallTop) + '" fill="#ffb35a" opacity="' + Math.max(0, 0.14 - k * 0.022).toFixed(3) + '"/>';
       // cornice (kapota) with kudu arches
       var cy = wallTop - 9;
-      t += '<rect x="' + (x0 - 10) + '" y="' + f1(cy) + '" width="' + (w + 20) + '" height="9" fill="' + lite + '"/><rect x="' + (x0 - 6) + '" y="' + f1(cy + 9) + '" width="' + (w + 12) + '" height="4" fill="' + deep + '" opacity=".8"/>';
+      t += '<rect x="' + (x0 - 10) + '" y="' + f1(cy) + '" width="' + (w + 20) + '" height="9" fill="' + lite + '"/><rect x="' + (x0 - 6) + '" y="' + f1(cy + 9) + '" width="' + (w + 12) + '" height="4" fill="' + deep + '" opacity=".45"/>';
       for (var kx = x0 + 6; kx < x0 + w - 6; kx += 22) t += '<path d="M' + f1(kx) + ' ' + f1(cy + 8) + 'a5 5 0 1 1 10 0" fill="none" stroke="' + shade + '" stroke-width="1.4"/>';
       // parapet (hara) of miniature pavilions
       var py = cy, ph = h * 0.26, pw = w - 8, px = x0 + 4;
@@ -249,12 +249,14 @@
     var c = '', top = yb, cw = 150;
     c += '<rect x="' + (cx - cw - 6) + '" y="' + (top - 20) + '" width="' + (2 * cw + 12) + '" height="22" fill="#b7b2a8"/><rect x="' + (cx - cw - 12) + '" y="' + (top - 24) + '" width="' + (2 * cw + 24) + '" height="6" fill="#cfcac0"/>';
     var vb = top - 24;
-    c += '<path d="M' + (cx - cw) + ' ' + vb + 'C' + (cx - cw) + ' ' + (vb - 54) + ' ' + (cx - cw + 34) + ' ' + (vb - 62) + ' ' + (cx - 70) + ' ' + (vb - 62) + 'H' + (cx + 70) + 'C' + (cx + cw - 34) + ' ' + (vb - 62) + ' ' + (cx + cw) + ' ' + (vb - 54) + ' ' + (cx + cw) + ' ' + vb + 'Z" fill="#aaa59c"/>';
+    c += '<path d="M' + (cx - cw) + ' ' + vb + 'C' + (cx - cw) + ' ' + (vb - 54) + ' ' + (cx - cw + 34) + ' ' + (vb - 62) + ' ' + (cx - 70) + ' ' + (vb - 62) + 'H' + (cx + 70) + 'C' + (cx + cw - 34) + ' ' + (vb - 62) + ' ' + (cx + cw) + ' ' + (vb - 54) + ' ' + (cx + cw) + ' ' + vb + 'Z" fill="#b3aa9b"/>';
     c += '<path d="M' + (cx - cw) + ' ' + vb + 'C' + (cx - cw) + ' ' + (vb - 54) + ' ' + (cx - cw + 34) + ' ' + (vb - 62) + ' ' + (cx - 70) + ' ' + (vb - 62) + 'H' + (cx + 70) + 'C' + (cx + cw - 34) + ' ' + (vb - 62) + ' ' + (cx + cw) + ' ' + (vb - 54) + ' ' + (cx + cw) + ' ' + vb + 'Z" fill="url(#g-side)"/>';
+    c += '<path d="M' + (cx - cw + 6) + ' ' + (vb - 30) + 'C' + (cx - cw + 14) + ' ' + (vb - 48) + ' ' + (cx - 100) + ' ' + (vb - 50) + ' ' + (cx - 60) + ' ' + (vb - 50) + 'H' + (cx + 60) + 'C' + (cx + 100) + ' ' + (vb - 50) + ' ' + (cx + cw - 14) + ' ' + (vb - 48) + ' ' + (cx + cw - 6) + ' ' + (vb - 30) + '" fill="none" stroke="#d8d0c2" stroke-width="2.5"/>';
+    for (var ax = cx - cw + 12; ax < cx + cw - 12; ax += 18) c += '<path d="M' + ax + ' ' + (vb - 2) + 'a6 7 0 1 1 12 0" fill="#6e675d" opacity=".55"/>';
     // ribs along the vault
     for (var rx = cx - cw + 24; rx < cx + cw - 10; rx += 26) c += '<path d="M' + rx + ' ' + vb + 'V' + (vb - 50) + '" stroke="#8b867d" stroke-width="2"/>';
     // central horseshoe window (nasi)
-    c += '<path d="M' + (cx - 30) + ' ' + vb + 'V' + (vb - 22) + 'A30 30 0 1 1 ' + (cx + 30) + ' ' + (vb - 22) + 'V' + vb + 'Z" fill="#cfc9be"/><path d="M' + (cx - 20) + ' ' + vb + 'V' + (vb - 20) + 'A20 20 0 1 1 ' + (cx + 20) + ' ' + (vb - 20) + 'V' + vb + 'Z" fill="#2a2620"/><path d="M' + (cx - 20) + ' ' + vb + 'V' + (vb - 20) + 'A20 20 0 1 1 ' + (cx + 20) + ' ' + (vb - 20) + 'V' + vb + 'Z" fill="#ffb85a" opacity=".2" class="win"/>';
+    c += '<path d="M' + (cx - 30) + ' ' + vb + 'V' + (vb - 22) + 'A30 30 0 1 1 ' + (cx + 30) + ' ' + (vb - 22) + 'V' + vb + 'Z" fill="#cfc9be"/><path d="M' + (cx - 20) + ' ' + vb + 'V' + (vb - 20) + 'A20 20 0 1 1 ' + (cx + 20) + ' ' + (vb - 20) + 'V' + vb + 'Z" fill="#2a2620"/><path d="M' + (cx - 20) + ' ' + vb + 'V' + (vb - 20) + 'A20 20 0 1 1 ' + (cx + 20) + ' ' + (vb - 20) + 'V' + vb + 'Z" fill="#ffb85a" opacity=".12" class="win"/>';
     // gable-end arches
     [cx - cw, cx + cw].forEach(function (ex, i) { var s = i ? -1 : 1; c += '<path d="M' + ex + ' ' + vb + 'q' + (s * -14) + ' -34 ' + (s * 6) + ' -50" fill="none" stroke="#cfcac0" stroke-width="4"/>'; });
     // finials (kalasam) on the ridge
@@ -265,7 +267,7 @@
     o.push('<g class="crown">' + c + '</g>');
 
     // warm lamp light washing up the tower
-    o.push('<path d="M506 600 L' + (cx - 160) + ' ' + (top - 90) + ' H' + (cx + 160) + ' L1094 600Z" fill="url(#g-warm)"/><ellipse cx="800" cy="900" rx="420" ry="420" fill="url(#g-glow)" class="wash"/>');
+    o.push('<ellipse cx="800" cy="900" rx="420" ry="420" fill="url(#g-glow)" class="wash"/>');
 
     // ---- ground, threshold, kolam ----
     o.push('<rect x="-2000" y="940" width="5600" height="200" fill="#1f1c19"/><rect x="-2000" y="940" width="5600" height="200" fill="url(#p-granite)"/>');

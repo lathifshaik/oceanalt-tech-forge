@@ -1167,7 +1167,7 @@ var A = (function () {
     var IDX = { 'new': 0, cooking: 1, ready: 2, out: 3, done: 3 };
     var base = o.when === 'asap' ? o.created + (o.mode === 'delivery' ? 40 : 25) * 60000 : o.when;
     if (o.status !== 'new' || kitchenLive() || Date.now() - o.created < 30000) {
-      var eta = o.status === 'cooking' && o.prepMins ? o.updated + o.prepMins * 60000 + (o.mode === 'delivery' ? 15 * 60000 : 0) : base;
+      var eta = o.status === 'cooking' && o.prepMins ? Math.max(base, o.updated + o.prepMins * 60000 + (o.mode === 'delivery' ? 15 * 60000 : 0)) : base;
       return { stage: o.status, idx: IDX[o.status] || 0, eta: eta, at: o.updated, by: o.status !== 'new' ? 'kitchen' : 'wait' };
     }
     var s = (Date.now() - o.created) / 1000, idx = s < 45 ? 1 : s < 65 ? 2 : 3;

@@ -3,7 +3,7 @@
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var esc = V.esc, RM = Art.RM;
+  var esc = V.esc, RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var MOBILE = /^(?:\+?61|0)4\d{8}$/, EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var DEMO = 'Demo only: no real booking, order or payment was made.';
   function cleanMobile(v) { return String(v || '').replace(/[\s()-]/g, ''); }
@@ -20,75 +20,6 @@
   }
   V.publishMenu();
 
-  /* ============ ART ============ */
-  document.body.insertAdjacentHTML('afterbegin', Art.defs());
-  $('#gopuram-slot').outerHTML = Art.gopuramScene();
-  $('#brand-lamp').outerHTML = Art.lampSVG('', '');
-  $('#garland-1').outerHTML = Art.garlandRow(3, 5);
-  $('#garland-2').outerHTML = Art.garlandRow(3, 41);
-  $('#tank-slot').outerHTML = Art.tank();
-  $('#foot-kolam').outerHTML = Art.kolamSVG(17, 3, 77, 'foot-kolam', { s: 28 });
-  $('#foot-lamp').outerHTML = Art.lampSVG('', '');
-  $('#divider-1').innerHTML = Art.kolamSVG(13, 1, 9, 'divider', { s: 30 });
-  var lr = ''; for (var i = 0; i < 9; i++) lr += Art.lampSVG('hall-lamp', ''); $('#lamp-row').innerHTML = lr;
-  var rs = document.documentElement.style;
-  // gold line-art pillars with chain lamps on the lime plaster hall; a cropped capital and lamp on smaller screens
-  var gp = Art.goldPillar(true);
-  $('#fn-pillars').innerHTML = '<div class="gp gp-l">' + gp + '</div><div class="gp gp-r">' + gp + '</div><div class="gp-orn">' + gp.replace(/viewBox="[^"]+"/, 'viewBox="-52 -6 330 470"') + '</div>';
-
-  // threshold kolam draws on load; others when they come into view
-  var floorK = $('.kolam-floor');
-  Art.primeKolam(floorK); setTimeout(function () { Art.drawKolam(floorK, 3800, 0); }, 500);
-  $$('.foot-kolam, .divider').forEach(function (k) { Art.primeKolam(k); });
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (!e.isIntersecting) return; io.unobserve(e.target);
-        if (e.target.id === 'coffee-art') e.target.classList.add('go'); else Art.drawKolam(e.target, 3000, 0);
-      });
-    }, { threshold: 0.3 });
-    $$('.foot-kolam, .divider, #coffee-art').forEach(function (k) { io.observe(k); });
-  } else { $$('.foot-kolam, .divider').forEach(function (k) { Art.drawKolam(k); }); }
-
-  /* ============ GATEWAY WALK-THROUGH ============ */
-  var gate = $('#top'), stage = $('#gate-stage'), gop = $('.gopuram'), gtext = $('#gate-text'), gfade = $('#gate-fade'), ghint = $('#gate-hint');
-  var origin = { x: 0, y: 0 }, smax = 6, ticking = false;
-  function layoutGate() {
-    gop.style.transform = ''; gtext.style.transform = '';
-    var sr0 = stage.getBoundingClientRect(), A = sr0.width / Math.max(1, sr0.height), VH = 975, VW = VH * A;
-    if (VW < 470) { VW = 470; VH = VW / A; }
-    gop.setAttribute('viewBox', (800 - VW / 2).toFixed(1) + ' ' + (1005 - VH).toFixed(1) + ' ' + VW.toFixed(1) + ' ' + VH.toFixed(1));
-    var sr = stage.getBoundingClientRect(), dr = $('#door').getBoundingClientRect();
-    gtext.style.setProperty('--dw', dr.width + 'px');
-    origin.x = dr.left - sr.left + dr.width / 2; origin.y = dr.top - sr.top + dr.height * 0.55;
-    gop.style.transformOrigin = origin.x + 'px ' + origin.y + 'px';
-    smax = Math.max(sr.width / dr.width, sr.height / dr.height) * 1.5;
-    gtext.style.left = (dr.left - sr.left) + 'px'; gtext.style.top = (dr.top - sr.top) + 'px';
-    gtext.style.width = dr.width + 'px'; gtext.style.height = dr.height + 'px';
-    gtext.style.transformOrigin = (dr.width / 2) + 'px ' + (dr.height * 0.55) + 'px';
-    walk();
-  }
-  function walk() {
-    ticking = false;
-    if (RM) return;
-    var total = gate.offsetHeight - stage.offsetHeight;
-    var p = Math.min(1, Math.max(0, -gate.getBoundingClientRect().top / (total || 1)));
-    var e = p * p * (3 - 2 * p), s = 1 + (smax - 1) * Math.pow(e, 2.1);
-    gop.style.transform = 'scale(' + s.toFixed(4) + ')';
-    gtext.style.transform = 'scale(' + s.toFixed(4) + ')';
-    gtext.style.opacity = Math.max(0, 1 - p * 3.2).toFixed(3);
-    gtext.style.visibility = p > 0.33 ? 'hidden' : '';
-    gfade.style.opacity = Math.min(1, Math.max(0, (p - 0.55) / 0.4)).toFixed(3);
-    ghint.style.opacity = Math.max(0, 1 - p * 6).toFixed(3);
-    // corridor parallax: far pillars drift slower than the page
-    var cr = $('#aisle').getBoundingClientRect();
-    rs.setProperty('--par', (cr.top * 0.06).toFixed(1) + 'px');
-  }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(walk); } }, { passive: true });
-  window.addEventListener('resize', function () { layoutGate(); });
-  layoutGate();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutGate);
-
   /* phone menu */
   var mt = $('#menu-toggle'), pn = $('#phone-nav');
   function closeNav() { pn.hidden = true; mt.setAttribute('aria-expanded', 'false'); }
@@ -96,14 +27,15 @@
   pn.addEventListener('click', function (e) { if (e.target.closest('a')) closeNav(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pn.hidden) { closeNav(); mt.focus(); } });
 
-  /* ============ MENU CORRIDOR ============ */
-  var filt = { cat: 'all', diet: [], q: '', fav: false };
-  var TONES = { tiffin: '#7c5220', leaf: '#2f5b37', curries: '#7a2418', rice: '#6b4a1e', sweets: '#8a4a12', drinks: '#3a2f27' };
-  var plateCache = {};
-  function plateFor(d) { return plateCache[d.id] || (plateCache[d.id] = Art.plate(V.hash(d.id) % 9973, TONES[d.cat])); }
-  var heartSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
-  $('#cat-chips').innerHTML = '<button class="fchip" data-cat="all" aria-pressed="true">All</button>' + V.CATS.map(function (c) { return '<button class="fchip" data-cat="' + c.id + '" aria-pressed="false">' + c.name + '</button>'; }).join('');
-  $('#diet-chips').innerHTML = [['V', 'Vegetarian'], ['VG', 'Vegan'], ['GF', 'Gluten free'], ['NF', 'Nut free'], ['FAV', 'Favourites']].map(function (d) { return '<button class="fchip" data-diet="' + d[0] + '" aria-pressed="false">' + d[1] + '</button>'; }).join('');
+  /* ============ MENU ============ */
+  var filt = { cat: 'tiffin', diet: [], q: '', fav: false };
+  var SPICE = ['', 'Mild', 'Medium', 'Hot'];
+  $('#cat-chips').innerHTML = V.CATS.map(function (c) { return '<button class="cat" type="button" data-cat="' + c.id + '" aria-pressed="' + (c.id === filt.cat) + '">' + c.name + '</button>'; }).join('');
+  $('#diet-chips').innerHTML = [['V', 'Vegetarian'], ['VG', 'Vegan'], ['GF', 'Gluten free'], ['NF', 'Nut free'], ['FAV', 'Saved']].map(function (d) { return '<button class="fchip" type="button" data-diet="' + d[0] + '" aria-pressed="false">' + d[1] + '</button>'; }).join('');
+  // the filter panel stays open on wide screens, and is a closed disclosure on phones
+  var mf = $('#mfilters'), wide = window.matchMedia('(min-width: 901px)');
+  function syncFilters() { if (wide.matches) mf.open = true; }
+  syncFilters(); if (wide.addEventListener) wide.addEventListener('change', syncFilters);
   function cartQty(id, s) { var l = (s || V.load()).cart.filter(function (x) { return x.id === id; })[0]; return l ? l.qty : 0; }
   function match(d, s) {
     if (filt.q) { var q = filt.q.toLowerCase(); if ((d.name + ' ' + d.desc).toLowerCase().indexOf(q) < 0) return false; }
@@ -120,59 +52,43 @@
     if (d.dineIn) return '<span class="tag">Dine in, weekend lunch</span>';
     if (d.soldOut) return '<span class="tag sold">Sold out today</span>';
     if (qty) return '<span class="stepper"><button type="button" data-dec="' + d.id + '" aria-label="Remove one ' + esc(d.name) + '">&minus;</button><output aria-live="polite" aria-label="' + esc(d.name) + ' in your order">' + qty + '</output><button type="button" data-inc="' + d.id + '" aria-label="Add one more ' + esc(d.name) + '">+</button></span>';
-    return '<button class="btn btn-brass btn-sm" type="button" data-add="' + d.id + '">Add<span class="sr"> ' + esc(d.name) + '</span></button>';
+    return '<button class="btn btn-add" type="button" data-add="' + d.id + '">Add<span class="sr"> ' + esc(d.name) + '</span></button>';
   }
   function card(d, s) {
     var marks = d.diet.map(function (m) { return '<abbr title="' + V.DIET[m] + '">' + m + '</abbr>'; }).join('');
-    var sp = d.spice ? '<span class="spice" role="img" aria-label="Spice ' + d.spice + ' of 3">' + [1, 2, 3].map(function (n) { return '<i class="' + (n <= d.spice ? 'on' : '') + '"></i>'; }).join('') + '</span>' : '';
+    var sp = d.spice ? '<span class="spice">' + SPICE[d.spice] + '</span>' : '';
     var fav = s.favs.indexOf(d.id) > -1;
-    return '<article class="tab' + (d.soldOut ? ' is-sold' : '') + '" data-id="' + d.id + '">' + plateFor(d) +
-      '<div><h4>' + esc(d.name) + '</h4><p class="desc">' + esc(d.desc) + '</p><p class="meta">' + marks + sp + '</p></div>' +
-      '<div class="tab-foot"><span class="price">' + V.price(d.price) + '</span><span class="act">' + act(d, cartQty(d.id, s)) + '</span></div>' +
-      '<button class="heart" type="button" data-fav="' + d.id + '" aria-pressed="' + fav + '" aria-label="Save ' + esc(d.name) + ' to favourites">' + heartSVG + '</button></article>';
-  }
-  function feature(cat) {
-    if (cat === 'tiffin') return '<div class="bay-feature"><figure class="niche-photo"><img src="dosa.webp" alt="A crisp masala dosa on a steel plate, with sambar and chutneys." width="1280" height="720" loading="lazy"><figcaption>Masala dosa, off the tawa.</figcaption></figure><div><p>The batter is rice and urad dal, soaked, ground and left to ferment overnight. That gives the dosa its sour edge and the crisp, lacy shell.</p><p>Tiffin is served all night, not just in the morning.</p></div></div>';
-    if (cat === 'leaf') return '<div class="bay-feature"><figure class="niche-photo"><img src="leaf.webp" alt="A banana-leaf lunch from above: rice in the centre with small heaps of curries, poriyal, pickle and appalam around it." width="1280" height="720" loading="lazy"><figcaption>Weekend banana-leaf lunch.</figcaption></figure><div><p>Saturday and Sunday, 12 to 3. One set meal served on a banana leaf, with refills of rice, sambar and rasam. Eat with your right hand if you like. Cutlery is always on the table.</p><p><button class="btn btn-red btn-sm" type="button" data-leaf>Book weekend lunch</button></p></div></div>';
-    return '';
+    return '<article class="dish' + (d.soldOut ? ' is-sold' : '') + '" data-id="' + d.id + '"><div class="d-main"><h4>' + esc(d.name) + '</h4><p class="desc">' + esc(d.desc) + '</p>' +
+      '<p class="meta"><span>' + marks + '</span>' + sp + '<button class="save" type="button" data-fav="' + d.id + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Remove ' : 'Save ') + esc(d.name) + (fav ? ' from saved dishes' : ' to saved dishes') + '">' + (fav ? 'Saved' : 'Save') + '</button></p></div>' +
+      '<div class="d-side"><span class="price">' + V.price(d.price) + '</span><span class="act">' + act(d, cartQty(d.id, s)) + '</span></div></article>';
   }
   function renderBays() {
-    var s = V.load(), html = '', any = false;
+    var s = V.load(), html = '', any = false, searching = !!(filt.q || filt.diet.length);
     V.CATS.forEach(function (c) {
-      if (filt.cat !== 'all' && filt.cat !== c.id) return;
+      if (!searching && filt.cat !== c.id) return;
       var items = V.MENU.map(function (d) { return V.dish(d.id, s); }).filter(function (d) { return d.cat === c.id && match(d, s); });
       if (!items.length) return; any = true;
-      html += '<section class="bay" id="bay-' + c.id + '" aria-labelledby="bh-' + c.id + '"><div class="bay-body"><div class="bay-title"><h3 id="bh-' + c.id + '">' + c.name + '</h3><p>' + c.note + '</p></div>' + (filt.q || filt.diet.length ? '' : feature(c.id)) +
-        '<div class="dishes">' + items.map(function (d) { return card(d, s); }).join('') + '</div></div></section>';
+      html += '<section class="cat-sec" id="bay-' + c.id + '" aria-labelledby="bh-' + c.id + '"><div class="cat-title"><h3 id="bh-' + c.id + '">' + c.name + '</h3><p>' + c.note + '</p></div>' +
+        items.map(function (d) { return card(d, s); }).join('') + '</section>';
     });
     $('#bays').innerHTML = html; $('#menu-empty').hidden = any;
-    layColonnade();
+    $$('#cat-chips .cat').forEach(function (x) { x.setAttribute('aria-pressed', String(!searching && x.dataset.cat === filt.cat)); });
   }
-  // photoreal pillars down both sides of the corridor: near ones lit, far ones smaller and darker
-  var colH = 0;
-  function layColonnade() {
-    var aisle = $('#aisle'); if (!aisle) return;
-    var H = aisle.offsetHeight, pw = parseFloat(getComputedStyle(aisle).getPropertyValue('--pw')) || 150;
-    if (Math.abs(H - colH) < 4 && aisle.dataset.pw === String(pw)) return;
-    colH = H; aisle.dataset.pw = pw;
-    var ph = pw * 1400 / 602, step = ph + pw * 0.9, n = Math.max(1, Math.ceil(H / step)), h = '';
-    for (var i = 0; i < n; i++) {
-      var top = 30 + i * step;
-      h += '<div class="pil far" style="top:' + Math.round(top + step / 2 - ph * 0.3) + 'px"><img src="pillar.webp" alt="" loading="lazy" decoding="async"></div>';
-      if (top + ph * 0.6 < H) h += '<div class="pil near" style="top:' + Math.round(top) + 'px"><img src="pillar.webp" alt="" loading="lazy" decoding="async"></div>';
-    }
-    $$('.colonnade', aisle).forEach(function (c) { c.innerHTML = h; });
+  function renderLeaf() {
+    var el = $('#leaf-list'); if (!el) return;
+    var s = V.load(), note = { b1: 'Rice, sambar, rasam, two poriyal, kootu, avial, appalam, pickle, curd and payasam.', b2: 'The vegetarian meal plus Chettinad chicken and meen kuzhambu.', b3: 'For under 12s.', b4: 'Over twenty dishes on the one leaf. First Sunday of the month.' };
+    el.innerHTML = ['b1', 'b2', 'b3', 'b4'].map(function (id) { var d = V.dish(id, s); return d ? '<li><span>' + esc(d.name) + '<small>' + note[id] + '</small></span><span class="p">' + V.price(d.price) + '</span></li>' : ''; }).join('');
   }
-  window.addEventListener('resize', function () { layColonnade(); });
   function refreshCard(id) {
-    var el = $('.tab[data-id="' + id + '"]'); if (!el) return;
+    var el = $('.dish[data-id="' + id + '"]'); if (!el) return;
     var d = V.dish(id), s = V.load();
     $('.act', el).innerHTML = act(d, cartQty(id, s));
   }
   $('#cat-chips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-cat]'); if (!b) return;
-    filt.cat = b.dataset.cat; $$('[data-cat]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-    renderBays(); var m = $('#bays'); if (m.getBoundingClientRect().top < 0) m.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+    filt.cat = b.dataset.cat; filt.q = ''; filt.diet = []; $('#q').value = '';
+    $$('[data-diet]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+    renderBays(); var m = $('.menu-main'), top = m.getBoundingClientRect().top; if (top < 130 || top > window.innerHeight * .7) m.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
   });
   $('#diet-chips').addEventListener('click', function (e) {
     var b = e.target.closest('[data-diet]'); if (!b) return;
@@ -183,14 +99,21 @@
   var qt; $('#q').addEventListener('input', function (e) { clearTimeout(qt); qt = setTimeout(function () { filt.q = e.target.value.trim(); renderBays(); }, 150); });
   $('#bays').addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;
-    if (t.dataset.add) { setQty(t.dataset.add, 1); var inc = $('.tab[data-id="' + t.dataset.add + '"] [data-inc]'); if (inc) inc.focus(); }
+    if (t.dataset.add) { setQty(t.dataset.add, 1); var inc = $('.dish[data-id="' + t.dataset.add + '"] [data-inc]'); if (inc) inc.focus(); }
     else if (t.dataset.inc) setQty(t.dataset.inc, cartQty(t.dataset.inc) + 1);
-    else if (t.dataset.dec) { var id = t.dataset.dec, q = cartQty(id) - 1; setQty(id, q); if (q <= 0) { var add = $('.tab[data-id="' + id + '"] [data-add]'); if (add) add.focus(); } }
+    else if (t.dataset.dec) { var id = t.dataset.dec, q = cartQty(id) - 1; setQty(id, q); if (q <= 0) { var add = $('.dish[data-id="' + id + '"] [data-add]'); if (add) add.focus(); } }
     else if (t.dataset.fav) {
       var on;
       V.update(function (s) { var i = s.favs.indexOf(t.dataset.fav); if (i > -1) s.favs.splice(i, 1); else s.favs.push(t.dataset.fav); on = i < 0; });
-      t.setAttribute('aria-pressed', String(on));
-    } else if (t.hasAttribute('data-leaf')) bookLeaf();
+      var nm = t.closest('.dish').querySelector('h4').textContent;
+      t.setAttribute('aria-pressed', String(on)); t.textContent = on ? 'Saved' : 'Save';
+      t.setAttribute('aria-label', (on ? 'Remove ' : 'Save ') + nm + (on ? ' from saved dishes' : ' to saved dishes'));
+    }
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-leaf]')) bookLeaf();
+    var tf = e.target.closest('[data-tiffin]'); if (tf) { filt.cat = 'tiffin'; filt.q = ''; filt.diet = []; $('#q').value = ''; $$('[data-diet]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); renderBays(); }
+    var oo = e.target.closest('[data-open-order],a[href="#order"]'); if (oo) { e.preventDefault(); openDrawer(oo); }
   });
 
   /* ============ CART ============ */
@@ -208,17 +131,36 @@
   }
   function afterCart() {
     var s = V.load(), n = s.cart.reduce(function (a, l) { return a + l.qty; }, 0);
-    $('#cart-n').textContent = n;
+    $('#cart-n').textContent = n; $('#bar-n').textContent = n;
     $('#cart-btn').setAttribute('aria-label', 'Your order, ' + n + ' item' + (n === 1 ? '' : 's'));
-    var lamps = $$('#lamp-row .lamp-svg'), visible = lamps.filter(function (l) { return l.offsetParent !== null; }).length || lamps.length;
-    lamps.forEach(function (l, i) { l.classList.toggle('lit', i < n); });
-    $('#order').style.setProperty('--heat', Math.min(1, n / visible).toFixed(2));
+    if (n > 0 && ov !== 'cart') ov = 'cart';
     if (ov === 'cart') renderOrder();
   }
 
-  /* ============ ORDER PANEL (the niche) ============ */
+  /* ============ ORDER DRAWER and PANEL ============ */
   var ov = 'cart', od = { type: 'pickup', street: '', suburb: '', postcode: '', when: 'asap', at: '', name: '', mobile: '', email: '', promo: '', promoOk: false, promoMsg: '', tip: 0, errors: {} }, lastOrder = null;
   var panel = $('#order-panel');
+  var drawer = $('#drawer'), scrim = $('#scrim'), drawerOpener = null, drawerOn = false;
+  var INERT = ['.label-line', '.hdr', 'main', 'footer.foot', '#bar', '#chips'];
+  function setInert(on) { INERT.forEach(function (q) { var el = $(q); if (el) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } }); }
+  function openDrawer(from) {
+    if (drawerOn) return;
+    drawerOn = true; drawerOpener = from || document.activeElement;
+    drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    setInert(true); document.body.style.overflow = 'hidden'; closeNav();
+    panel.scrollTop = 0; panel.focus({ preventScroll: true });
+  }
+  function closeDrawer(noFocus) {
+    if (!drawerOn) return;
+    drawerOn = false; drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    setInert(false); document.body.style.overflow = '';
+    if (!noFocus && drawerOpener && document.contains(drawerOpener) && drawerOpener.focus) drawerOpener.focus({ preventScroll: true });
+  }
+  $('#cart-btn').addEventListener('click', function (e) { openDrawer(e.currentTarget); });
+  $('#bar-order').addEventListener('click', function (e) { openDrawer(e.currentTarget); });
+  $('#drawer-x').addEventListener('click', function () { closeDrawer(); });
+  scrim.addEventListener('click', function () { closeDrawer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawerOn && !appOpen) closeDrawer(); });
   function fees(s) {
     var lines = cartLines(s), sub = lines.reduce(function (a, l) { return a + l.d.price * l.qty; }, 0);
     var disc = od.promoOk ? Math.round(sub * 10) / 100 : 0, fee = od.type === 'delivery' ? 7.5 : 0, tip = od.type === 'delivery' ? od.tip : 0;
@@ -257,12 +199,12 @@
     var s = V.load(), f = fees(s), h = '';
     if (ov === 'cart') {
       if (!f.lines.length) {
-        h = '<h3>Your order</h3><p>Nothing here yet. Add dishes from the menu and each one lights a lamp.</p><div class="actions"><a class="btn btn-ink" href="#menu">Go to the menu</a>' + (s.mine.orders.length ? '<a class="btn btn-ghost" href="#/orders">Past orders</a>' : '') + '</div>';
+        h = '<h3>Your order</h3><p>Nothing here yet. Add dishes from the menu and they will show up here.</p><div class="actions"><a class="btn btn-red" href="#menu">Go to the menu</a>' + (s.mine.orders.length ? '<a class="btn btn-ghost" href="#/orders">Past orders</a>' : '') + '</div>';
       } else {
         var sold = f.lines.filter(function (l) { return l.d.soldOut; });
         h = '<div class="panel-head"><h3 style="margin:0">Your order</h3><span class="note">' + f.lines.reduce(function (a, l) { return a + l.qty; }, 0) + ' items</span></div><ul class="lines">' +
           f.lines.map(function (l) {
-            return '<li class="line"><div><div class="nm">' + esc(l.d.name) + '</div><div class="sub">' + V.money(l.d.price) + ' each, ' + V.money(l.d.price * l.qty) + (l.d.soldOut ? ' <b style="color:var(--err)">Sold out. Remove it to check out.</b>' : '') + '</div></div>' +
+            return '<li class="line"><div><div class="nm">' + esc(l.d.name) + '</div><div class="sub">' + V.money(l.d.price) + ' each, ' + V.money(l.d.price * l.qty) + (l.d.soldOut ? ' <b class="err">Sold out. Remove it to check out.</b>' : '') + '</div></div>' +
               '<span class="stepper"><button type="button" data-cdec="' + l.id + '" aria-label="Remove one ' + esc(l.d.name) + '">&minus;</button><output>' + l.qty + '</output><button type="button" data-cinc="' + l.id + '" aria-label="Add one more ' + esc(l.d.name) + '"' + (l.d.soldOut ? ' disabled' : '') + '>+</button></span>' +
               '<details' + (l.notes ? ' open' : '') + '><summary>' + (l.notes ? 'Note for the kitchen' : 'Add a note') + '</summary><label class="sr" for="note-' + l.id + '">Note for ' + esc(l.d.name) + '</label><textarea id="note-' + l.id + '" data-note="' + l.id + '" maxlength="140" placeholder="For example: less chilli, no onion">' + esc(l.notes) + '</textarea></details></li>';
           }).join('') + '</ul>' + totalsHTML(f) +
@@ -337,6 +279,7 @@
     od.errors = e; return !Object.keys(e).length;
   }
   panel.addEventListener('click', function (e) {
+    var lk = e.target.closest('a'); if (lk) { closeDrawer(true); return; }
     var t = e.target.closest('button'); if (!t) return;
     if (t.dataset.go) { if (ov === 'details') readCo(); ov = t.dataset.go; od.errors = {}; renderOrder(true); }
     else if (t.dataset.cinc) setQty(t.dataset.cinc, cartQty(t.dataset.cinc) + 1);
@@ -421,7 +364,7 @@
   function brandOf(n) { if (/^3[47]/.test(n)) return 'Amex'; if (/^4/.test(n)) return 'Visa'; if (/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(n)) return 'Mastercard'; return ''; }
   function payment(el, amount, cta, onPaid) {
     var k = 'p' + (++payN);
-    el.innerHTML = '<div class="pay"><p class="testmode">Test mode. No card is charged and no money moves.</p>' +
+    el.innerHTML = '<div class="pay"><span class="testmode">Test mode</span><p class="testmode-note">No card is charged and no money moves.</p>' +
       '<div class="wallets" data-w><button type="button" class="wallet apple" data-wallet="apple">Apple Pay</button><button type="button" class="wallet google" data-wallet="google">Google Pay</button></div><div data-sheet hidden></div>' +
       '<div class="or">or pay by card</div><form data-card novalidate>' +
       '<div class="field"><label for="' + k + '-n">Card number</label><div class="cardnum"><input id="' + k + '-n" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" aria-describedby="' + k + '-nh ' + k + '-ne"><span class="brand-b" hidden></span></div><span class="hint" id="' + k + '-nh">Test card 4242 4242 4242 4242. Use 4000 0000 0000 0002 to see a decline.</span><span class="err" id="' + k + '-ne"></span></div>' +
@@ -471,7 +414,7 @@
       var b = e.target.closest('[data-wallet]'); if (!b) return;
       var name = b.dataset.wallet === 'apple' ? 'Apple Pay' : 'Google Pay';
       w.hidden = true; sh.hidden = false;
-      sh.innerHTML = '<div class="sheet" role="group" aria-label="' + name + ', test mode"><p style="margin:0"><b>' + name + '</b>, test mode</p><p class="amt">' + V.money(amount) + '</p><p class="note">Pay Vilakku. Nothing is charged.</p><div class="actions" style="justify-content:center"><button class="btn btn-ink" type="button" data-ok>Confirm with ' + name + '</button><button class="linkbtn" type="button" data-no>Cancel</button></div></div>';
+      sh.innerHTML = '<div class="sheet" role="group" aria-label="' + name + ', test mode"><span class="testmode">Test mode</span><p style="margin:0"><b>' + name + '</b></p><p class="amt">' + V.money(amount) + '</p><p class="note">Pay Vilakku. Nothing is charged.</p><div class="actions"><button class="btn btn-red" type="button" data-ok>Confirm with ' + name + '</button><button class="linkbtn" type="button" data-no>Cancel</button></div></div>';
       $('[data-ok]', sh).focus();
       $('[data-no]', sh).onclick = function () { sh.hidden = true; w.hidden = false; b.focus(); };
       $('[data-ok]', sh).onclick = function () {
@@ -486,7 +429,12 @@
   var lastDay = new Date(today); lastDay.setDate(lastDay.getDate() + 59);
   var bk = { step: 1, date: null, party: 2, t: null, seating: 'any', name: '', mobile: '', email: '', occasion: '', notes: '', sms: true, errors: {}, month: 0, done: null };
   var SEATS = { any: 'No preference', hall: 'In the hall, between the pillars', window: 'By the front windows', counter: 'At the dosa counter' };
-  var bc = $('#book-card'), tankEl = $('.tank');
+  var bc = $('#book-card');
+  var STEPN = ['Table', 'Time', 'Details', 'Review'];
+  function progHTML() {
+    if (bk.step > 4) return '<div class="prog"><p><span>Confirmed</span></p><div class="prog-line" aria-hidden="true"><i style="width:100%"></i></div></div>';
+    return '<div class="prog"><p><span>Step ' + bk.step + ' of 4</span><span>' + STEPN[bk.step - 1] + '</span></p><div class="prog-line" aria-hidden="true"><i style="width:' + bk.step * 25 + '%"></i></div></div>';
+  }
   function dayOK(k, party) { var d = V.parseKey(k); if (d < today || d > lastDay || d.getDay() === 1) return false; return V.slotsFor(k, party).some(function (s) { return s.status === 'open' || s.status === 'last'; }); }
   function tToHHMM(t) { return V.pad(Math.floor(t / 60)) + ':' + V.pad(t % 60); }
   function hhmmToT(h) { var a = h.split(':'); return +a[0] * 60 + +a[1]; }
@@ -497,12 +445,14 @@
     h += '<div class="cal-head"><button class="cal-nav" type="button" data-mon="-1" aria-label="Previous month"' + (bk.month <= 0 ? ' disabled' : '') + '>&lsaquo;</button><b id="cal-lbl" aria-live="polite">' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][base.getMonth()] + ' ' + base.getFullYear() + '</b><button class="cal-nav" type="button" data-mon="1" aria-label="Next month"' + (bk.month >= maxM ? ' disabled' : '') + '>&rsaquo;</button></div>';
     h += '<div class="cal" role="group" aria-labelledby="cal-lbl">' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(function (d) { return '<span class="dow" aria-hidden="true">' + d + '</span>'; }).join('');
     for (var i = 0; i < start; i++) h += '<span></span>';
+    var padEnd = (7 - (start + dim) % 7) % 7;
     for (var d = 1; d <= dim; d++) {
       var dt = new Date(base.getFullYear(), base.getMonth(), d), k = V.dayKey(dt), ok = dayOK(k, bk.party), dow = dt.getDay();
       var why = dow === 1 ? ', closed Mondays' : !ok ? ', not available' : (dow === 0 || dow === 6) ? ', lunch and dinner' : '';
       h += '<button type="button" data-day="' + k + '"' + (ok ? '' : ' disabled') + ' class="' + ((dow === 0 || dow === 6) ? 'wk' : '') + '" aria-pressed="' + (bk.date === k) + '" aria-label="' + V.fmtDayLong(k) + why + '">' + d + '</button>';
     }
-    return h + '</div><p class="note" style="margin-top:4px">Green-edged days have banana-leaf lunch as well as dinner.</p>';
+    for (var z = 0; z < padEnd; z++) h += '<span></span>';
+    return h + '</div><p class="note" style="margin-top:4px">Days with a dot also have banana-leaf lunch.</p>';
   }
   function bField(id, label, type, ac, hint) {
     var err = bk.errors[id] || '';
@@ -511,8 +461,6 @@
   function slotLabel() { return bk.t != null ? V.fmtTime(bk.t) : ''; }
   function renderBook(focus) {
     var h = '';
-    tankEl.setAttribute('data-step', bk.step);
-    $$('#tank-steps li').forEach(function (li, i) { li.classList.toggle('done', i + 1 < bk.step); if (i + 1 === bk.step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
     if (bk.step === 1) {
       h = '<h3 tabindex="-1" id="bk-h">Choose a date and party size</h3>' +
         '<fieldset><legend class="legend-l">How many people?</legend><div class="party choices">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return '<label class="choice"><input type="radio" name="party" value="' + n + '"' + (bk.party === n ? ' checked' : '') + '><span>' + n + '</span></label>'; }).join('') + '</div><p class="note" style="margin-top:8px">11 or more? <a href="#functions">Ask about functions</a>. Groups of 6 to 10 pay a A$20 a head deposit.</p></fieldset>' +
@@ -557,7 +505,7 @@
         '<p class="note">Cancel or change up to 24 hours before at no cost' + (b.deposit ? ', and your deposit is refunded in full' : '') + '. Within 24 hours, please call us on (02) 5550 4127.</p>' +
         '<div class="actions"><button class="btn btn-ink" type="button" data-ics="' + b.id + '">Add to calendar</button><a class="btn btn-ghost" href="#/booking/' + b.id + '">Change or cancel</a><button class="linkbtn" type="button" data-again>Make another booking</button></div><p class="demo-note">' + DEMO + '</p>';
     }
-    bc.innerHTML = h;
+    bc.innerHTML = progHTML() + h;
     if (bk.step === 4 && bk.party >= 6) payment($('#bk-pay'), bk.party * 20, 'Pay ' + V.money(bk.party * 20) + ' deposit and book', function (p) { confirmBooking(p); });
     if (focus) { var hd = $('#bk-h'); if (hd) hd.focus(); }
   }
@@ -677,7 +625,7 @@
     if (!a || !os.length) { el.hidden = true; return; }
     el.hidden = false;
     el.innerHTML = '<h3>Welcome back' + (a.name ? ', ' + esc(a.name.split(' ')[0]) : '') + '. Your recent orders</h3><div class="recent-list">' + os.map(function (o) {
-      return '<div class="recent-card"><b>' + o.id + '</b> <span class="status ' + o.status + '">' + esc(V.statusLabel(o)) + '</span><div>' + esc(o.items.map(function (i) { return i.qty + ' x ' + i.name; }).join(', ')) + '</div><div class="row"><button class="btn btn-brass btn-sm" type="button" data-reorder="' + o.id + '">Reorder</button><a class="btn btn-line btn-sm" href="#/order/' + o.id + '">View</a></div></div>';
+      return '<div class="recent-card"><b>' + o.id + '</b> <span class="status ' + o.status + '">' + esc(V.statusLabel(o)) + '</span><div>' + esc(o.items.map(function (i) { return i.qty + ' x ' + i.name; }).join(', ')) + '</div><div class="row"><button class="btn btn-red btn-sm" type="button" data-reorder="' + o.id + '">Reorder</button><a class="btn btn-ghost btn-sm" href="#/order/' + o.id + '">View</a></div></div>';
     }).join('') + '</div>';
   }
   $('#recent').addEventListener('click', function (e) { var t = e.target.closest('[data-reorder]'); if (t) reorder(t.dataset.reorder); });
@@ -693,7 +641,7 @@
     });
     ov = 'cart'; renderBays(); afterCart(); closeApp(); renderOrder();
     if (skipped.length) panel.insertAdjacentHTML('afterbegin', '<p class="alert err">Sold out today, so not added: ' + esc(skipped.join(', ')) + '.</p>');
-    $('#order').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); panel.focus({ preventScroll: true });
+    openDrawer(document.activeElement);
   }
 
   /* ============ APP VIEWS (hash routes) ============ */
@@ -702,18 +650,18 @@
     if (!appOpen) return;
     appOpen = false; app.hidden = true; document.body.style.overflow = '';
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    window.scrollTo(0, savedY); layoutGate();
+    window.scrollTo(0, savedY);
   }
   function route() {
     var h = location.hash;
     if (h.indexOf('#/') !== 0) { if (appOpen) { appOpen = false; app.hidden = true; document.body.style.overflow = ''; } return; }
     if (!appOpen) { savedY = window.scrollY; }
-    appOpen = true; app.hidden = false; document.body.style.overflow = 'hidden'; closeNav();
+    closeDrawer(true); appOpen = true; app.hidden = false; document.body.style.overflow = 'hidden'; closeNav();
     renderApp(true);
   }
   function appShell(cur, body) {
     var tabs = [['#/account', 'Account'], ['#/orders', 'Orders'], ['#/bookings', 'Bookings']];
-    return '<div class="app-bar"><a class="brand" href="#top" data-close>Vilakku</a><span style="margin-left:auto"></span><button class="btn btn-line btn-sm" type="button" data-close>Back to the restaurant</button></div>' +
+    return '<div class="app-bar"><a class="brand" href="#top" data-close>Vilakku</a><span style="margin-left:auto"></span><button class="btn btn-ghost btn-sm" type="button" data-close>Back to the restaurant</button></div>' +
       '<div class="app-main"><nav class="app-tabs" aria-label="Your account">' + tabs.map(function (t) { return '<a href="' + t[0] + '"' + (cur === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>' + body +
       '<p class="demo-note" style="margin-top:30px">Sample design by Oceanalt. Vilakku is a fictional restaurant. Demo only: no real booking, order or payment is made.</p></div>';
   }
@@ -733,7 +681,7 @@
           '<div class="card"><h3>Saved addresses</h3>' + (a.addresses.length ? '<ul class="addr-list">' + a.addresses.map(function (x, i) { return '<li><span>' + esc(x.street + ', ' + x.suburb + ' ' + x.postcode) + '</span><button class="linkbtn" type="button" data-addr-del="' + i + '">Remove</button></li>'; }).join('') + '</ul>' : '<p class="note">None yet. Addresses you deliver to are saved here.</p>') +
           '<form id="ad-form" novalidate><div class="row3"><div class="field"><label for="ad-street">Street</label><input id="ad-street" name="street" autocomplete="street-address"></div><div class="field"><label for="ad-suburb">Suburb</label><input id="ad-suburb" name="suburb" autocomplete="address-level2"></div><div class="field"><label for="ad-pc">Postcode</label><input id="ad-pc" name="pc" inputmode="numeric" autocomplete="postal-code"></div></div><span class="err" id="ad-e" role="alert"></span><button class="btn btn-ghost" type="submit">Add address</button></form></div>' +
           '<div class="card"><h3>Favourites</h3>' + (favs.length ? '<ul class="addr-list">' + favs.map(function (d) { return '<li><span>' + esc(d.name) + ' <span class="note">' + V.price(d.price) + (d.soldOut ? ', sold out today' : '') + '</span></span>' + (d.dineIn || d.soldOut ? '' : '<button class="linkbtn" type="button" data-fav-add="' + d.id + '">Add to order</button>') + '</li>'; }).join('') + '</ul>' : '<p class="note">Tap the heart on any dish to save it here.</p>') + '</div>' +
-          '<div class="actions"><a class="btn btn-ghost" href="#/orders">Order history</a><a class="btn btn-ghost" href="#/bookings">My bookings</a><button class="btn btn-ink" type="button" data-signout>Sign out</button></div>';
+          '<div class="actions"><a class="btn btn-ghost" href="#/orders">Order history</a><a class="btn btn-ghost" href="#/bookings">My bookings</a><button class="btn btn-ghost" type="button" data-signout>Sign out</button></div>';
       }
     } else if (h === '#/orders') {
       cur = '#/orders';
@@ -895,5 +843,5 @@
   setInterval(autoTick, 3000);
 
   /* ============ START ============ */
-  renderBays(); afterCart(); renderOrder(); renderBook(); renderChips(); renderRecent(); applyDiet(); route();
+  renderBays(); renderLeaf(); afterCart(); renderOrder(); renderBook(); renderChips(); renderRecent(); applyDiet(); route();
 })();

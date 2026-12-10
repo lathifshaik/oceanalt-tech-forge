@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lumen Cuff · A wrist dial concept</title>
+<meta name="description" content="Lumen Cuff: an original 3D wrist dial concept by Oceanalt. Twist the ring to choose, press the core to project. Not a real product." />
+<meta name="theme-color" content="#0b0c0f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root { --accent: #ff6a2b; --ink: #eceef2; --dim: #8b919c; --bg: #0b0c0f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden; }
+  body { font: 400 15px/1.45 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .glow { position: fixed; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 52%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%); transition: background .6s; pointer-events: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+  canvas.over-bezel { cursor: ew-resize; } canvas.over-core { cursor: pointer; } canvas.drag { cursor: grabbing; }
+
+  header { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: max(18px, env(safe-area-inset-top)) 20px 0; pointer-events: none; z-index: 3; }
+  h1 { margin: 0; font-weight: 500; font-size: clamp(22px, 3.2vw, 34px); letter-spacing: -.03em; line-height: 1; }
+  header p { margin: 8px 0 0; color: var(--dim); max-width: 22rem; font-size: 14px; }
+  .snd { pointer-events: auto; font: 500 12px/1 "Geist", sans-serif; color: var(--dim); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 9px 14px; cursor: pointer; transition: color .2s, border-color .2s; }
+  .snd:hover { color: var(--ink); border-color: rgba(255,255,255,.3); }
+
+  .bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(58px, calc(env(safe-area-inset-bottom) + 46px)); z-index: 3; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 10px; width: min(560px, calc(100% - 28px)); }
+  .nav { height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); background: rgba(14,15,19,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--ink); font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: border-color .2s, transform .3s; }
+  .nav:hover { border-color: var(--accent); } .nav:active { transform: scale(.94); }
+  .center { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; min-height: 52px; padding: 6px 6px 6px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: rgba(14,15,19,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .name { font-weight: 500; font-size: 20px; letter-spacing: -.02em; line-height: 1.1; }
+  .meta { white-space: nowrap; font: 400 11.5px/1.2 "Geist Mono", monospace; color: var(--dim); margin-top: 3px; }
+  .go { font: 600 14px/1 "Geist", sans-serif; color: #0b0c0f; background: var(--accent); border: 0; border-radius: 999px; height: 40px; padding: 0 18px; cursor: pointer; transition: background .5s, transform .3s; white-space: nowrap; }
+  .go:active { transform: scale(.96); }
+  button:focus-visible, canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hint { position: fixed; left: 0; right: 0; bottom: max(32px, calc(env(safe-area-inset-bottom) + 20px)); text-align: center; color: var(--dim); font-size: 12px; padding: 0 16px; z-index: 3; pointer-events: none; }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; text-align: center; padding: 0 16px max(10px, env(safe-area-inset-bottom)); font-size: 11px; color: #5a606b; z-index: 3; pointer-events: none; }
+  .boot { position: fixed; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--dim); font: 400 13px "Geist Mono", monospace; z-index: 5; transition: opacity .8s .1s, visibility 0s .9s; }
+  .boot.off { opacity: 0; visibility: hidden; }
+  .nogl { position: fixed; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; color: var(--dim); z-index: 6; }
+  body.fail .nogl { display: grid; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 560px) { .hint { display: none; } .bar { bottom: max(44px, calc(env(safe-area-inset-bottom) + 34px)); } header p { display: none; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<canvas id="c" tabindex="0" aria-label="3D model of the Lumen Cuff. Drag to look around, drag the white ring to twist, click the core to engage."></canvas>
+
+<header>
+  <div><h1>Lumen Cuff</h1><p>A wrist dial. Twist the ring to choose a form, press the core to project it.</p></div>
+  <button class="snd" id="snd" type="button" aria-pressed="true">Sound on</button>
+</header>
+
+<div class="bar">
+  <button class="nav" id="prev" type="button" aria-label="Previous form">&#8249;</button>
+  <div class="center">
+    <div><div class="name" id="name">Ember</div><div class="meta" id="meta">Tetrahedron · 01 / 12</div></div>
+    <button class="go" id="engage" type="button" aria-pressed="false">Engage</button>
+  </div>
+  <button class="nav" id="next" type="button" aria-label="Next form">&#8250;</button>
+</div>
+<p class="hint">Drag the white ring to twist. Click the core to engage. Drag anywhere else to look around.</p>
+<footer>Design concept by Oceanalt · Original design · Not a real product · Not affiliated with any brand</footer>
+<p class="sr" id="live" aria-live="polite"></p>
+<div class="boot" id="boot">Loading 3D</div>
+<div class="nogl"><p>This 3D view needs WebGL, which this browser can't start. Try a different browser or turn on hardware acceleration.</p></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = id => document.getElementById(id);
+const canvas = $('c');
+
+// ---------- the twelve forms ----------
+const MODES = [
+  { name: 'Ember',  shape: 'Tetrahedron',  hue: '#ff6a2b', edges: true,  geo: () => new THREE.TetrahedronGeometry(1.15) },
+  { name: 'Tide',   shape: 'Octahedron',   hue: '#2bc4ff', edges: true,  geo: () => new THREE.OctahedronGeometry(1.1) },
+  { name: 'Gale',   shape: 'Torus',        hue: '#58e6c4', edges: false, geo: () => new THREE.TorusGeometry(.85, .3, 12, 40) },
+  { name: 'Stone',  shape: 'Cube',         hue: '#e0b878', edges: true,  geo: () => new THREE.BoxGeometry(1.45, 1.45, 1.45) },
+  { name: 'Frost',  shape: 'Icosahedron',  hue: '#a5e4ff', edges: true,  geo: () => new THREE.IcosahedronGeometry(1.1) },
+  { name: 'Static', shape: 'Trefoil knot', hue: '#ffe14a', edges: false, geo: () => new THREE.TorusKnotGeometry(.72, .2, 110, 10, 2, 3) },
+  { name: 'Bloom',  shape: 'Dodecahedron', hue: '#ff5fb0', edges: true,  geo: () => new THREE.DodecahedronGeometry(1.1) },
+  { name: 'Drift',  shape: 'Capsule',      hue: '#a094ff', edges: false, geo: () => new THREE.CapsuleGeometry(.55, 1.1, 6, 20) },
+  { name: 'Spark',  shape: 'Cone',         hue: '#ffb02b', edges: false, geo: () => new THREE.ConeGeometry(.9, 1.7, 5) },
+  { name: 'Quill',  shape: 'Prism',        hue: '#eceef2', edges: true,  geo: () => new THREE.CylinderGeometry(.75, .75, 1.7, 6) },
+  { name: 'Veil',   shape: 'Geodesic',     hue: '#6fa8ff', edges: false, geo: () => new THREE.IcosahedronGeometry(1.1, 2) },
+  { name: 'Pulse',  shape: 'Cinquefoil',   hue: '#ff7a7a', edges: false, geo: () => new THREE.TorusKnotGeometry(.7, .17, 130, 10, 2, 5) },
+];
+const N = MODES.length, STEP = (Math.PI * 2) / N;
+
+(async function main() {
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+  catch (e) { document.body.classList.add('fail'); $('boot').classList.add('off'); return; }
+
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+  camera.position.set(1.2, 3.2, 14.5);
+
+  // ---------- lights ----------
+  const key = new THREE.DirectionalLight(0xfff1de, 1.15); key.position.set(5, 8, 7); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x8fb4ff, 1.2); rim.position.set(-7, 3, -5); scene.add(rim);
+  const coreLight = new THREE.PointLight(0xff6a2b, 0, 9, 2);
+
+  // ---------- rig: tilt the dial up toward the viewer ----------
+  const rig = new THREE.Group(); rig.rotation.set(-0.85, -0.42, 0); rig.position.y = -0.4; scene.add(rig);
+  const dial = new THREE.Group(); dial.rotation.x = Math.PI / 2; rig.add(dial); // dial local +Y faces the viewer
+
+  // strap: a closed loop in the YZ plane, outer face touching z = 0
+  {
+    const oy = 2.9, oz = 2.2, th = .4, width = 2.7;
+    const shape = new THREE.Shape(); shape.absellipse(0, 0, oz, oy, 0, Math.PI * 2, false, 0);
+    const hole = new THREE.Path(); hole.absellipse(0, 0, oz - th, oy - th, 0, Math.PI * 2, true, 0); shape.holes.push(hole);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: width, bevelEnabled: true, bevelThickness: .08, bevelSize: .08, bevelSegments: 3, curveSegments: 96 });
+    g.translate(0, 0, -width / 2); g.rotateY(Math.PI / 2); g.translate(0, 0, -oz);
+    const strap = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x262a32, roughness: .48, metalness: .15, envMapIntensity: 1.1 }));
+    rig.add(strap);
+  }
+
+  // materials
+  const metal = new THREE.MeshStandardMaterial({ color: 0x2b2e35, metalness: 1, roughness: .3, envMapIntensity: .8, side: THREE.DoubleSide });
+  const ceramic = new THREE.MeshPhysicalMaterial({ color: 0xcfc8b8, roughness: .5, metalness: .05, clearcoat: .35, clearcoatRoughness: .4, envMapIntensity: .5 });
+  const plate = new THREE.MeshStandardMaterial({ color: 0x0b0c0f, roughness: .5, metalness: .6 });
+  const accent = new THREE.Color(MODES[0].hue), accentTo = new THREE.Color(MODES[0].hue);
+
+  // case
+  {
+    const pts = [[0, -.7], [1.95, -.7], [2.05, -.6], [2.05, .35], [1.98, .46], [1.85, .52], [1.82, .55], [0, .55]].map(p => new THREE.Vector2(p[0], p[1]));
+    dial.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 96), metal));
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .32, 28), metal); crown.rotation.z = Math.PI / 2; crown.position.set(2.14, .05, 0); dial.add(crown);
+    const btn = new THREE.Mesh(new THREE.CylinderGeometry(.13, .13, .22, 20), metal); btn.rotation.z = Math.PI / 2; btn.position.set(2.1, .05, -.7); dial.add(btn);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, .05, 72), plate); base.position.y = .57; dial.add(base);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2, .022, 8, 96), new THREE.MeshStandardMaterial({ color: 0x000000, emissive: accent, emissiveIntensity: 2.4 }));
+    ring.rotation.x = Math.PI / 2; ring.position.y = .6; dial.add(ring); dial.userData.ring = ring;
+    // fixed index mark at 12 o'clock
+    const idx = new THREE.Mesh(new THREE.ConeGeometry(.1, .22, 3), new THREE.MeshStandardMaterial({ color: 0x000000, emissive: accent, emissiveIntensity: 2.4 }));
+    idx.rotation.x = Math.PI / 2; idx.position.set(0, .6, -1.9); dial.add(idx); dial.userData.idx = idx;
+  }
+
+  // bezel: the white ring you twist
+  const bezelGroup = new THREE.Group(); dial.add(bezelGroup);
+  const markers = [];
+  {
+    const shape = new THREE.Shape(); shape.absarc(0, 0, 1.75, 0, Math.PI * 2, false);
+    const hole = new THREE.Path(); hole.absarc(0, 0, 1.2, 0, Math.PI * 2, true); shape.holes.push(hole);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: .24, bevelEnabled: true, bevelThickness: .03, bevelSize: .03, bevelSegments: 2, curveSegments: 96 });
+    g.rotateX(-Math.PI / 2);
+    const m = new THREE.Mesh(g, ceramic); m.position.y = .55; m.userData.part = 'bezel'; bezelGroup.add(m);
+    // knurled edge
+    const count = 72, kg = new THREE.BoxGeometry(.06, .22, .1), km = new THREE.InstancedMesh(kg, ceramic, count), d = new THREE.Object3D();
+    for (let i = 0; i < count; i++) { const a = (i / count) * Math.PI * 2; d.position.set(Math.sin(a) * 1.77, .67 + .02, -Math.cos(a) * 1.77); d.rotation.set(0, Math.PI - a, 0); d.updateMatrix(); km.setMatrixAt(i, d.matrix); }
+    km.userData.part = 'bezel'; bezelGroup.add(km);
+    // twelve markers on the face
+    for (let i = 0; i < N; i++) {
+      const a = i * STEP, mat = new THREE.MeshStandardMaterial({ color: 0x1b1d22, emissive: 0x2a2d33, emissiveIntensity: .7, roughness: .4 });
+      const mk = new THREE.Mesh(new THREE.CylinderGeometry(.075, .075, .03, 20), mat);
+      mk.position.set(Math.sin(a) * 1.48, .81, -Math.cos(a) * 1.48); mk.userData.part = 'bezel'; bezelGroup.add(mk); markers.push(mk);
+    }
+  }
+
+  // core: glass dome over a glowing disc, lifts when engaged
+  const coreG = new THREE.Group(); coreG.position.y = .6; dial.add(coreG);
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: accent, emissiveIntensity: 1.0, roughness: .4 });
+  {
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(.82, .82, .22, 64), coreMat); disc.position.y = .1; disc.userData.part = 'core'; coreG.add(disc);
+    const inner = new THREE.Mesh(new THREE.CylinderGeometry(.34, .34, .02, 40), new THREE.MeshBasicMaterial({ color: 0xffd9c4 })); inner.position.y = .22; coreG.add(inner);
+    const rings = new THREE.Mesh(new THREE.TorusGeometry(.58, .012, 6, 72), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })); rings.rotation.x = Math.PI / 2; rings.position.y = .225; coreG.add(rings);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(.88, 48, 16, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: 0xbfd0e0, roughness: .04, metalness: 0, transparent: true, opacity: .28, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.6 }));
+    dome.scale.y = .42; dome.position.y = .21; dome.userData.part = 'core'; coreG.add(dome);
+    coreLight.position.set(0, 1.0, 0); dial.add(coreLight);
+  }
+
+  // hologram
+  const holo = new THREE.Group(); holo.position.y = 3.3; dial.add(holo);
+  let holoObj = null, holoPop = 0;
+  const holoLineMat = new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: .95 });
+  const holoFillMat = new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: .13, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const beamMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    uniforms: { uColor: { value: accent }, uA: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'varying vec2 vUv; uniform vec3 uColor; uniform float uA; void main(){ float f = pow(1.0 - vUv.y, 1.6); gl_FragColor = vec4(uColor, f * .34 * uA); }'
+  });
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.15, .62, 2.1, 56, 1, true), beamMat); beam.position.y = 2.3; beam.raycast = () => {}; dial.add(beam);
+  const pCount = 110, pPos = new Float32Array(pCount * 3), pData = [];
+  for (let i = 0; i < pCount; i++) pData.push({ r: 1.0 + Math.random() * .9, a: Math.random() * 6.283, s: .25 + Math.random() * .6, y: (Math.random() - .5) * 2.4 });
+  const pGeo = new THREE.BufferGeometry(); pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  const pointsMat = new THREE.PointsMaterial({ color: accent, size: .05, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+  const points = new THREE.Points(pGeo, pointsMat); points.raycast = () => {}; holo.add(points);
+
+  function buildHolo(i) {
+    if (holoObj) { holo.remove(holoObj); holoObj.traverse(o => o.geometry && o.geometry.dispose()); }
+    const m = MODES[i], g = m.geo(), grp = new THREE.Group();
+    const lines = new THREE.LineSegments(m.edges ? new THREE.EdgesGeometry(g, 15) : new THREE.WireframeGeometry(g), holoLineMat);
+    const fill = new THREE.Mesh(g, holoFillMat);
+    lines.raycast = () => {}; fill.userData.part = 'core';
+    grp.add(fill, lines); holoObj = grp; holo.add(grp); holoPop = 0;
+  }
+
+  // ---------- state ----------
+  let k = 0, phi = 0, phiTarget = 0, dragging = false, engaged = false, lift = 0, holoShow = 0;
+  const mode = () => ((k % N) + N) % N;
+
+  // audio
+  let ac = null, soundOn = true;
+  const ensureAudio = () => { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (ac && ac.state === 'suspended') ac.resume(); };
+  function tick() {
+    if (!ac || !soundOn) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'square'; o.frequency.setValueAtTime(1700, t); o.frequency.exponentialRampToValueAtTime(650, t + .03);
+    g.gain.setValueAtTime(.04, t); g.gain.exponentialRampToValueAtTime(.0001, t + .05); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .06);
+  }
+  function sweep(up) {
+    if (!ac || !soundOn) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(up ? 180 : 900, t); o.frequency.exponentialRampToValueAtTime(up ? 920 : 160, t + .5);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .06); g.gain.exponentialRampToValueAtTime(.0001, t + .55); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .6);
+  }
+
+  function refreshUI(silent) {
+    const i = mode(), m = MODES[i];
+    accentTo.set(m.hue);
+    $('name').textContent = m.name;
+    $('meta').textContent = m.shape + ' · ' + String(i + 1).padStart(2, '0') + ' / ' + N;
+    $('live').textContent = m.name + ', ' + m.shape;
+    document.documentElement.style.setProperty('--accent', m.hue);
+    markers.forEach((mk, j) => { const on = j === i; mk.material.emissive.set(on ? m.hue : 0x2a2d33); mk.material.emissiveIntensity = on ? 2.6 : .7; mk.scale.set(on ? 1.7 : 1, 1, on ? 1.7 : 1); });
+    buildHolo(i);
+    if (!silent) tick();
+  }
+  function setK(nk, silent) { if (nk === k) return; k = nk; refreshUI(silent); }
+  function setEngaged(on) { if (engaged === on) return; engaged = on; $('engage').textContent = on ? 'Release' : 'Engage'; $('engage').setAttribute('aria-pressed', String(on)); ensureAudio(); sweep(on); }
+
+  // ---------- input ----------
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  function pick(e) {
+    const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera); const hits = ray.intersectObject(rig, true);
+    for (const h of hits) { let o = h.object; while (o) { if (o.userData && o.userData.part) return o.userData.part; o = o.parent; } return null; }
+    return null;
+  }
+  let startX = 0, startPhi = 0, coreDown = false, downX = 0, downY = 0;
+  canvas.addEventListener('pointerdown', e => {
+    ensureAudio(); const part = pick(e);
+    if (part === 'bezel') { dragging = true; startX = e.clientX; startPhi = phi; controls.enabled = false; canvas.setPointerCapture(e.pointerId); canvas.classList.add('drag'); }
+    else if (part === 'core') { coreDown = true; downX = e.clientX; downY = e.clientY; controls.enabled = false; canvas.setPointerCapture(e.pointerId); }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (dragging) { phi = startPhi + (e.clientX - startX) * 0.011; setK(Math.round(phi / STEP)); return; }
+    if (e.buttons) return;
+    const p = pick(e); canvas.classList.toggle('over-bezel', p === 'bezel'); canvas.classList.toggle('over-core', p === 'core');
+  });
+  const release = e => {
+    if (dragging) { dragging = false; phiTarget = k * STEP; canvas.classList.remove('drag'); }
+    if (coreDown) { coreDown = false; if (Math.hypot(e.clientX - downX, e.clientY - downY) < 7) setEngaged(!engaged); }
+    controls.enabled = true;
+  };
+  canvas.addEventListener('pointerup', release); canvas.addEventListener('pointercancel', release);
+  function stepBy(d) { ensureAudio(); setK(k + d); phiTarget = k * STEP; }
+  $('prev').addEventListener('click', () => stepBy(-1)); $('next').addEventListener('click', () => stepBy(1));
+  $('engage').addEventListener('click', () => setEngaged(!engaged));
+  $('snd').addEventListener('click', () => { soundOn = !soundOn; $('snd').textContent = soundOn ? 'Sound on' : 'Sound off'; $('snd').setAttribute('aria-pressed', String(soundOn)); ensureAudio(); });
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') { stepBy(-1); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { stepBy(1); e.preventDefault(); }
+    else if ((e.key === ' ' || e.key === 'Enter') && document.activeElement === canvas) { setEngaged(!engaged); e.preventDefault(); }
+    else if (e.key === 'Escape') setEngaged(false);
+  });
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true; controls.dampingFactor = .07; controls.enablePan = false; controls.minDistance = 8; controls.maxDistance = 22;
+  controls.minPolarAngle = .4; controls.maxPolarAngle = 1.8; controls.target.set(0, -.2, 0); controls.rotateSpeed = .8;
+
+  // ---------- post ----------
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), .4, .5, 1.05); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  function resize() {
+    const w = innerWidth, h = innerHeight, asp = w / h;
+    renderer.setSize(w, h, false); composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
+    camera.aspect = asp; camera.updateProjectionMatrix();
+    const needH = Math.max(10.4, 9.6 / asp), dist = (needH / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    camera.position.sub(controls.target).setLength(dist).add(controls.target);
+  }
+  addEventListener('resize', resize); resize();
+
+  refreshUI(true);
+  // start with the first form already shown on the dial; the hologram appears on engage
+  const clock = new THREE.Clock(); let t = 0, first = true;
+  const ease = x => 1 - Math.pow(1 - x, 3), back = x => { const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+
+  function frame() {
+    const dt = Math.min(clock.getDelta(), .05); t += dt;
+    if (!dragging) phi += (phiTarget - phi) * (1 - Math.exp(-14 * dt));
+    bezelGroup.rotation.y = phi;
+    accent.lerp(accentTo, 1 - Math.exp(-8 * dt));
+    lift += ((engaged ? 1 : 0) - lift) * (1 - Math.exp(-9 * dt));
+    holoShow += ((engaged ? 1 : 0) - holoShow) * (1 - Math.exp(-7 * dt));
+    holoPop = Math.min(1, holoPop + dt * 2.2);
+
+    coreG.position.y = .6 + lift * .32;
+    coreMat.emissiveIntensity = 1.0 + lift * 1.3 + (reduce ? 0 : Math.sin(t * 3) * .1);
+    dial.userData.ring.material.emissiveIntensity = 1.6 + lift * 1.2; dial.userData.idx.material.emissiveIntensity = 2.4;
+    coreLight.color.copy(accent); coreLight.intensity = (.5 + lift * 3);
+    holo.scale.setScalar(Math.max(.0001, 1.3 * holoShow * (holoShow > .01 ? back(holoPop) : 0)));
+    holo.visible = holoShow > .01; beam.visible = holoShow > .01; beamMat.uniforms.uA.value = holoShow;
+    if (holoObj) { const sp = reduce ? .35 : 1; holoObj.rotation.y += dt * .7 * sp; holoObj.rotation.x = Math.sin(t * .6 * sp) * .25; holoObj.position.y = reduce ? 0 : Math.sin(t * 1.4) * .07; }
+    for (let i = 0; i < pCount; i++) { const d = pData[i]; d.a += dt * d.s * (reduce ? .4 : 1); pPos[i * 3] = Math.cos(d.a) * d.r; pPos[i * 3 + 1] = d.y + Math.sin(t * d.s + i) * .1; pPos[i * 3 + 2] = Math.sin(d.a) * d.r; }
+    pGeo.attributes.position.needsUpdate = true;
+    // accent tint on every accent-coloured material
+    [holoLineMat, holoFillMat, pointsMat].forEach(m => m.color.copy(accent));
+    coreMat.emissive.copy(accent); dial.userData.ring.material.emissive.copy(accent); dial.userData.idx.material.emissive.copy(accent);
+    bloom.strength = .38 + holoShow * .3;
+    rig.position.y = -.4 + (reduce ? 0 : Math.sin(t * .8) * .07);
+    controls.update(); composer.render();
+    if (first) { first = false; $('boot').classList.add('off'); }
+    requestAnimationFrame(frame);
+  }
+  frame();
+  window.__lumen = { setK, setEngaged };
+})();
+</script>
+</body>
+</html>

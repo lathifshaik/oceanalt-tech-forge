@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<title>Cake | Elite Cake Designs, Bankstown</title>
+<meta name="description" content="A cake design from Elite Cake Designs in Bankstown, Sydney, handmade to order." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..400,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="base.css" />
+<style>
+/* ---------- single cake page ---------- */
+.cake-page { padding-top: clamp(116px, 10vw, 132px); }
+.cake-crumb { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; font-size: 14px; color: var(--ink-2); margin: 0 0 clamp(22px, 2.6vw, 34px); min-height: 22px; }
+.cake-crumb a { text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
+.cake-crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cake-crumb .sep { width: 18px; height: 1px; background: var(--gold); }
+.cake-crumb [aria-current] { color: var(--ink); }
+
+.cake-view { transition: opacity .45s var(--ease), transform .6s var(--ease); }
+.cake-view.out { opacity: 0; transform: translateY(10px); }
+.cake-main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 104px); align-items: start; }
+
+/* photo */
+.cake-fig { margin: 0; position: relative; }
+.cake-zoom { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: clamp(520px, calc(100svh - 190px), 960px); padding: clamp(28px, 3.4vw, 56px); border: 0; border-radius: var(--r); background: var(--cream); cursor: zoom-in; overflow: hidden; }
+.cake-zoom img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; opacity: 0; transform: scale(1.015); transition: opacity 1.1s var(--ease), transform 1.6s var(--ease); }
+.cake-zoom img.ok { opacity: 1; transform: none; }
+.cake-zoom:hover img.ok { transform: scale(1.012); }
+.cake-zoom .hint { position: absolute; right: 18px; bottom: 16px; font-size: 13px; color: var(--ink-2); display: inline-flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.cake-zoom:hover .hint, .cake-zoom:focus-visible .hint { opacity: 1; transform: none; }
+.cake-zoom .hint svg { width: 14px; height: 14px; }
+
+/* details */
+.cake-info { position: sticky; top: 112px; padding-top: 6px; }
+.cake-code { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; letter-spacing: .08em; color: var(--ink-2); margin: 0 0 18px; font-variant-numeric: tabular-nums; }
+.cake-code span + span { letter-spacing: .02em; }
+.cake-name { font-size: clamp(44px, 5.2vw, 84px); line-height: .98; }
+.cake-type { font: 300 italic 19px/1.3 var(--serif); font-variation-settings: "opsz" 24; color: var(--ink-2); margin: 14px 0 0; }
+.cake-desc { margin: 26px 0 0; max-width: 32rem; color: var(--ink); }
+.cake-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 32px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cake-facts > div { padding: 18px 0 20px; }
+.cake-facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.cake-facts dt { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; }
+.cake-facts dd { margin: 0; font: 300 26px/1.15 var(--serif); font-variation-settings: "opsz" 48; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+.cake-facts dd.sm { font: 400 15.5px/1.45 var(--sans); padding-top: 4px; }
+.cake-notes { list-style: none; margin: 16px 0 0; padding: 0; font-size: 14px; color: var(--ink-2); display: grid; gap: 4px; }
+.cake-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.cake-acts .btn { flex: 1 1 200px; }
+.cake-serve { margin-top: 26px; border-top: 1px solid var(--line); }
+.cake-serve summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; cursor: pointer; font-size: 15px; }
+.cake-serve summary::-webkit-details-marker { display: none; }
+.cake-serve summary i { position: relative; width: 12px; height: 12px; flex: none; }
+.cake-serve summary i::before, .cake-serve summary i::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transition: transform .5s var(--ease); }
+.cake-serve summary i::after { transform: rotate(90deg); }
+.cake-serve[open] summary i::after { transform: rotate(0); }
+.cake-serve .body { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 4px 0 22px; font-size: 14.5px; color: var(--ink-2); line-height: 1.55; }
+.cake-serve .body p { margin: 0; }
+.cake-serve .body b { display: block; font: 300 20px/1.2 var(--serif); color: var(--ink); margin-bottom: 6px; }
+.cake-serve .body .guide { grid-column: 1 / -1; padding-top: 14px; border-top: 1px solid var(--line); }
+.cake-serve .body .guide a { color: var(--ink); }
+.cake-cats { margin: 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.cake-cats a { color: var(--ink); margin-left: 4px; }
+
+/* prev / next */
+.cake-pn { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; margin-top: clamp(56px, 6vw, 96px); padding-block: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cake-pn a { display: flex; align-items: center; gap: 18px; text-decoration: none; min-height: 64px; min-width: 0; }
+.cake-pn a.next { justify-content: flex-end; text-align: right; }
+.cake-pn img { width: 48px; height: 64px; object-fit: contain; background: var(--cream); border-radius: var(--r); flex: none; transition: transform .8s var(--ease); }
+.cake-pn a:hover img { transform: translateY(-3px); }
+.cake-pn small { display: block; font-size: 12.5px; color: var(--ink-2); letter-spacing: .04em; margin-bottom: 4px; }
+.cake-pn strong { display: block; font: 300 22px/1.15 var(--serif); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cake-pn .pos { font-size: 13px; color: var(--ink-2); text-align: center; font-variant-numeric: tabular-nums; }
+.cake-pn .pos kbd { font: inherit; display: block; font-size: 12px; opacity: .8; margin-top: 2px; }
+
+/* related */
+.cake-rel { padding-block: clamp(80px, 10vw, 150px) clamp(96px, 11vw, 160px); }
+.cake-rel-hd { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(32px, 4vw, 56px); }
+.cake-rel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.8vw, 40px); align-items: start; }
+.cake-rel-grid a:nth-child(2n) { margin-top: clamp(28px, 4vw, 72px); }
+.cake-card { display: block; text-decoration: none; }
+.cake-card .ph { background: var(--cream); overflow: hidden; border-radius: var(--r); }
+.cake-card img { width: 100%; height: auto; transition: transform 1.6s var(--ease); }
+.cake-card:hover img { transform: scale(1.045); }
+.cake-card .code { display: block; font-size: 12.5px; letter-spacing: .08em; color: var(--ink-2); margin-top: 14px; }
+.cake-card .nm { display: block; font: 300 21px/1.2 var(--serif); margin: 4px 0 6px; }
+.cake-card .nm span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .7s var(--ease); }
+.cake-card:hover .nm span, .cake-card:focus-visible .nm span { background-size: 100% 1px; }
+.cake-card .pr { font-size: 14.5px; font-weight: 500; }
+
+/* lightbox */
+.cake-lb { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: var(--ink); color: var(--porcelain); }
+.cake-lb::backdrop { background: var(--ink); }
+.cake-lb[open] { display: flex; align-items: center; justify-content: center; animation: cake-lb-in .6s var(--ease); }
+@keyframes cake-lb-in { from { opacity: 0; } to { opacity: 1; } }
+.cake-lb img { max-width: calc(100vw - 48px); max-height: calc(100dvh - 120px); width: auto; height: auto; object-fit: contain; cursor: zoom-out; }
+.cake-lb .bar { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--pad); font-size: 14px; }
+.cake-lb .bar span { opacity: .75; }
+.cake-lb button { min-height: 44px; min-width: 44px; padding: 0 18px; border: 1px solid rgba(246,241,236,.35); border-radius: 999px; background: transparent; color: var(--porcelain); font: 500 14px/1 var(--sans); cursor: pointer; transition: background .4s var(--ease), color .4s var(--ease); }
+.cake-lb button:hover { background: var(--porcelain); color: var(--ink); }
+
+/* states */
+.cake-skel .cake-zoom { cursor: default; animation: cake-breathe 2.4s var(--ease) infinite alternate; }
+.cake-skel .ln { height: 14px; background: var(--cream); border-radius: var(--r); margin-bottom: 14px; animation: cake-breathe 2.4s var(--ease) infinite alternate; }
+.cake-skel .ln.big { height: 64px; width: 80%; margin: 18px 0 26px; }
+@keyframes cake-breathe { from { opacity: .55; } to { opacity: 1; } }
+.cake-nf { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; padding: clamp(24px, 6vw, 96px) 0 clamp(96px, 11vw, 160px); }
+.cake-nf p { color: var(--ink-2); max-width: 30rem; margin: 26px 0 0; }
+.cake-nf .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.cake-nf ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cake-nf ul a { display: flex; justify-content: space-between; align-items: center; min-height: 68px; border-bottom: 1px solid var(--line); text-decoration: none; font: 300 clamp(24px, 2.4vw, 32px)/1 var(--serif); letter-spacing: -.02em; transition: padding .6s var(--ease); }
+.cake-nf ul a:hover { padding-left: 12px; }
+
+/* phone order bar */
+.cake-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(246, 241, 236, .94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .6s var(--ease); }
+.cake-dock.on { transform: none; }
+.cake-dock .t { min-width: 0; }
+.cake-dock .t strong { display: block; font: 300 18px/1.15 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cake-dock .t span { font-size: 13px; color: var(--ink-2); }
+.cake-dock .btn { min-height: 46px; padding: 0 20px; flex: none; font-size: 14px; }
+
+@media (max-width: 980px) {
+  .cake-main { grid-template-columns: 1fr; gap: 36px; }
+  .cake-info { position: static; }
+  .cake-zoom { height: auto; max-height: none; padding: 0; background: var(--cream); }
+  .cake-zoom img { width: 100%; max-height: 78svh; object-fit: contain; }
+  .cake-rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cake-nf { grid-template-columns: 1fr; align-items: start; }
+}
+@media (max-width: 760px) {
+  .cake-page { padding-top: 116px; }
+  .cake-fig { margin-inline: calc(-1 * var(--pad)); }
+  .cake-zoom { border-radius: 0; }
+  .cake-zoom .hint { opacity: 1; transform: none; right: 14px; bottom: 12px; background: rgba(246,241,236,.85); padding: 6px 10px; border-radius: 999px; }
+  .cake-name { font-size: clamp(40px, 11vw, 56px); }
+  .cake-facts dd { font-size: 22px; }
+  .cake-serve .body { grid-template-columns: 1fr; }
+  .cake-pn { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cake-pn .pos { grid-column: 1 / -1; grid-row: 1; }
+  .cake-pn .pos kbd { display: none; }
+  .cake-pn strong { font-size: 17px; white-space: normal; }
+  .cake-pn img { width: 40px; height: 54px; }
+  .cake-pn a { gap: 12px; }
+  .cake-rel-hd { flex-direction: column; align-items: flex-start; }
+  .cake-card .nm { font-size: 18px; }
+  .cake-dock { display: flex; }
+  .ft { padding-bottom: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cake-skel .cake-zoom, .cake-skel .ln { animation: none; }
+  .cake-zoom img { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. <a href="https://www.elitecakedesigns.com.au/">See the current site</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Elite Cake Designs, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="cakes.html?c=wedding">Wedding</a></li>
+      <li><a href="cakes.html?c=birthday">Birthday</a></li>
+      <li><a href="cakes.html">All cakes</a></li>
+      <li><a href="about.html">Our story</a></li>
+      <li><a href="info.html">Ordering</a></li>
+    </ul></nav>
+    <a class="btn cta" href="order.html">Begin your cake</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="cakes.html?c=wedding">Wedding cakes</a></li><li><a href="cakes.html?c=birthday">Birthday cakes</a></li>
+  <li><a href="cakes.html">All cakes</a></li><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="order.html">Begin your cake</a></li>
+</ul><p class="small" style="color:inherit;opacity:.7">Bankstown, Sydney · 0432 492 922</p></div>
+
+<main id="main" class="cake-page">
+  <div class="wrap">
+    <nav class="cake-crumb" aria-label="Breadcrumb" id="cake-crumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true"></span><a href="cakes.html">Cakes</a></nav>
+    <div class="cake-view" id="cake-view">
+      <div class="cake-main cake-skel" aria-busy="true">
+        <div class="cake-fig"><div class="cake-zoom"></div></div>
+        <div class="cake-info"><div class="ln" style="width:30%"></div><div class="ln big"></div><div class="ln"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:70%"></div></div>
+      </div>
+    </div>
+  </div>
+  <section class="cake-rel wrap" id="cake-rel" hidden aria-labelledby="cake-rel-h"></section>
+</main>
+
+<dialog class="cake-lb" id="cake-lb" aria-label="Photo, full screen">
+  <div class="bar"><span id="cake-lb-t"></span><button type="button" id="cake-lb-x">Close</button></div>
+  <img id="cake-lb-img" alt="" />
+</dialog>
+
+<div class="cake-dock" id="cake-dock" aria-hidden="true">
+  <div class="t"><strong id="cake-dock-n"></strong><span id="cake-dock-p"></span></div>
+  <a class="btn" id="cake-dock-a" href="order.html" tabindex="-1">Order this cake</a>
+</div>
+
+<footer class="ft on-dark">
+  <div class="wrap">
+    <p class="big">Every cake begins<br><span class="italic">with a conversation.</span></p>
+    <a class="btn" href="order.html">Begin your cake</a>
+    <div class="cols">
+      <div><a class="brand" href="index.html" style="color:var(--porcelain)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a><p class="small" style="color:inherit;opacity:.7;margin-top:22px;max-width:18rem">Handmade celebration cakes from our Bankstown kitchen, delivered across Sydney.</p></div>
+      <div><h4>Cakes</h4><ul><li><a href="cakes.html?c=wedding">Wedding</a></li><li><a href="cakes.html?c=birthday">Birthday</a></li><li><a href="cakes.html?c=christening">Christening</a></li><li><a href="cakes.html?c=baby">Baby shower</a></li><li><a href="cakes.html?c=novelty">Novelty</a></li><li><a href="cakes.html?c=corporate">Corporate</a></li><li><a href="cakes.html?c=seminaked">Semi-naked</a></li><li><a href="cakes.html?c=cupcakes">Cupcakes</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="info.html#faq">Questions</a></li><li><a href="order.html">Make an enquiry</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bankstown, Sydney NSW</li><li><a href="tel:+61432492922">0432 492 922</a></li><li>Mon to Fri 9am to 5pm</li><li>Sat 9am to 12pm</li><li><a href="https://www.instagram.com/elitecakedesigns_sydney">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© Elite Cake Designs, Bankstown NSW</span><span>Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. Cake photos and descriptions are from their current website.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const view = $('cake-view'), rel = $('cake-rel'), lb = $('cake-lb'), dock = $('cake-dock');
+  const ORDER = ['wedding', 'birthday', 'christening', 'baby', 'novelty', 'corporate', 'seminaked', 'cupcakes'];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tidyPrice = p => p ? String(p).replace(/\$\s+/, '$') : '';
+  const tidyType = t => { if (!t) return ''; const h = t.split(' '); const half = h.length / 2; if (h.length % 2 === 0 && h.slice(0, half).join(' ') === h.slice(half).join(' ')) return h.slice(0, half).join(' '); return t; };
+  const label = k => ECD.cats[k] || k;
+  const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const meta = document.querySelector('meta[name="description"]');
+  let all = [], cur = null, ctx = null, idx = -1, list = [];
+
+  // main nav: this page belongs to the collection
+  document.querySelectorAll('.hd nav a').forEach(a => { if (a.getAttribute('href') === 'cakes.html') a.setAttribute('aria-current', 'page'); });
+
+  const link = (c, k) => 'cake.html?c=' + encodeURIComponent(c.slug) + (k ? '&in=' + k : '');
+
+  function state() {
+    const p = new URLSearchParams(location.search);
+    return { slug: p.get('c') || '', inCat: p.get('in') || '' };
+  }
+
+  function crumb(c, k) {
+    let h = '<a href="index.html">Home</a><span class="sep" aria-hidden="true"></span><a href="cakes.html">Cakes</a>';
+    if (k) h += '<span class="sep" aria-hidden="true"></span><a href="cakes.html?c=' + k + '">' + esc(label(k)) + '</a>';
+    if (c) h += '<span class="sep" aria-hidden="true"></span><span aria-current="page">' + esc(c.code || c.name) + '</span>';
+    $('cake-crumb').innerHTML = h;
+  }
+
+  function notFound(slug) {
+    document.title = 'Cake not found | Elite Cake Designs, Bankstown';
+    if (meta) meta.setAttribute('content', 'This cake design could not be found. Browse every design from Elite Cake Designs in Bankstown, Sydney.');
+    crumb(null, '');
+    const counts = k => all.filter(c => c.cats.includes(k)).length;
+    const cats = ORDER.filter(k => counts(k) > 0).slice(0, 4);
+    view.innerHTML = '<div class="cake-nf">' +
+      '<div><h1 class="display d2">We can’t find that cake.</h1>' +
+      '<p>' + (slug ? 'There’s no design called “' + esc(slug.slice(0, 60)) + '”. It may have been renamed or retired.' : 'No cake was chosen.') + ' Every design we have is in the collection. If you have a photo of a cake you like, send it to us and we\u2019ll talk it through.</p>' +
+      '<div class="acts"><a class="btn" href="cakes.html">See all cakes</a><a class="btn ghost" href="order.html?enquiry=1">Send us a photo</a></div></div>' +
+      '<ul>' + cats.map(k => '<li><a href="cakes.html?c=' + k + '">' + esc(label(k)) + ' <span class="small">' + counts(k) + '</span></a></li>').join('') + '</ul></div>';
+    rel.hidden = true; dock.classList.remove('on');
+  }
+
+  function render(push) {
+    const { slug, inCat } = state();
+    cur = all.find(c => c.slug === slug) || null;
+    if (!cur) { notFound(slug); return; }
+    ctx = inCat && cur.cats.includes(inCat) ? inCat : (cur.cats[0] || '');
+    list = all.filter(c => c.cats.includes(ctx));
+    idx = list.indexOf(cur);
+    const c = cur, w = c.size[0], h = c.size[1];
+    const price = tidyPrice(c.price), type = tidyType(c.type);
+    const prev = list.length > 1 ? list[(idx - 1 + list.length) % list.length] : null;
+    const next = list.length > 1 ? list[(idx + 1) % list.length] : null;
+    const order = 'order.html?cake=' + encodeURIComponent(c.slug);
+
+    document.title = c.name + (c.code ? ' (' + c.code + ')' : '') + ' | Elite Cake Designs, Bankstown';
+    if (meta) { let d = (c.desc || c.alt || c.name).replace(/\s+/g, ' ').trim(); if (d.length > 158) d = d.slice(0, 155).replace(/\s+\S*$/, '') + '...'; meta.setAttribute('content', d); }
+    crumb(c, ctx);
+
+    view.innerHTML =
+      '<div class="cake-main">' +
+        '<figure class="cake-fig"><button class="cake-zoom" type="button" id="cake-zoom" aria-label="View the photo of ' + esc(c.name) + ' full screen">' +
+          '<img id="cake-img" src="' + esc(c.img) + '" alt="' + esc(c.alt || c.name) + '" width="' + w + '" height="' + h + '" fetchpriority="high" decoding="async">' +
+          '<span class="hint" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1"><path d="M8.5 1.5h4v4M5.5 12.5h-4v-4M12.5 1.5 8 6M1.5 12.5 6 8"/></svg>Full screen</span>' +
+        '</button></figure>' +
+        '<div class="cake-info">' +
+          '<p class="cake-code"><span>' + esc(c.code || '') + '</span>' + (list.length > 1 ? '<span>' + (idx + 1) + ' of ' + list.length + ' in ' + esc(label(ctx).toLowerCase()) + '</span>' : '') + '</p>' +
+          '<h1 class="display cake-name">' + esc(c.name) + '</h1>' +
+          (type ? '<p class="cake-type">' + esc(type) + '</p>' : '') +
+          (c.desc ? '<p class="cake-desc">' + esc(c.desc) + '</p>' : '') +
+          '<dl class="cake-facts">' +
+            '<div><dt>Price</dt><dd' + (price ? '' : ' class="sm"') + '>' + (price ? esc(price) : 'On request') + '</dd></div>' +
+            '<div><dt>Serves</dt><dd class="sm">' + (c.servings ? esc(c.servings) : 'Ask us for this design') + '</dd></div>' +
+          '</dl>' +
+          (c.notes && c.notes.length ? '<ul class="cake-notes">' + c.notes.map(n => '<li>' + esc(n) + '</li>').join('') + '</ul>' : '') +
+          '<div class="cake-acts" id="cake-acts"><a class="btn" href="' + order + '">Order this cake</a><a class="btn ghost" href="' + order + '&amp;enquiry=1">Ask about changes</a></div>' +
+          '<details class="cake-serve"><summary>Coffee or dessert serves?<i aria-hidden="true"></i></summary><div class="body">' +
+            '<p><b>Coffee serve</b>A small finger of cake, the kind handed round with tea or coffee after a meal.</p>' +
+            '<p><b>Dessert serve</b>A larger slice on a plate, about twice the size, when the cake is the dessert.</p>' +
+            '<p class="guide">As a guide, one 8 inch tier gives about 47 coffee or 19 dessert serves. <a href="info.html">Serving sizes and ordering</a></p>' +
+          '</div></details>' +
+          '<p class="cake-cats">Found in' + c.cats.map((k, i) => (i ? ',' : '') + ' <a href="cakes.html?c=' + k + '">' + esc(label(k)) + '</a>').join('') + '</p>' +
+        '</div>' +
+      '</div>' +
+      (prev ? '<nav class="cake-pn" aria-label="More ' + esc(label(ctx).toLowerCase()) + ' cakes">' +
+        '<a class="prev" href="' + link(prev, ctx) + '" rel="prev" data-nav><img src="' + esc(prev.thumb) + '" alt="" width="48" height="64" loading="lazy"><span><small>Previous</small><strong>' + esc(prev.name) + '</strong></span></a>' +
+        '<p class="pos">' + (idx + 1) + ' / ' + list.length + '<kbd>Use the arrow keys</kbd></p>' +
+        '<a class="next" href="' + link(next, ctx) + '" rel="next" data-nav><span><small>Next</small><strong>' + esc(next.name) + '</strong></span><img src="' + esc(next.thumb) + '" alt="" width="48" height="64" loading="lazy"></a>' +
+      '</nav>' : '');
+
+    const img = $('cake-img');
+    const ok = () => img.classList.add('ok');
+    if (img.complete && img.naturalWidth) ok(); else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
+    $('cake-zoom').addEventListener('click', openLb);
+
+    // related: four from the same category, chosen per cake so they vary
+    const pool = list.filter(x => x !== c && x !== prev && x !== next);
+    const src = pool.length >= 4 ? pool : list.filter(x => x !== c);
+    const start = src.length ? hash(c.slug) % src.length : 0;
+    const step = src.length > 8 ? Math.max(1, Math.floor(src.length / 4)) : 1;
+    const picks = [];
+    for (let i = 0; picks.length < Math.min(4, src.length) && i < src.length * 2; i++) { const x = src[(start + i * step) % src.length]; if (!picks.includes(x)) picks.push(x); }
+    if (picks.length) {
+      rel.hidden = false;
+      rel.innerHTML = '<div class="cake-rel-hd"><h2 class="display d3" id="cake-rel-h">You might also like</h2><a class="link" href="cakes.html?c=' + ctx + '">All ' + list.length + ' ' + esc(label(ctx).toLowerCase()) + ' cakes</a></div>' +
+        '<div class="cake-rel-grid">' + picks.map(x => '<a class="cake-card" href="' + link(x, ctx) + '" data-nav><div class="ph"><img src="' + esc(x.thumb) + '" alt="' + esc(x.alt || x.name) + '" width="' + x.size[0] + '" height="' + x.size[1] + '" loading="lazy" decoding="async"></div>' +
+          '<span class="code">' + esc(x.code || '') + '</span><span class="nm"><span>' + esc(x.name) + '</span></span><span class="pr">' + esc(tidyPrice(x.price) || 'Price on request') + '</span></a>').join('') + '</div>';
+    } else rel.hidden = true;
+
+    // phone order bar
+    $('cake-dock-n').textContent = c.name;
+    $('cake-dock-p').textContent = price || (c.code || '');
+    $('cake-dock-a').href = order;
+    watchActs();
+
+    // preload neighbours for quick arrow-key browsing
+    [prev, next].forEach(x => { if (x) { const i = new Image(); i.src = x.img; } });
+  }
+
+  let actsIO = null;
+  function watchActs() {
+    if (actsIO) actsIO.disconnect();
+    const acts = $('cake-acts');
+    if (!acts) return;
+    let past = false;
+    actsIO = new IntersectionObserver(([e]) => {
+      past = !e.isIntersecting && e.boundingClientRect.top < 0;
+      const before = !e.isIntersecting && e.boundingClientRect.top > 0;
+      dock.classList.toggle('on', !e.isIntersecting && (before || past));
+    });
+    actsIO.observe(acts);
+  }
+
+  // client-side moves between cakes (links still work without this)
+  function go(href) {
+    history.pushState(null, '', href);
+    swap();
+  }
+  function swap() {
+    if (lb.open) lb.close();
+    if (reduce) { render(); scrollTo(0, 0); return; }
+    view.classList.add('out');
+    setTimeout(() => { render(); scrollTo({ top: 0, behavior: 'auto' }); requestAnimationFrame(() => view.classList.remove('out')); }, 320);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-nav]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    go(a.getAttribute('href'));
+  });
+  addEventListener('popstate', () => { if (all.length) swap(); });
+
+  addEventListener('keydown', e => {
+    if (!cur || lb.open || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, select, textarea, [contenteditable]')) return;
+    if (document.documentElement.classList.contains('menu-open')) return;
+    const a = e.key === 'ArrowLeft' ? document.querySelector('.cake-pn .prev') : e.key === 'ArrowRight' ? document.querySelector('.cake-pn .next') : null;
+    if (a) { e.preventDefault(); go(a.getAttribute('href')); }
+  });
+
+  // full-screen photo
+  let opener = null;
+  function openLb() {
+    if (!cur) return;
+    opener = document.activeElement;
+    const im = $('cake-lb-img');
+    im.src = cur.img; im.alt = cur.alt || cur.name; im.width = cur.size[0]; im.height = cur.size[1];
+    $('cake-lb-t').textContent = (cur.code ? cur.code + '  ' : '') + cur.name;
+    lb.showModal();
+    document.body.style.overflow = 'hidden';
+    $('cake-lb-x').focus();
+  }
+  lb.addEventListener('close', () => { document.body.style.overflow = ''; if (opener && opener.isConnected) opener.focus(); });
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.id === 'cake-lb-img') lb.close(); });
+  $('cake-lb-x').addEventListener('click', () => lb.close());
+
+  ECD.cakes().then(data => {
+    all = data.filter(c => c.hasImg);
+    render();
+  }).catch(() => {
+    view.innerHTML = '<div class="cake-nf"><div><h1 class="display d2">The cake didn’t load.</h1><p>Check your connection and reload the page, or call us on 0432 492 922 during opening hours.</p><div class="acts"><a class="btn" href="">Reload</a><a class="btn ghost" href="cakes.html">See all cakes</a></div></div></div>';
+  });
+})();
+</script>
+</body>
+</html>

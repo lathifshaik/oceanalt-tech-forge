@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<title>Elite Cake Designs | Wedding and celebration cakes, Sydney</title>
+<meta name="description" content="Wedding, christening and birthday cakes designed by Angelique and handmade in Bankstown, Sydney. Delivered across Sydney, and flown to most Australian airports." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..400,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="base.css" />
+<style>
+/* ---------- home: hero ---------- */
+.home-hero { position: relative; min-height: 100svh; overflow: hidden; display: flex; align-items: flex-end; }
+.home-hero .wrap { position: relative; z-index: 2; padding: 150px 0 clamp(48px, 7vh, 88px); }
+.home-copy { max-width: 46%; }
+.home-loc { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(22px, 3.4vh, 36px); font-size: 14.5px; letter-spacing: .02em; color: var(--ink-2); }
+.home-loc::before { content: ""; width: 34px; height: 1px; background: var(--gold); flex: none; }
+.home-h1 { font-size: clamp(54px, 8.1vw, 138px); line-height: .92; }
+.home-h1 .mask { padding-bottom: .06em; margin-bottom: -.06em; }
+.home-h1 .l2 { padding-left: 1.05em; }
+.home-sub { margin: clamp(24px, 3.4vh, 36px) 0 0; max-width: 27rem; }
+.home-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 4vh, 40px); }
+
+/* drifting wall of three columns */
+.home-wall { position: absolute; top: 132px; bottom: clamp(48px, 7vh, 88px); right: var(--pad); width: min(46vw, 700px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.1vw, 18px); z-index: 1; }
+.home-col { position: relative; overflow: hidden; }
+.home-track { display: flex; flex-direction: column; will-change: transform; animation: homeUp 120s linear infinite; }
+.home-col:nth-child(2) .home-track { animation-name: homeDown; animation-duration: 140s; }
+.home-col:nth-child(3) .home-track { animation-duration: 130s; animation-delay: -40s; }
+.home-track figure { margin: 0 0 clamp(10px, 1.1vw, 18px); background: #fff; overflow: hidden; }
+.home-track img { width: 100%; height: auto; transform: scale(1.035); }
+@keyframes homeUp { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+@keyframes homeDown { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+.home-wall:hover .home-track { animation-play-state: paused; }
+.home-paused .home-track { animation-play-state: paused; }
+
+/* page-load sequence: header, headline lines, then photographs */
+@keyframes homeFadeDown { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes homeRise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes homeFade { from { opacity: 0; } }
+.hd { animation: homeFadeDown 1s var(--ease) .1s backwards; }
+.home-loc { animation: homeFade 1.2s var(--ease) .3s backwards; }
+.home-sub, .home-acts { animation: homeRise 1.2s var(--ease) backwards; }
+.home-sub { animation-delay: 1s; } .home-acts { animation-delay: 1.12s; }
+.home-col { animation: homeRise 1.6s var(--ease) backwards; }
+.home-col:nth-child(1) { animation-delay: 1.05s; } .home-col:nth-child(2) { animation-delay: 1.2s; } .home-col:nth-child(3) { animation-delay: 1.35s; }
+
+/* ---------- intro ---------- */
+.home-intro { padding-block: clamp(96px, 13vw, 200px) clamp(72px, 9vw, 140px); }
+.home-intro .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+.home-intro p.display { grid-column: 2 / span 9; font-size: clamp(30px, 3.5vw, 54px); line-height: 1.12; letter-spacing: -.025em; }
+.home-intro .home-more { grid-column: 2 / span 9; margin-top: 40px; display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px; }
+.home-more a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- collections ---------- */
+.home-cols-hd { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; padding-bottom: clamp(40px, 5vw, 72px); }
+.home-cols-hd p { max-width: 23rem; margin: 0; color: var(--ink-2); }
+.home-grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2.4vw, 36px); row-gap: clamp(56px, 7vw, 112px); align-items: start; }
+.home-tile { display: block; text-decoration: none; color: inherit; }
+.home-tile .ph { position: relative; overflow: hidden; background: #fff; }
+.home-tile .par { position: absolute; inset: -6% 0; }
+.home-tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; transform: scale(1.035); transition: transform 1.8s var(--ease), opacity .8s var(--ease); }
+.home-tile img[src=""] { opacity: 0; }
+.home-tile:hover img { transform: scale(1.09); }
+.home-tile .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 18px; border-top: 1px solid transparent; }
+.home-tile .nm { font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(24px, 2.3vw, 38px); letter-spacing: -.025em; line-height: 1; }
+.home-tile .ct { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+.home-tile:focus-visible { outline-offset: 6px; }
+.home-tile .ph { aspect-ratio: 3 / 4; }
+.t-wedding { grid-column: 1 / span 5; grid-row: 1; } .t-wedding .ph { aspect-ratio: 4 / 5; }
+.t-christening { grid-column: 7 / span 3; grid-row: 1; margin-top: 7vw; }
+.t-birthday { grid-column: 10 / span 3; grid-row: 1; margin-top: 19vw; }
+.t-novelty { grid-column: 1 / span 3; grid-row: 2; margin-top: 16vw; }
+.t-baby { grid-column: 4 / span 3; grid-row: 2; margin-top: 4vw; }
+.t-seminaked { grid-column: 8 / span 5; grid-row: 2; } .t-seminaked .ph { aspect-ratio: 4 / 5; }
+.t-corporate { grid-column: 2 / span 3; grid-row: 3; }
+.t-cupcakes { grid-column: 6 / span 3; grid-row: 3; margin-top: 9vw; }
+.home-ask { grid-column: 10 / span 3; grid-row: 3; align-self: end; padding-bottom: 12px; }
+.home-ask p { margin: 0 0 22px; }
+.home-ask .display { margin-bottom: 18px; }
+
+/* ---------- signature (the one dark band) ---------- */
+.home-sig { background: var(--ink); color: var(--porcelain); }
+.home-sig .home-cols-hd p { color: rgba(246, 241, 236, .72); }
+.home-sig-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2.2vw, 32px); align-items: start; }
+.home-sig-row a { display: block; text-decoration: none; color: inherit; }
+.home-sig-row a:nth-child(even) { margin-top: clamp(40px, 7vw, 120px); }
+.home-sig-row .ph { overflow: hidden; background: #fff; aspect-ratio: 2 / 3; }
+.home-sig-row img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.035); transition: transform 1.8s var(--ease); }
+.home-sig-row a:hover img { transform: scale(1.08); }
+.home-sig-row .code { display: block; margin-top: 22px; font-size: 12.5px; letter-spacing: .16em; color: var(--gold-2); }
+.home-sig-row h3 { font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(26px, 2.2vw, 34px); letter-spacing: -.025em; line-height: 1.05; margin: 10px 0 14px; }
+.home-sig-row dl { margin: 0; display: grid; gap: 4px; font-size: 14.5px; color: rgba(246, 241, 236, .78); }
+.home-sig-row dl div { display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 1px solid rgba(246, 241, 236, .14); }
+.home-sig-row dl div + div { padding-top: 8px; }
+.home-sig-row dt { color: rgba(246, 241, 236, .55); }
+.home-sig-row dd { margin: 0; text-align: right; }
+.home-sig-foot { margin-top: clamp(48px, 6vw, 88px); }
+
+/* ---------- how it works ---------- */
+.home-how .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
+.home-how-hd { position: sticky; top: 120px; }
+.home-how-hd .lede { margin-top: 28px; }
+.home-how-hd .link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 15px; }
+.home-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.home-steps li { display: grid; grid-template-columns: 72px 1fr; gap: 8px 24px; padding: clamp(28px, 3.4vw, 44px) 0; border-top: 1px solid var(--line); }
+.home-steps li:last-child { border-bottom: 1px solid var(--line); }
+.home-steps .n { font-variant-numeric: lining-nums; font-family: var(--serif); font-weight: 300; font-size: 22px; color: var(--gold); font-variation-settings: "opsz" 144; padding-top: 6px; }
+.home-steps h3 { font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(26px, 2.4vw, 38px); letter-spacing: -.025em; line-height: 1.08; margin: 0 0 12px; }
+.home-steps p { margin: 0; color: var(--ink-2); max-width: 34rem; }
+
+/* ---------- words ---------- */
+.home-words { background: var(--cream); }
+.home-words .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+.home-quote { grid-column: 2 / span 9; margin: 0; }
+.home-quote blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(30px, 3.6vw, 56px); line-height: 1.12; letter-spacing: -.025em; text-wrap: pretty; }
+.home-quote figcaption, .home-quote2 figcaption { margin-top: 32px; font-size: 15px; display: flex; gap: 14px; align-items: center; }
+.home-quote figcaption::before, .home-quote2 figcaption::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+.home-quote figcaption span, .home-quote2 figcaption span { color: var(--ink-2); }
+.home-quote2 { grid-column: 7 / span 5; margin: clamp(64px, 8vw, 120px) 0 0; }
+.home-quote2 blockquote { margin: 0; font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.3; letter-spacing: -.015em; }
+.home-words .home-more { grid-column: 7 / span 5; margin-top: 28px; font-size: 15px; }
+
+/* ---------- delivery ---------- */
+.home-del .wrap { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 48px; }
+.home-del-ph { grid-column: 1 / span 4; background: #fff; overflow: hidden; aspect-ratio: 3 / 4; align-self: start; }
+.home-del-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.035); }
+.home-del-txt { grid-column: 6 / span 7; }
+.home-del-txt .lede { margin-top: 26px; }
+.home-places { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; }
+.home-places li { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 8px 32px; padding: 26px 0; border-top: 1px solid var(--line); }
+.home-places li:last-child { border-bottom: 1px solid var(--line); }
+.home-places strong { font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(22px, 1.9vw, 28px); letter-spacing: -.02em; line-height: 1.15; }
+.home-places span { color: var(--ink-2); }
+.home-ig { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: clamp(48px, 7vw, 112px); padding-top: 40px; border-top: 1px solid var(--line); }
+.home-ig p { margin: 0; color: var(--ink-2); }
+.home-ig a { font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(26px, 3vw, 46px); letter-spacing: -.025em; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 980px) {
+  .home-hero { display: block; min-height: 0; }
+  .home-hero .wrap { padding: 128px 0 0; }
+  .home-copy { max-width: none; }
+  .home-h1 { font-size: clamp(56px, 16vw, 112px); }
+  .home-sub { font-size: 17px; }
+  .home-wall { position: relative; inset: auto; width: auto; margin: 36px var(--pad) 0; height: max(300px, calc(100svh - 560px)); max-height: 520px; }
+  .home-col:nth-child(2) { margin-top: 0; }
+  .home-how .wrap { grid-template-columns: 1fr; }
+  .home-how-hd { position: static; }
+  .home-sig-row { grid-template-columns: repeat(2, 1fr); }
+  .home-sig-row a:nth-child(even) { margin-top: 48px; }
+  .home-del-ph { grid-column: 1 / span 5; }
+  .home-del-txt { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .home-hero .wrap { padding-top: 104px; }
+  .home-loc { font-size: 13.5px; margin-bottom: 18px; }
+  .home-loc::before { width: 22px; }
+  .home-sub { margin-top: 18px; }
+  .home-acts { margin-top: 22px; gap: 10px; }
+  .home-acts .btn { padding: 0 22px; flex: 1 1 auto; }
+  .home-wall { margin-top: 28px; height: max(230px, calc(100svh - 520px)); gap: 8px; }
+  .home-track figure { margin-bottom: 8px; }
+  .home-intro .wrap, .home-words .wrap, .home-del .wrap { display: block; }
+  .home-grid { grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 40px; }
+  .home-grid > * { grid-column: auto / span 1 !important; grid-row: auto !important; margin-top: 0 !important; }
+  .home-grid > .home-tile:nth-of-type(odd) { margin-top: 44px !important; }
+  .home-grid > .t-wedding, .home-grid > .t-cupcakes, .home-grid > .home-ask { grid-column: 1 / -1 !important; margin-top: 0 !important; }
+  .home-tile .ph { aspect-ratio: 3 / 4 !important; }
+  .t-wedding .ph { aspect-ratio: 4 / 5 !important; }
+  .t-cupcakes .ph { aspect-ratio: 1 / 1 !important; }
+  .home-tile .cap { flex-direction: column; gap: 6px; padding-top: 14px; }
+  .home-tile .ct { font-size: 13px; }
+  .home-ask { order: 99; padding-top: 8px; }
+  .home-sig-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); scrollbar-width: none; }
+  .home-sig-row::-webkit-scrollbar { display: none; }
+  .home-sig-row a { flex: 0 0 76%; scroll-snap-align: start; }
+  .home-sig-row a:nth-child(even) { margin-top: 0; }
+  .home-steps li { grid-template-columns: 40px 1fr; gap: 6px 12px; }
+  .home-quote2 { margin-top: 56px; }
+  .home-del-ph { width: 64%; margin-bottom: 44px; }
+  .home-places li { grid-template-columns: 1fr; }
+  .home-ig { border-top: 0; padding-top: 0; margin-top: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-track { animation: none !important; }
+  .hd, .home-loc, .home-sub, .home-acts, .home-col { animation: none !important; }
+  .home-tile img, .home-sig-row img { transition: none; }
+  .home-tile:hover img, .home-sig-row a:hover img { transform: none; }
+}
+</style>
+</head>
+<body class="home">
+<div class="concept">Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. <a href="https://www.elitecakedesigns.com.au/">See the current site</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Elite Cake Designs, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="cakes.html?c=wedding">Wedding</a></li>
+      <li><a href="cakes.html?c=birthday">Birthday</a></li>
+      <li><a href="cakes.html">All cakes</a></li>
+      <li><a href="about.html">Our story</a></li>
+      <li><a href="info.html">Ordering</a></li>
+    </ul></nav>
+    <a class="btn cta" href="order.html">Begin your cake</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><ul>
+  <li><a href="index.html" aria-current="page">Home</a></li><li><a href="cakes.html?c=wedding">Wedding cakes</a></li><li><a href="cakes.html?c=birthday">Birthday cakes</a></li>
+  <li><a href="cakes.html">All cakes</a></li><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="order.html">Begin your cake</a></li>
+</ul><p class="small" style="color:inherit;opacity:.7">Bankstown, Sydney · 0432 492 922</p></div>
+
+<main id="main">
+  <section class="home-hero" aria-labelledby="home-h1">
+    <div class="wrap">
+      <div class="home-copy">
+        <p class="home-loc">Designed and handmade in Bankstown, Sydney</p>
+        <h1 class="display home-h1" id="home-h1">
+          <span class="mask" data-d="350"><span>Cakes made</span></span>
+          <span class="mask" data-d="480"><span class="l2">to be</span></span>
+          <span class="mask" data-d="610"><span>remembered.</span></span>
+        </h1>
+        <p class="lede home-sub">Wedding, christening and birthday cakes, designed around your day and delivered across Sydney.</p>
+        <div class="home-acts">
+          <a class="btn" href="order.html">Begin your cake</a>
+          <a class="btn ghost" href="cakes.html">See the cakes</a>
+        </div>
+      </div>
+    </div>
+    <div class="home-wall" aria-label="A few of our cakes">
+      <div class="home-col"><div class="home-track"><figure><img src="cakes/rustic-naked-wedding-cake-with-david-austin-roses-s.webp" alt="Semi-naked rustic wedding cake with David Austin roses" width="540" height="857" decoding="async"></figure><figure><img src="cakes/white-pink-roses-wedding-cake-s.webp" alt="pink rose wedding cake" width="540" height="790" decoding="async"></figure><figure><img src="cakes/ivory-rose-wedding-cake-s.webp" alt="Camilla Rose Wedding Cakes Sydney" width="540" height="807" loading="lazy" decoding="async"></figure><figure><img src="cakes/peony-wedding-cake-s.webp" alt="Brown Peony Wedding Cake Sydney" width="540" height="759" loading="lazy" decoding="async"></figure><figure><img src="cakes/bird-cage-wedding-cake-s.webp" alt="French Bird Cage dessert buffet cake" width="540" height="900" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/rustic-naked-wedding-cake-with-david-austin-roses-s.webp" alt="" width="540" height="857" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/white-pink-roses-wedding-cake-s.webp" alt="" width="540" height="790" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/ivory-rose-wedding-cake-s.webp" alt="" width="540" height="807" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/peony-wedding-cake-s.webp" alt="" width="540" height="759" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/bird-cage-wedding-cake-s.webp" alt="" width="540" height="900" loading="lazy" decoding="async"></figure></div></div>
+      <div class="home-col"><div class="home-track"><figure><img src="cakes/rustic-wedding-cake-with-pink-roses-s.webp" alt="Rustic Wedding cake with pink roses Hunter Valley" width="540" height="841" decoding="async" fetchpriority="high"></figure><figure><img src="cakes/rose-20elegance-s.webp" alt="Wedding cake wirh gold shimmer and rose" width="540" height="766" decoding="async"></figure><figure><img src="cakes/semi-naked-wedding-cake-with-native-flowers-s.webp" alt="Wedding cake with native flowers" width="540" height="811" loading="lazy" decoding="async"></figure><figure><img src="cakes/semi-naked-cake-for-holy-communion-sydney-s.webp" alt="Girl&#x27;s holy communion semi naked cakes" width="540" height="730" loading="lazy" decoding="async"></figure><figure><img src="cakes/roses-20-20roses-s.webp" alt="Dessert Buffet wedding cake with roses" width="540" height="685" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/rustic-wedding-cake-with-pink-roses-s.webp" alt="" width="540" height="841" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/rose-20elegance-s.webp" alt="" width="540" height="766" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/semi-naked-wedding-cake-with-native-flowers-s.webp" alt="" width="540" height="811" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/semi-naked-cake-for-holy-communion-sydney-s.webp" alt="" width="540" height="730" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/roses-20-20roses-s.webp" alt="" width="540" height="685" loading="lazy" decoding="async"></figure></div></div>
+      <div class="home-col"><div class="home-track"><figure><img src="cakes/semi-naked-cake-with-pink-roses-macaroons-s.webp" alt="Semi naked cake with roses and macaroons" width="540" height="898" decoding="async"></figure><figure><img src="cakes/holy-communion-cake-with-roses-sydney-s.webp" alt="Floral girls Christening cake" width="540" height="795" decoding="async"></figure><figure><img src="cakes/orchid-20beauty-20cake-s.webp" alt="orchid wedding cake" width="540" height="718" loading="lazy" decoding="async"></figure><figure><img src="cakes/classic-20rose-20cake-s.webp" alt="Wedding Cakes in Sydney with roses" width="540" height="716" loading="lazy" decoding="async"></figure><figure><img src="cakes/french-christening-cake-s.webp" alt="French Rose Christening Cake for girl" width="540" height="877" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/semi-naked-cake-with-pink-roses-macaroons-s.webp" alt="" width="540" height="898" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/holy-communion-cake-with-roses-sydney-s.webp" alt="" width="540" height="795" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/orchid-20beauty-20cake-s.webp" alt="" width="540" height="718" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/classic-20rose-20cake-s.webp" alt="" width="540" height="716" loading="lazy" decoding="async"></figure><figure aria-hidden="true"><img src="cakes/french-christening-cake-s.webp" alt="" width="540" height="877" loading="lazy" decoding="async"></figure></div></div>
+    </div>
+  </section>
+
+  <section class="home-intro" aria-label="About our cakes">
+    <div class="wrap">
+      <p class="display rv">Each cake is made to order and designed by Angelique. Every sugar flower and figure on it is shaped by hand in Bankstown, for your day and no one else's.</p>
+      <div class="home-more rv" data-d="120"><a class="link" href="about.html">Our story</a><a class="link" href="info.html">Ordering and delivery</a></div>
+    </div>
+  </section>
+
+  <section class="section home-cols" aria-labelledby="home-cols-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="home-cols-hd">
+        <h2 class="display d2" id="home-cols-h"><span class="mask"><span>Our collections</span></span></h2>
+        <p class="rv">Any design can change its colours, flowers, shape or size. Start with the occasion.</p>
+      </div>
+      <div class="home-grid" id="home-grid">
+        <a class="home-tile t-wedding rv" data-d="0" data-cat="wedding" href="cakes.html?c=wedding"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Wedding</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-christening rv" data-d="120" data-cat="christening" href="cakes.html?c=christening"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Christening</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-birthday rv" data-d="0" data-cat="birthday" href="cakes.html?c=birthday"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Birthday</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-seminaked rv" data-d="120" data-cat="seminaked" href="cakes.html?c=seminaked"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Semi-naked</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-baby rv" data-d="0" data-cat="baby" href="cakes.html?c=baby"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Baby shower</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-novelty rv" data-d="120" data-cat="novelty" href="cakes.html?c=novelty"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Novelty</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-corporate rv" data-d="0" data-cat="corporate" href="cakes.html?c=corporate"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Corporate</span><span class="ct">&nbsp;</span></div></a>
+        <a class="home-tile t-cupcakes rv" data-d="120" data-cat="cupcakes" href="cakes.html?c=cupcakes"><div class="ph"><div class="par"><img src="" alt="" loading="lazy" decoding="async"></div></div><div class="cap"><span class="nm">Cupcakes</span><span class="ct">&nbsp;</span></div></a>
+        <div class="home-ask rv">
+          <p class="display d3">Something else in mind?</p>
+          <p class="small">Send us photos, your colours or the invitation, and we'll design a cake around them.</p>
+          <a class="btn ghost" href="order.html">Describe your cake</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section home-sig on-dark" aria-labelledby="home-sig-h">
+    <div class="wrap">
+      <div class="home-cols-hd">
+        <h2 class="display d2" id="home-sig-h"><span class="mask"><span>Signature cakes</span></span></h2>
+        <p class="rv">Four designs to start from. Each one can be made in your colours, with your flowers, in the size you need.</p>
+      </div>
+      <div class="home-sig-row">
+        <a class="rv" data-d="0" href="cake.html?c=rustic-naked-wedding-cake-with-david-austin-roses"><div class="ph"><img src="cakes/rustic-naked-wedding-cake-with-david-austin-roses-s.webp" alt="Semi-naked rustic wedding cake with David Austin roses" width="540" height="857" loading="lazy" decoding="async"></div><span class="code">WD 101</span><h3>Austin Rose Dream</h3><dl><div><dt>Serves</dt><dd>240 coffee or 120 dessert</dd></div><div><dt>Price</dt><dd>$1,750</dd></div></dl></a>
+        <a class="rv" data-d="110" href="cake.html?c=semi-naked-wedding-cake-with-native-flowers"><div class="ph"><img src="cakes/semi-naked-wedding-cake-with-native-flowers-s.webp" alt="Wedding cake with native flowers" width="540" height="811" loading="lazy" decoding="async"></div><span class="code">WD 139</span><h3>Native Dream</h3><dl><div><dt>Serves</dt><dd>70 coffee or 30 dessert</dd></div><div><dt>Price</dt><dd>$1,350</dd></div></dl></a>
+        <a class="rv" data-d="220" href="cake.html?c=rustic-wedding-cake-with-pink-roses"><div class="ph"><img src="cakes/rustic-wedding-cake-with-pink-roses-s.webp" alt="Rustic Wedding cake with pink roses Hunter Valley" width="540" height="841" loading="lazy" decoding="async"></div><span class="code">WD 140</span><h3>Rustic Rose</h3><dl><div><dt>Serves</dt><dd>120 coffee or 60 dessert</dd></div><div><dt>Price</dt><dd>$1,390</dd></div></dl></a>
+        <a class="rv" data-d="330" href="cake.html?c=semi-naked-cake-with-pink-roses-macaroons"><div class="ph"><img src="cakes/semi-naked-cake-with-pink-roses-macaroons-s.webp" alt="Semi naked cake with roses and macaroons" width="540" height="898" loading="lazy" decoding="async"></div><span class="code">ABD 112A</span><h3>French Rose</h3><dl><div><dt>Serves</dt><dd>60 coffee or 30 dessert</dd></div><div><dt>Price</dt><dd>$890</dd></div></dl></a>
+      </div>
+      <div class="home-sig-foot rv"><a class="btn ghost" href="cakes.html">See all cakes</a></div>
+    </div>
+  </section>
+
+  <section class="section home-how" aria-labelledby="home-how-h">
+    <div class="wrap">
+      <div class="home-how-hd">
+        <h2 class="display d2" id="home-how-h"><span class="mask"><span>How it</span></span><span class="mask" data-d="100"><span>works</span></span></h2>
+        <p class="lede rv">We're an online studio, so it all happens by email and phone. Most cakes are booked about four weeks ahead, and shorter notice is often possible.</p>
+        <a class="link rv" href="info.html">Ordering, payment and delivery</a>
+      </div>
+      <ol class="home-steps">
+        <li class="rv"><span class="n" aria-hidden="true">1</span><div><h3>Choose or describe your design</h3><p>Pick a cake from our collections and change the colours, flowers or size. Or send us photos, your colour scheme and your invitation, and we'll design something new. We can draw up a sketch if you'd like one.</p></div></li>
+        <li class="rv"><span class="n" aria-hidden="true">2</span><div><h3>Confirm details and deposit</h3><p>We send a Cake Design Agreement with your design, delivery and payment details. Sign it, pay a 25% deposit and your date is held. The balance is due 7 days before delivery.</p></div></li>
+        <li class="rv"><span class="n" aria-hidden="true">3</span><div><h3>We design and bake</h3><p>Angelique crafts every sugar flower, topper and figure by hand. Each tier can be a different flavour at no extra cost.</p></div></li>
+        <li class="rv"><span class="n" aria-hidden="true">4</span><div><h3>Delivered across Sydney</h3><p>We deliver Monday to Saturday, with handling and storage instructions at the door. Large tiered cakes are set up for you at the venue.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section home-words" aria-labelledby="home-words-h">
+    <h2 class="sr" id="home-words-h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">What customers wrote to us</h2>
+    <div class="wrap">
+      <figure class="home-quote rv">
+        <blockquote><p style="margin:0">&ldquo;It was quite simply superb, and all our guests were very impressed. &hellip; You give internet business a good name.&rdquo;</p></blockquote>
+        <figcaption>Margaret M. <span>Sydney NSW</span></figcaption>
+      </figure>
+      <figure class="home-quote2 rv">
+        <blockquote><p style="margin:0">&ldquo;The party was a full success. The cake was the absolute attraction of the day, everybody loved the design&hellip;&rdquo;</p></blockquote>
+        <figcaption>Sandra D. <span>Vaucluse NSW, christening cake</span></figcaption>
+      </figure>
+      <p class="home-more rv"><a class="link" href="https://www.elitecakedesigns.com.au/testimonials.html">Read more letters from customers</a></p>
+    </div>
+  </section>
+
+  <section class="section home-del" aria-labelledby="home-del-h">
+    <div class="wrap">
+      <figure class="home-del-ph rv" style="margin:0"><img src="cakes/rose-tower-wedding-cake.webp" alt="Rose tower Wedding Cake" width="407" height="609" loading="lazy" decoding="async"></figure>
+      <div class="home-del-txt">
+        <h2 class="display d2" id="home-del-h"><span class="mask"><span>From Bankstown</span></span><span class="mask" data-d="100"><span>to the table</span></span></h2>
+        <p class="lede rv">Every cake is delivered by our own drivers, who know how to carry a tiered cake. We don't offer pick-up.</p>
+        <ul class="home-places">
+          <li class="rv"><strong>Sydney metro</strong><span>Monday to Saturday, to your home or venue. For a Sunday event, we deliver on the Saturday.</span></li>
+          <li class="rv" data-d="80"><strong>Melbourne, Brisbane and beyond</strong><span>We fly cakes from Sydney Airport to most Australian airports, the day before your event, for you to collect.</span></li>
+          <li class="rv" data-d="160"><strong>Delivery fee</strong><span>Worked out by distance from Bankstown, or by size and weight for interstate. We'll quote it with your cake.</span></li>
+        </ul>
+      </div>
+      <div class="home-ig rv">
+        <p>Follow along for our newest cakes</p>
+        <a href="https://www.instagram.com/elitecakedesigns_sydney" rel="noopener">@elitecakedesigns_sydney on Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft on-dark">
+  <div class="wrap">
+    <p class="big">Every cake begins<br><span class="italic">with a conversation.</span></p>
+    <a class="btn" href="order.html">Begin your cake</a>
+    <div class="cols">
+      <div><a class="brand" href="index.html" style="color:var(--porcelain)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a><p class="small" style="color:inherit;opacity:.7;margin-top:22px;max-width:18rem">Handmade celebration cakes from our Bankstown kitchen, delivered across Sydney.</p></div>
+      <div><h4>Cakes</h4><ul><li><a href="cakes.html?c=wedding">Wedding</a></li><li><a href="cakes.html?c=birthday">Birthday</a></li><li><a href="cakes.html?c=christening">Christening</a></li><li><a href="cakes.html?c=baby">Baby shower</a></li><li><a href="cakes.html?c=novelty">Novelty</a></li><li><a href="cakes.html?c=corporate">Corporate</a></li><li><a href="cakes.html?c=seminaked">Semi-naked</a></li><li><a href="cakes.html?c=cupcakes">Cupcakes</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="info.html#faq">Questions</a></li><li><a href="order.html">Make an enquiry</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bankstown, Sydney NSW</li><li><a href="tel:+61432492922">0432 492 922</a></li><li>Mon to Fri 9am to 5pm</li><li>Sat 9am to 12pm</li><li><a href="https://www.instagram.com/elitecakedesigns_sydney">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© Elite Cake Designs, Bankstown NSW</span><span>Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. Cake photos and descriptions are from their current website.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.home-hero');
+
+  // pause the drifting wall when the hero is off screen or the tab is hidden
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => hero.classList.toggle('home-paused', !e.isIntersecting)).observe(hero);
+  }
+
+  // collections: counts and photos from cakes.json
+  const PREFER = {"wedding": ["white-pink-roses-wedding-cake"], "christening": ["girls-christening-cake-with-roses-peonies"], "birthday": ["billion-roses-birthday-cake-in-sydney"], "seminaked": ["girls-rustic-christening-cake-with-roses"], "baby": ["zoo-safari-baby-shower-cake-sydney"], "novelty": ["teapot-kitchen-tea-cake"], "corporate": ["piano-music-school-corporate-cake-sydney"], "cupcakes": ["elegant-20rose-20cupcakes"]};
+  ECD.cakes().then(list => {
+    const ok = list.filter(c => c.hasImg);
+    const used = new Set();
+    document.querySelectorAll('.home-tile[data-cat]').forEach(t => {
+      const cat = t.dataset.cat;
+      const inCat = ok.filter(c => c.cats.includes(cat));
+      const ct = t.querySelector('.ct');
+      ct.textContent = inCat.length ? inCat.length + (inCat.length === 1 ? ' design' : ' designs') : 'Made to order';
+      let pick = (PREFER[cat] || []).map(s => inCat.find(c => c.slug === s)).find(c => c && !used.has(c.slug));
+      if (!pick) pick = inCat.filter(c => !used.has(c.slug)).sort((a, b) => b.size[0] * b.size[1] - a.size[0] * a.size[1])[0];
+      const img = t.querySelector('img');
+      if (pick) {
+        used.add(pick.slug);
+        const wide = t.classList.contains('t-wedding') || t.classList.contains('t-seminaked') || t.classList.contains('t-baby');
+        img.width = pick.size[0]; img.height = pick.size[1];
+        img.alt = pick.alt || pick.name;
+        img.src = wide && pick.img ? pick.img : pick.thumb;
+      } else {
+        t.querySelector('.ph').style.background = 'var(--cream)';
+      }
+    });
+  }).catch(() => {});
+
+  // slow photo parallax, desktop only
+  const fine = matchMedia('(min-width: 981px) and (pointer: fine)');
+  if (!reduce) {
+    const items = [...document.querySelectorAll('.home-tile .par')];
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      if (!fine.matches) { items.forEach(el => el.style.transform = ''); return; }
+      const vh = innerHeight;
+      items.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 around the centre
+        el.style.transform = 'translate3d(0,' + (p * -5).toFixed(2) + '%,0)';
+      });
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(run); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    run();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<title>Ordering and delivery | Elite Cake Designs</title>
+<meta name="description" content="How to order a custom cake from Elite Cake Designs in Bankstown: lead times, the 25% deposit, payment, delivery across Sydney and interstate, serving sizes, cake care and answers to common questions." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..400,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="base.css" />
+<style>
+/* info.html: Ordering and delivery */
+.inf-hero { padding-top: clamp(130px, 11vw, 160px); padding-bottom: clamp(64px, 8vw, 120px); }
+.inf-hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(32px, 6vw, 112px); align-items: center; }
+.inf-hero .inf-fig { width: min(100%, 360px); justify-self: end; }
+.inf-hero h1 { font-size: clamp(54px, 8.4vw, 136px); line-height: .92; }
+.inf-hero h1 .mask { display: block; padding-bottom: .06em; }
+.inf-hero .lede { margin-top: clamp(26px, 3vw, 44px); }
+.inf-fig { margin: 0; }
+.inf-fig .inf-frame { background: #fff; overflow: hidden; }
+.inf-fig img { width: 100%; }
+.inf-fig figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); }
+.inf-fig figcaption b { font-weight: 500; color: var(--ink); }
+.inf-fig figcaption > span:last-child { white-space: nowrap; letter-spacing: .06em; font-size: 12.5px; padding-top: 1px; }
+
+.inf-keys { list-style: none; margin: clamp(56px, 7vw, 104px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); grid-column: 1 / -1; }
+.inf-keys li { padding: 22px 24px 4px 0; }
+.inf-keys li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+.inf-keys b { display: block; font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 96, "SOFT" 50; font-size: clamp(26px, 2.4vw, 36px); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 10px; }
+.inf-keys span { font-size: 14.5px; color: var(--ink-2); display: block; max-width: 17rem; }
+
+.inf-body { border-top: 1px solid var(--line); }
+.inf-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(40px, 7vw, 128px); align-items: start; }
+.inf-toc { position: sticky; top: 108px; padding-top: clamp(72px, 8vw, 120px); }
+.inf-toc p { font-size: 13px; color: var(--ink-2); margin: 0 0 14px; }
+.inf-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.inf-toc a { display: flex; align-items: center; min-height: 40px; padding: 4px 0 4px 20px; margin-left: -1px; border-left: 1px solid transparent; text-decoration: none; font-size: 15px; color: var(--ink-2); transition: color .4s var(--ease), border-color .4s var(--ease); }
+.inf-toc a:hover { color: var(--ink); }
+.inf-toc a[aria-current="true"] { color: var(--ink); border-left-color: var(--ink); }
+.inf-toc .btn { margin: 32px 0 0; min-height: 46px; padding: 0 24px; font-size: 14px; color: var(--porcelain); border: 1px solid var(--ink); }
+.inf-toc .btn:hover { color: var(--ink); }
+
+.inf-main { max-width: 760px; }
+.inf-sec { padding-block: clamp(72px, 8vw, 120px); border-bottom: 1px solid var(--line); }
+.inf-sec:last-child { border-bottom: 0; }
+.inf-sec h2 { margin-bottom: clamp(24px, 2.6vw, 36px); }
+.inf-sec > p, .inf-prose p { margin: 0 0 1.1em; color: var(--ink-2); max-width: 40rem; }
+.inf-sec > p.inf-intro { font-size: clamp(19px, 1.5vw, 21px); color: var(--ink); line-height: 1.55; }
+.inf-sec h3 { font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 48; font-size: clamp(22px, 1.8vw, 26px); letter-spacing: -.012em; line-height: 1.2; margin: 48px 0 14px; }
+.inf-sec strong { font-weight: 500; color: var(--ink); }
+
+.inf-steps { list-style: none; counter-reset: s; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.inf-steps li { counter-increment: s; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.inf-steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--serif); font-weight: 300; font-size: 28px; line-height: 1; color: var(--gold); font-variation-settings: "opsz" 96; }
+.inf-steps b { display: block; font-weight: 500; font-size: 17.5px; margin-bottom: 6px; }
+.inf-steps p { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+.inf-note { margin: 36px 0 0; padding: 22px 24px; background: var(--cream); font-size: 15.5px; color: var(--ink-2); }
+.inf-note b { color: var(--ink); font-weight: 500; }
+
+.inf-dl { margin: 32px 0 0; display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.inf-dl dt, .inf-dl dd { margin: 0; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.inf-dl dt { font-weight: 500; padding-right: 24px; }
+.inf-dl dd { color: var(--ink-2); }
+.inf-dl dt:nth-last-child(2), .inf-dl dd:last-child { border-bottom: 0; }
+.inf-dl dd p { margin: 0 0 .7em; } .inf-dl dd p:last-child { margin: 0; }
+
+.inf-tablewrap { margin: 36px 0 0; }
+.inf-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
+.inf-table caption { text-align: left; font-size: 14px; color: var(--ink-2); padding-bottom: 16px; caption-side: top; }
+.inf-table th, .inf-table td { padding: 13px 0; text-align: right; border-bottom: 1px solid var(--line); font-size: 16px; }
+.inf-table th:first-child, .inf-table td:first-child { text-align: left; }
+.inf-table thead th { font-weight: 500; font-size: 13.5px; color: var(--ink-2); border-bottom-color: var(--ink); padding-top: 0; vertical-align: bottom; }
+.inf-table tbody th { font-weight: 400; }
+.inf-table tbody th span { font-family: var(--serif); font-size: 21px; font-weight: 300; font-variation-settings: "opsz" 48; }
+.inf-table td { font-family: var(--serif); font-size: 21px; font-weight: 300; font-variation-settings: "opsz" 48; }
+.inf-table tbody tr { transition: background .3s; }
+.inf-table tbody tr:hover { background: rgba(239, 230, 222, .6); }
+.inf-table .col-gap { width: 20%; }
+.inf-portions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+.inf-portions div { border-top: 1px solid var(--ink); padding-top: 16px; }
+.inf-portions b { display: block; font-weight: 500; margin-bottom: 6px; }
+.inf-portions span { color: var(--ink-2); font-size: 15.5px; }
+
+.inf-flav { list-style: none; margin: 18px 0 0; padding: 0; columns: 2; column-gap: 40px; }
+.inf-flav li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.inf-flav li span { display: block; font-size: 13.5px; color: var(--ink-2); }
+
+.inf-list { list-style: none; margin: 24px 0 0; padding: 0; }
+.inf-list li { position: relative; padding: 0 0 0 28px; margin: 0 0 14px; color: var(--ink-2); }
+.inf-list li::before { content: ""; position: absolute; left: 0; top: .82em; width: 14px; height: 1px; background: var(--gold); }
+
+.inf-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); margin: 40px 0 8px; align-items: start; }
+.inf-pair .inf-fig:last-child { margin-top: 64px; }
+
+/* FAQ accordion */
+.inf-faq { margin: 28px 0 0; border-top: 1px solid var(--ink); }
+.inf-qa { border-bottom: 1px solid var(--line); }
+.inf-qa h3 { margin: 0; font: inherit; }
+.inf-qa button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 32px; gap: 20px; align-items: center; min-height: 64px; padding: 20px 0; cursor: pointer; font-family: var(--serif); font-weight: 400; font-variation-settings: "opsz" 48; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.3; letter-spacing: -.01em; color: var(--ink); }
+.inf-qa button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.inf-qa .pm { position: relative; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; transition: background .5s var(--ease), border-color .5s; }
+.inf-qa .pm::before, .inf-qa .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1px; margin: -.5px 0 0 -5.5px; background: currentColor; transition: transform .6s var(--ease); }
+.inf-qa .pm::after { transform: rotate(90deg); }
+.inf-qa button[aria-expanded="true"] .pm { background: var(--ink); border-color: var(--ink); color: var(--porcelain); }
+.inf-qa button[aria-expanded="true"] .pm::after { transform: rotate(0); }
+.inf-qa button:hover .pm { border-color: var(--ink); }
+.inf-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .7s var(--ease), visibility 0s .7s; }
+.inf-a > div { overflow: hidden; }
+.inf-a .in { padding: 0 52px 26px 0; color: var(--ink-2); opacity: 0; transform: translateY(-6px); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.inf-a .in p { margin: 0 0 .8em; } .inf-a .in p:last-child { margin: 0; }
+.inf-qa.open .inf-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .7s var(--ease), visibility 0s; }
+.inf-qa.open .inf-a .in { opacity: 1; transform: none; transition-delay: .1s; }
+
+.inf-end { background: var(--cream); }
+.inf-end .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 112px); align-items: end; }
+.inf-end p { color: var(--ink-2); margin: 0 0 30px; max-width: 30rem; }
+.inf-end .acts { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.inf-end .link { font-weight: 500; }
+
+@media (max-width: 1100px) { .inf-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .inf-keys li:nth-child(3) { padding-left: 0; border-left: 0; } .inf-keys li:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 8px; } }
+@media (max-width: 960px) {
+  .inf-hero .wrap, .inf-end .wrap { grid-template-columns: minmax(0, 1fr); }
+  .inf-hero .inf-fig { justify-self: start; }
+  .inf-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .inf-toc { position: static; padding-top: 56px; }
+  .inf-toc ol { border-left: 0; border-top: 1px solid var(--line); }
+  .inf-toc li { border-bottom: 1px solid var(--line); }
+  .inf-toc a { min-height: 50px; padding-left: 0; border-left: 0; justify-content: space-between; color: var(--ink); }
+  .inf-toc a::after { content: ""; width: 7px; height: 7px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg) translate(-3px, -3px); opacity: .5; }
+  .inf-toc .btn { display: none; }
+}
+@media (max-width: 600px) {
+  .inf-hero { padding-top: 128px; }
+  .inf-hero .inf-fig { display: none; }
+  .inf-keys { grid-template-columns: minmax(0, 1fr); }
+  .inf-keys li, .inf-keys li + li { padding: 18px 0 16px; border-left: 0; margin: 0; }
+  .inf-keys li + li { border-top: 1px solid var(--line); }
+  .inf-dl { grid-template-columns: minmax(0, 1fr); }
+  .inf-dl dt { padding-bottom: 4px; border-bottom: 0; }
+  .inf-dl dd { padding-top: 0; }
+  .inf-steps li { grid-template-columns: 48px minmax(0, 1fr); }
+  .inf-flav { columns: 1; }
+  .inf-portions { grid-template-columns: minmax(0, 1fr); }
+  .inf-a .in { padding-right: 0; }
+  .inf-table th, .inf-table td { padding: 11px 0; }
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. <a href="https://www.elitecakedesigns.com.au/">See the current site</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Elite Cake Designs, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="cakes.html?c=wedding">Wedding</a></li>
+      <li><a href="cakes.html?c=birthday">Birthday</a></li>
+      <li><a href="cakes.html">All cakes</a></li>
+      <li><a href="about.html">Our story</a></li>
+      <li><a href="info.html" aria-current="page">Ordering</a></li>
+    </ul></nav>
+    <a class="btn cta" href="order.html">Begin your cake</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="cakes.html?c=wedding">Wedding cakes</a></li><li><a href="cakes.html?c=birthday">Birthday cakes</a></li>
+  <li><a href="cakes.html">All cakes</a></li><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="order.html">Begin your cake</a></li>
+</ul><p class="small" style="color:inherit;opacity:.7">Bankstown, Sydney · 0432 492 922</p></div>
+
+<main id="main">
+
+  <section class="inf-hero" aria-labelledby="inf-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow rv">Ordering and delivery</p>
+        <h1 class="display" id="inf-title"><span class="mask"><span>How your cake</span></span><span class="mask" data-d="120"><span class="italic">comes together.</span></span></h1>
+        <p class="lede rv" data-d="240">When to book, what holds your date, how we deliver and how much cake you'll need. Everything to know before you order, in one place.</p>
+      </div>
+      <figure class="inf-fig rv" data-d="200">
+        <div class="inf-frame"><img src="cakes/white-pink-roses-wedding-cake.webp" width="400" height="585" alt="pink rose wedding cake" fetchpriority="high" decoding="async"></div>
+        <figcaption><span><b>Ivory & Pink Roses</b>, with handcrafted roses</span><span>WD 113</span></figcaption>
+      </figure>
+      <ul class="inf-keys rv" data-d="300" aria-label="The short version">
+        <li><b>4 weeks</b><span>Our usual notice. Book earlier for summer and for detailed designs.</span></li>
+        <li><b>25% deposit</b><span>Holds your date once the Cake Design Agreement is signed.</span></li>
+        <li><b>7 days before</b><span>When the balance is due. Orders within 14 days are paid in full.</span></li>
+        <li><b>Mon to Sat</b><span>Delivery across Sydney, and by air to most Australian airports.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="inf-body">
+    <div class="wrap inf-layout">
+      <nav class="inf-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li><a href="#order">How to order</a></li>
+          <li><a href="#lead-times">Lead times and deposits</a></li>
+          <li><a href="#delivery">Delivery and pick-up</a></li>
+          <li><a href="#servings">Serving guide</a></li>
+          <li><a href="#care">Caring for your cake</a></li>
+          <li><a href="#planning">Wedding cake planning</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ol>
+        <a class="btn" href="order.html">Begin your cake</a>
+      </nav>
+
+      <div class="inf-main">
+
+        <section class="inf-sec" id="order" aria-labelledby="h-order">
+          <h2 class="display d3 rv" id="h-order">How to order</h2>
+          <p class="inf-intro rv">We're an online studio, so there's no shopfront to visit. It all happens by phone and email, and it's quicker than it sounds.</p>
+          <ol class="inf-steps">
+            <li class="rv"><div><b>Tell us what you have in mind</b><p>Call 0432 492 922 or <a class="link" href="order.html">send an enquiry</a> with your date, how many guests, and any pictures, colours or invitations. Pick a cake from our gallery, change one, or ask for something new.</p></div></li>
+            <li class="rv"><div><b>Design it with Angelique</b><p>She works through the details with you by email. If you'd like to see it first, she can draw a sketch with up to two variations. The sketch costs $100, isn't refundable, and comes off the price of your cake when you go ahead.</p></div></li>
+            <li class="rv"><div><b>Check your Cake Design Agreement</b><p>We send a written agreement with your contact, design (photo or sketch), delivery and payment details, and hold your date for you while you read it. Check it carefully, sign it and send it back within 2 days. We never take approvals over the phone.</p></div></li>
+            <li class="rv"><div><b>Pay the 25% deposit</b><p>Your date is secure once the signed agreement and the deposit are both in.</p></div></li>
+            <li class="rv"><div><b>Pay the balance</b><p>The remaining 75% is due at least 7 days before delivery. We'll email you reminders.</p></div></li>
+            <li class="rv"><div><b>We deliver</b><p>Your cake arrives on the day, or the Saturday before a Sunday event. We set up larger tiered cakes on arrival.</p></div></li>
+          </ol>
+          <p class="inf-note rv"><b>Summer break.</b> The studio is closed from 23 December 2026 to 17 January 2027.</p>
+        </section>
+
+        <section class="inf-sec" id="lead-times" aria-labelledby="h-lead">
+          <h2 class="display d3 rv" id="h-lead">Lead times and deposits</h2>
+          <p class="inf-intro rv">Specialty cakes take longer to design than most, so please don't leave it to the last minute.</p>
+          <dl class="inf-dl rv">
+            <dt>Notice</dt><dd><p>Four weeks is usual. Busy periods, especially summer, need longer, and detailed designs should be booked early. Short-notice orders can often be fitted in if we have a spot.</p></dd>
+            <dt>Quotes</dt><dd><p>Quotes are valid for 14 days. Prices can change when ingredient and material costs do, but your price is locked once your agreement is signed and your deposit paid.</p></dd>
+            <dt>Deposit</dt><dd><p>25% of the cake price, paid after you return your signed Cake Design Agreement.</p></dd>
+            <dt>Balance</dt><dd><p>The other 75%, at least 7 days before delivery. We can't deliver a cake that hasn't been paid for by then.</p></dd>
+            <dt>Short notice</dt><dd><p>For orders within 14 days of the event, the full amount is paid up front and isn't refundable.</p></dd>
+            <dt>How to pay</dt><dd><p>Bank deposit or EFT, using the reference number on your Cake Design Agreement. Or Visa, Mastercard or AMEX. We don't take Diners Club.</p><p>EFT can take up to 48 hours to clear, so pay at least 2 days before the deadline. A remittance advice isn't proof of payment; the money needs to have arrived. If a transfer hasn't landed by the due date, we'll charge your card and refund the transfer when it comes through.</p></dd>
+            <dt>Cancelling</dt><dd><p>Please cancel in writing. Within 7 days of placing your order, your deposit is refunded in full. After that it isn't refundable, but if you cancel more than 14 days before your event, we'll give you a credit note for the deposit, good for one new order within 12 months.</p><p>Inside 14 days the deposit is forfeited, and inside 7 days of delivery the full payment is still due and the cake will be delivered. Short-notice orders are non-refundable. If we ever can't make your cake, through illness or accident, we'll refund everything you've paid and help you find someone who can.</p></dd>
+            <dt>Changing the date</dt><dd><p>Ask in writing at least 14 days before the original date. We'll move it if the new date is free. If it isn't, we can give you a credit note for your deposit, or you can cancel under the terms above.</p></dd>
+          </dl>
+        </section>
+
+        <section class="inf-sec" id="delivery" aria-labelledby="h-del">
+          <h2 class="display d3 rv" id="h-del">Delivery and pick-up</h2>
+          <p class="inf-intro rv">We deliver every order; there's no pick-up. Specialty cakes are heavy, perishable and easily damaged, so they travel with drivers who know how to handle them.</p>
+          <dl class="inf-dl rv">
+            <dt>Sydney</dt><dd><p>Metro areas, Monday to Saturday. For a Sunday event we deliver on the Saturday, and the cake won't need refrigerating.</p></dd>
+            <dt>Delivery fee</dt><dd><p>Depends on the distance from our Bankstown base. We'll include it in your quote.</p></dd>
+            <dt>Setting up</dt><dd><p>Very large tiered cakes and cupcake towers can't travel in one piece, so we assemble them at the venue. Setup covers the cake only, not the table or room styling.</p></dd>
+            <dt>On the day</dt><dd><p>Make sure there's a contact person we can reach before delivery. Whoever receives the cake checks it, signs our Delivery Confirmation Form and gets the care instructions from our driver. If a cake is left unattended, we can't be responsible for it after we leave.</p><p>The venue needs parking for our delivery. Parking fees above $10 are charged to your card.</p></dd>
+            <dt>Interstate</dt><dd><p>We fly cakes from Sydney Airport to Melbourne, Brisbane and most Australian airports, one day before your event, on the first flight available. You collect it from your local airport. The fee depends on the cake's size and weight. Cakes are boxed, labelled and supported inside so the tiers can't move, but once they're with the airline at Sydney Airport they're out of our hands.</p></dd>
+            <dt>Overseas</dt><dd><p>Customs rules mean we can't send cakes overseas. You're welcome to order from overseas for delivery within Australia.</p></dd>
+            <dt>If something goes wrong</dt><dd><p>If our own vehicle is in an accident and your cake is damaged, we refund the cake and the delivery fee in full. We can't be responsible for delays beyond our control, like road closures, weather or flight delays.</p></dd>
+          </dl>
+        </section>
+
+        <section class="inf-sec" id="servings" aria-labelledby="h-serv">
+          <h2 class="display d3 rv" id="h-serv">Serving guide</h2>
+          <p class="inf-intro rv">Work out first whether your cake is the dessert, or one of several. That decides the size.</p>
+          <div class="inf-portions rv">
+            <div><b>Coffee portions</b><span>A finger, half a dessert portion. Right when other desserts are served too.</span></div>
+            <div><b>Dessert portions</b><span>About 2.5 &times; 5 cm and 8 cm high. Right when the cake is the dessert.</span></div>
+          </div>
+          <div class="inf-tablewrap rv">
+            <table class="inf-table">
+              <caption>Approximate serves for each cake layer, by size</caption>
+              <thead><tr><th scope="col">Layer size</th><th scope="col" class="col-gap">Coffee</th><th scope="col" class="col-gap">Dessert</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span>6</span> inch</th><td>25</td><td>10</td></tr>
+                <tr><th scope="row"><span>7</span> inch</th><td>35</td><td>14</td></tr>
+                <tr><th scope="row"><span>8</span> inch</th><td>47</td><td>19</td></tr>
+                <tr><th scope="row"><span>9</span> inch</th><td>57</td><td>23</td></tr>
+                <tr><th scope="row"><span>10</span> inch</th><td>72</td><td>29</td></tr>
+                <tr><th scope="row"><span>11</span> inch</th><td>89</td><td>36</td></tr>
+                <tr><th scope="row"><span>12</span> inch</th><td>100</td><td>40</td></tr>
+                <tr><th scope="row"><span>13</span> inch</th><td>120</td><td>48</td></tr>
+                <tr><th scope="row"><span>14</span> inch</th><td>142</td><td>57</td></tr>
+                <tr><th scope="row"><span>15</span> inch</th><td>167</td><td>67</td></tr>
+                <tr><th scope="row"><span>16</span> inch</th><td>192</td><td>77</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="inf-prose">
+            <p class="rv" style="margin-top:24px">Serves are approximate and depend on the cake being cut properly. Add up the layers of a tiered cake to get its total.</p>
+            <h3 class="rv">Need more cake than the design allows?</h3>
+            <p class="rv">Making some designs bigger can spoil their shape. Instead, keep the cake the size it's designed for and add a kitchen cake iced in the same colour. It's cut out of sight, so nobody can tell.</p>
+            <h3 class="rv">Flavours</h3>
+            <p class="rv">Our recipes are our own. Each tier can be a different flavour at no extra cost.</p>
+          </div>
+          <ul class="inf-flav rv">
+            <li>Chocolate mud cake</li>
+            <li>White chocolate mud cake</li>
+            <li>Red velvet</li>
+            <li>Strawberry mud cake</li>
+            <li>Raspberry mud cake</li>
+            <li>Caramel mud cake</li>
+            <li>Marble mud cake<span>White and chocolate, white and strawberry, white and raspberry, chocolate and strawberry, or chocolate and raspberry</span></li>
+            <li>Orange poppyseed</li>
+            <li>Banana mud cake</li>
+            <li>Carrot cake<span>Not suitable for carved cakes</span></li>
+          </ul>
+        </section>
+
+        <section class="inf-sec" id="care" aria-labelledby="h-care">
+          <h2 class="display d3 rv" id="h-care">Caring for your cake</h2>
+          <p class="inf-intro rv">A few simple rules keep it looking the way it did when it arrived.</p>
+          <ul class="inf-list rv">
+            <li><strong>Keep it cool, dry and flat.</strong> Store it on a sturdy, level surface, away from heat.</li>
+            <li><strong>Don't refrigerate it before cutting.</strong> The colours can run. It doesn't need the fridge.</li>
+            <li><strong>Cover it once it's cut.</strong> Mud cake and carrot cake stay moist for a week after delivery when covered.</li>
+            <li><strong>Take the decorations off before serving.</strong> Figures and flowers can hold wire, beads, crystals or cocktail sticks, and some details use gold or silver plated colouring. None of it is for eating, so your caterer should remove it before the cake is cut.</li>
+            <li><strong>Keep your topper.</strong> Put sugar figures and flowers in an airtight container with one or two moisture-absorbing sachets, out of direct sunlight. They'll stay free of dust, damp and fading for many years.</li>
+          </ul>
+          <h3 class="rv">Allergens</h3>
+          <p class="rv">Unless your order says otherwise, our cakes may contain or come into contact with dairy, eggs, wheat, nuts, soy and gluten. All of our cakes may contain traces of nuts. Please let your guests know.</p>
+          <h3 class="rv">Candles</h3>
+          <p class="rv">Cakes don't come with candles, but you can add them to your order: bullet candles set into the cake board, or thin gold or silver candles for the cake itself.</p>
+        </section>
+
+        <section class="inf-sec" id="planning" aria-labelledby="h-plan">
+          <h2 class="display d3 rv" id="h-plan">Wedding cake planning</h2>
+          <p class="inf-intro rv">A few things worth deciding before you get in touch. They make the design conversation quicker, and the cake more yours.</p>
+          <div class="inf-prose">
+            <h3 class="rv">Theme and style</h3>
+            <p class="rv">If the wedding has a theme or a look, tell us. We'll design the cake to carry the same mood.</p>
+            <h3 class="rv">Colours and flowers</h3>
+            <p class="rv">Any colour scheme can go into the cake: the bridesmaids' dresses, the invitations, the flowers. We can even recreate your bridal bouquet in icing, so the cake and the flowers match.</p>
+          </div>
+          <div class="inf-pair">
+            <figure class="inf-fig rv"><div class="inf-frame"><img src="cakes/rose-20elegance.webp" width="660" height="936" alt="Wedding cake with gold shimmer and rose" loading="lazy" decoding="async"></div><figcaption><span><b>Rose Elegance</b></span><span>WD 120</span></figcaption></figure>
+            <figure class="inf-fig rv" data-d="140"><div class="inf-frame"><img src="cakes/rustic-wedding-cake-with-pink-roses.webp" width="460" height="716" alt="Rustic wedding cake with pink roses" loading="lazy" decoding="async"></div><figcaption><span><b>Rustic Rose</b>, fresh roses</span><span>WD 140</span></figcaption></figure>
+          </div>
+          <div class="inf-prose">
+            <h3 class="rv">Fresh flowers</h3>
+            <p class="rv">Fresh flowers are seasonal and not always available, so we don't supply them. We're happy to work with your florist to set them on the cake.</p>
+            <h3 class="rv">Guest numbers</h3>
+            <p class="rv">Your guest count, and whether you're serving coffee or dessert portions, sets the size. The <a class="link" href="#servings">serving guide</a> has the numbers, and a kitchen cake can make up the difference if a design shouldn't get bigger.</p>
+            <h3 class="rv">Designing it together</h3>
+            <p class="rv">There are no design appointments; Angelique designs with you by email. Send her photos of cakes you like, colour samples and a copy of the invitation. Once the design is settled, she can sketch it exactly as it will be made, and every detail goes into your written Cake Design Agreement.</p>
+            <h3 class="rv">Booking</h3>
+            <p class="rv">We normally need four weeks' notice, more for complex designs and busy times. Book as early as you can.</p>
+          </div>
+        </section>
+
+        <section class="inf-sec" id="faq" aria-labelledby="h-faq">
+          <h2 class="display d3 rv" id="h-faq">Questions</h2>
+          <div class="inf-faq rv">
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa1" id="qb1">The cake I want isn't on your website. Can you design it?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa1" role="region" aria-labelledby="qb1"><div><div class="in"><p>Of course. We'll design a cake that's entirely yours, with your colour scheme, your ideas and anything else you need. Call or email us to talk it through. There's no obligation.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa2" id="qb2">I like one of your designs. Can you change the shape or colours?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa2" role="region" aria-labelledby="qb2"><div><div class="in"><p>Absolutely. We can change the shape or colours however you like, and we'll work on it together until it's right.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa3" id="qb3">Can I see a sketch of my custom cake?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa3" role="region" aria-labelledby="qb3"><div><div class="in"><p>Yes. Our cake artist is happy to draw one. Because a sketch takes research and design time, it's part of our Custom Cake Sketch Service: a non-refundable $100 for a sketch with up to two variations. When you go ahead with the cake, the $100 comes off its price.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa4" id="qb4">Can I make a design appointment?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa4" role="region" aria-labelledby="qb4"><div><div class="in"><p>We're an online business, so there are no design appointments. Angelique will help you just as accurately, and faster, by email. Send her photos of other cakes, your colour samples, a copy of your invitation, whatever helps.</p><p>Every order is based on a written Cake Design Agreement, so you'll see every detail before you commit.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa5" id="qb5">Can each tier be a different flavour?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa5" role="region" aria-labelledby="qb5"><div><div class="in"><p>Yes. Choose any of our flavours for each tier, at no extra cost.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa6" id="qb6">Do I need coffee or dessert portions?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa6" role="region" aria-labelledby="qb6"><div><div class="in"><p>If the cake is served alongside other desserts, coffee portions. If the cake is the dessert, dessert portions. A dessert portion is about 2.5 &times; 5 cm and 8 cm high; a coffee portion is a finger, half that. See the <a class="link" href="#servings">serving guide</a>.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa7" id="qb7">How do I keep the figures and flowers from my cake?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa7" role="region" aria-labelledby="qb7"><div><div class="in"><p>Put them in an airtight container with one or two moisture-absorbing sachets, and keep them out of direct sunlight. That protects them from dust, condensation and fading for many years.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa8" id="qb8">Can I buy a cake topper I saw on one of your cakes?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa8" role="region" aria-labelledby="qb8"><div><div class="in"><p>Sorry, no. Our toppers and decorations are sugar-crafted by hand only for our own cakes, and aren't sold separately.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa9" id="qb9">How far ahead should I order?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa9" role="region" aria-labelledby="qb9"><div><div class="in"><p>Four weeks is typical. It can be longer in busy periods, especially summer. We can often fit in short-notice orders if a spot is free, but for peace of mind, book early.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa10" id="qb10">Can I pick up my cake?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa10" role="region" aria-labelledby="qb10"><div><div class="in"><p>No. As an online business we only deliver, with a careful, professional service and very competitive fees. Specialty cakes are heavy and perishable, and depending on the design they can easily be damaged if they're not transported properly.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa11" id="qb11">Which areas do you deliver to?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa11" role="region" aria-labelledby="qb11"><div><div class="in"><p>Sydney metro and interstate, six days a week, Monday to Saturday.</p><p>Because specialty cakes are perishable, interstate cakes go from Sydney Airport to most Australian airports, one day before your event, on the first flight available. You'll need to arrange pick-up from your local airport.</p></div></div></div></div>
+            <div class="inf-qa"><h3><button type="button" aria-expanded="false" aria-controls="qa12" id="qb12">Do you ship cakes outside Australia?<span class="pm" aria-hidden="true"></span></button></h3><div class="inf-a" id="qa12" role="region" aria-labelledby="qb12"><div><div class="in"><p>No. Changes to customs rules mean international delivery isn't available. We do serve customers overseas who want a cake delivered within Australia.</p></div></div></div></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="inf-end section" aria-labelledby="inf-end">
+    <div class="wrap">
+      <h2 class="display d2" id="inf-end"><span class="mask"><span>Got a date</span></span><span class="mask" data-d="100"><span class="italic">and an idea?</span></span></h2>
+      <div class="rv" data-d="160">
+        <p>Tell us about the occasion, the number of guests and what you have in mind. We'll come back with a design and a quote.</p>
+        <div class="acts"><a class="btn" href="order.html">Begin your cake</a><a class="link" href="tel:+61432492922">0432 492 922</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ft on-dark">
+  <div class="wrap">
+    <p class="big">Every cake begins<br><span class="italic">with a conversation.</span></p>
+    <a class="btn" href="order.html">Begin your cake</a>
+    <div class="cols">
+      <div><a class="brand" href="index.html" style="color:var(--porcelain)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a><p class="small" style="color:inherit;opacity:.7;margin-top:22px;max-width:18rem">Handmade celebration cakes from our Bankstown kitchen, delivered across Sydney.</p></div>
+      <div><h4>Cakes</h4><ul><li><a href="cakes.html?c=wedding">Wedding</a></li><li><a href="cakes.html?c=birthday">Birthday</a></li><li><a href="cakes.html?c=christening">Christening</a></li><li><a href="cakes.html?c=baby">Baby shower</a></li><li><a href="cakes.html?c=novelty">Novelty</a></li><li><a href="cakes.html?c=corporate">Corporate</a></li><li><a href="cakes.html?c=seminaked">Semi-naked</a></li><li><a href="cakes.html?c=cupcakes">Cupcakes</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="info.html#faq">Questions</a></li><li><a href="order.html">Make an enquiry</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bankstown, Sydney NSW</li><li><a href="tel:+61432492922">0432 492 922</a></li><li>Mon to Fri 9am to 5pm</li><li>Sat 9am to 12pm</li><li><a href="https://www.instagram.com/elitecakedesigns_sydney">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© Elite Cake Designs, Bankstown NSW</span><span>Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. Cake photos and descriptions are from their current website.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(() => {
+  // FAQ accordion
+  document.querySelectorAll('.inf-qa button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.closest('.inf-qa').classList.toggle('open', open);
+    });
+  });
+  // in-page index: mark the section being read
+  const links = [...document.querySelectorAll('.inf-toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const mark = () => {
+    const y = innerHeight * .35;
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top <= y) cur = s;
+    links.forEach(a => a.getAttribute('href') === '#' + cur.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  let t = false;
+  addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; mark(); }); } }, { passive: true });
+  mark();
+})();
+</script>
+</body>
+</html>

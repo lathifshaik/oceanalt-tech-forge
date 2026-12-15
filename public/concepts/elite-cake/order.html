@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<title>Begin your cake | Elite Cake Designs</title>
+<meta name="description" content="Enquire about or request a cake from Elite Cake Designs, Bankstown. Choose a design from the collection or describe your own idea, and Angelique will reply by email." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..400,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="base.css" />
+<style>
+/* ---------- order page (ord-) ---------- */
+.ord { padding: clamp(128px, 14vw, 168px) 0 clamp(88px, 10vw, 140px); }
+.ord-grid { display: grid; grid-template-columns: minmax(300px, 5fr) 7fr; gap: clamp(40px, 6vw, 112px); align-items: start; }
+.ord [hidden] { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* progress */
+.ord-prog { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--ink-2); }
+.ord-prog b { font-weight: 500; color: var(--ink); }
+.ord-line { height: 1px; background: var(--line); margin: 14px 0 0; position: relative; overflow: hidden; }
+.ord-line i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width 1s var(--ease); }
+.ord-notice { margin: 28px 0 0; padding: 14px 18px; border-left: 1px solid var(--gold); background: var(--cream); font-size: 14.5px; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.ord-notice button { font: inherit; color: var(--ink); background: none; border: 0; padding: 10px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+/* step frame */
+.ord-step { padding-top: clamp(40px, 5vw, 64px); }
+.ord-step[hidden] { display: none; }
+.ord-step.enter { animation: ordIn .9s var(--ease) both; }
+@keyframes ordIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ord-h { font-family: var(--serif); font-weight: 300; font-variation-settings: "opsz" 144, "SOFT" 50; letter-spacing: -.03em; line-height: 1; font-size: clamp(40px, 5vw, 72px); margin: 0; outline: none; }
+.ord-h:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+.ord-intro { margin: 18px 0 0; color: var(--ink-2); max-width: 34rem; font-size: 17px; }
+.ord-block { margin-top: clamp(36px, 4.5vw, 56px); }
+.ord-block > .ord-lbl, .ord-lbl { display: block; font: 500 15px/1.3 var(--sans); color: var(--ink); margin: 0 0 6px; }
+.ord-lbl .opt { font-weight: 400; color: var(--ink-2); }
+.ord-help { font-size: 14px; color: var(--ink-2); margin: 0 0 16px; max-width: 36rem; }
+fieldset.ord-block { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+fieldset.ord-block legend { padding: 0; }
+.ord-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ord-row.r3 { grid-template-columns: 2fr 1fr 1fr; }
+.ord .field { margin-top: 22px; }
+.ord .field:first-child { margin-top: 0; }
+.ord .field label { font-size: 14.5px; letter-spacing: 0; }
+.ord .field .hint { font-size: 13.5px; color: var(--ink-2); margin: -2px 0 2px; }
+.ord .field input[type=date] { appearance: none; -webkit-appearance: none; min-width: 0; }
+.ord .field select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 17px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 44px; }
+.ord .err { color: #9b2c3a; font-size: 13.5px; margin: 6px 0 0; }
+.ord .err:empty { display: none; }
+.ord .bad > .ord-opts .ord-opt span.box { border-color: #9b2c3a; }
+.ord-note { margin: 14px 0 0; padding: 14px 18px; font-size: 14.5px; line-height: 1.55; color: var(--ink-2); border-left: 1px solid var(--gold); background: rgba(239, 230, 222, .6); max-width: 38rem; }
+.ord-note:empty, .ord-note[hidden] { display: none; }
+.ord-note strong { color: var(--ink); font-weight: 500; }
+
+/* large choice cards (step 1, design mode, delivery method, serving) */
+.ord-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ord-card { position: relative; display: block; cursor: pointer; }
+.ord-card input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ord-card .box { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: clamp(22px, 2.6vw, 34px); border: 1px solid var(--line); background: #fffdfb; border-radius: var(--r); transition: border-color .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease); }
+.ord-card .t { font-family: var(--serif); font-weight: 300; font-size: clamp(25px, 2.4vw, 34px); letter-spacing: -.02em; line-height: 1.05; font-variation-settings: "opsz" 144; padding-right: 30px; }
+.ord-card .d { font-size: 15px; color: var(--ink-2); line-height: 1.55; }
+.ord-card .box::after { content: ""; position: absolute; top: clamp(22px, 2.6vw, 34px); right: clamp(22px, 2.6vw, 34px); width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); transition: border-color .4s, box-shadow .4s, background .4s; }
+.ord-card:hover .box { border-color: rgba(42, 26, 36, .4); }
+.ord-card input:checked + .box { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ord-card input:checked + .box::after { border-color: var(--ink); background: var(--ink); box-shadow: inset 0 0 0 4px #fffdfb; }
+.ord-card input:focus-visible + .box { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ord-cards.big .box { min-height: 220px; justify-content: flex-end; }
+.ord-cards.big .t { font-size: clamp(30px, 3vw, 44px); }
+
+/* small option pills (occasion, flavour, candles, time) */
+.ord-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ord-opts.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ord-opt { position: relative; display: block; cursor: pointer; }
+.ord-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ord-opt .box { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; height: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: #fffdfb; font-size: 15px; line-height: 1.3; transition: border-color .35s var(--ease), background .35s var(--ease), color .35s; }
+.ord-opt .box small { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.ord-opt:hover .box { border-color: rgba(42, 26, 36, .4); }
+.ord-opt input:checked + .box { background: var(--ink); color: var(--porcelain); border-color: var(--ink); }
+.ord-opt input:checked + .box small { color: rgba(246, 241, 236, .75); }
+.ord-opt input:focus-visible + .box { outline: 2px solid var(--gold); outline-offset: 3px; }
+.ord-sub { margin: 18px 0 8px; font-size: 13.5px; color: var(--ink-2); }
+
+/* catalogue picker */
+.ord-pick-tools { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+.ord-search { position: relative; }
+.ord-search input { padding-left: 46px; }
+.ord-search svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
+.ord-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: -2px; }
+.ord-chips::-webkit-scrollbar { display: none; }
+.ord-chip { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font: 400 14px/1 var(--sans); color: var(--ink); cursor: pointer; transition: background .35s var(--ease), color .35s, border-color .35s; }
+.ord-chip[aria-pressed="true"] { background: var(--ink); color: var(--porcelain); border-color: var(--ink); }
+.ord-chip:hover { border-color: var(--ink); }
+.ord-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; }
+.ord-tile { position: relative; display: block; cursor: pointer; }
+.ord-tile input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ord-tile .ph { display: block; aspect-ratio: 2 / 3; background: var(--cream); border-radius: var(--r); overflow: hidden; outline: 1px solid transparent; outline-offset: 4px; transition: outline-color .35s; }
+.ord-tile .ph img { width: 100%; height: 100%; object-fit: contain; transition: transform 1.2s var(--ease); }
+.ord-tile:hover .ph img { transform: scale(1.025); }
+.ord-tile .nm { display: block; margin-top: 10px; font-family: var(--serif); font-size: 18px; line-height: 1.15; letter-spacing: -.01em; }
+.ord-tile .mt { display: block; margin-top: 3px; font-size: 13px; color: var(--ink-2); }
+.ord-tile input:checked ~ .ph { outline-color: var(--ink); }
+.ord-tile input:focus-visible ~ .ph { outline: 2px solid var(--gold); }
+.ord-more { margin-top: 26px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--ink-2); }
+.ord-empty { padding: 34px 0; color: var(--ink-2); }
+
+/* chosen cake */
+.ord-chosen { display: grid; grid-template-columns: 150px 1fr; gap: 26px; padding: 22px; background: #fffdfb; border: 1px solid var(--line); border-radius: var(--r); }
+.ord-chosen .ph { background: var(--cream); aspect-ratio: 2 / 3; }
+.ord-chosen .ph img { width: 100%; height: 100%; object-fit: contain; }
+.ord-chosen h3 { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -.02em; line-height: 1.05; margin: 2px 0 6px; font-variation-settings: "opsz" 144; }
+.ord-chosen .code { font-size: 13px; color: var(--ink-2); letter-spacing: .04em; }
+.ord-chosen dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 16px 0 0; font-size: 14.5px; }
+.ord-chosen dt { color: var(--ink-2); }
+.ord-chosen dd { margin: 0; }
+.ord-chosen .desc { font-size: 14.5px; color: var(--ink-2); margin: 14px 0 0; line-height: 1.55; }
+.ord-chosen .fine { font-size: 13px; color: var(--ink-2); margin: 8px 0 0; }
+.ord-chosen .act { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.ord-txtbtn { font: 500 14.5px/1 var(--sans); color: var(--ink); background: none; border: 0; padding: 14px 0; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ord-txtbtn:hover { text-decoration-color: var(--gold); }
+
+/* upload */
+.ord-drop { position: relative; display: flex; align-items: center; gap: 18px; padding: 22px; min-height: 96px; border: 1px dashed rgba(42, 26, 36, .3); border-radius: var(--r); background: #fffdfb; cursor: pointer; transition: border-color .3s, background .3s; }
+.ord-drop:hover, .ord-drop.over { border-color: var(--ink); background: var(--cream); }
+.ord-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.ord-drop input:focus-visible + .in { outline: 2px solid var(--gold); outline-offset: 6px; }
+.ord-drop .in { font-size: 15px; }
+.ord-drop .in span { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 4px; }
+.ord-prev { display: flex; gap: 20px; align-items: flex-start; padding: 16px; background: #fffdfb; border: 1px solid var(--line); border-radius: var(--r); }
+.ord-prev img { width: 120px; height: auto; max-height: 180px; object-fit: contain; background: var(--cream); }
+.ord-prev p { margin: 0; font-size: 14.5px; }
+.ord-prev .small { margin-top: 4px; display: block; }
+
+/* number stepper */
+.ord-num { display: inline-flex; align-items: stretch; border: 1px solid var(--line); border-radius: var(--r); background: #fffdfb; }
+.ord-num button { width: 52px; min-height: 52px; border: 0; background: none; font: 300 22px/1 var(--sans); color: var(--ink); cursor: pointer; }
+.ord-num button:hover { background: var(--cream); }
+.ord-num input { width: 70px; text-align: center; border: 0 !important; border-inline: 1px solid var(--line) !important; border-radius: 0 !important; background: transparent !important; }
+
+/* nav */
+.ord-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(44px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--line); }
+.ord-nav .btn { min-width: 170px; }
+.ord-nav .back { font: 500 15px/1 var(--sans); background: none; border: 0; color: var(--ink); cursor: pointer; padding: 14px 4px; min-height: 48px; display: inline-flex; align-items: center; gap: 10px; }
+.ord-nav .back:hover span { text-decoration: underline; text-underline-offset: 5px; }
+.ord-nav .back[hidden] { display: none; }
+.ord-nav .save { font-size: 13px; color: var(--ink-2); }
+.ord-errsum { margin-top: 18px; color: #9b2c3a; font-size: 14.5px; }
+.ord-errsum:empty { display: none; }
+
+/* review */
+.ord-rev { margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--line); }
+.ord-rev section { padding: 26px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 180px 1fr auto; gap: 8px 28px; align-items: start; }
+.ord-rev h3 { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 24px; letter-spacing: -.02em; line-height: 1.1; }
+.ord-rev dl { margin: 0; display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 8px 22px; font-size: 15px; }
+.ord-rev dt { color: var(--ink-2); }
+.ord-rev dd { margin: 0; overflow-wrap: anywhere; }
+.ord-rev .ord-txtbtn { padding: 4px 0 14px; }
+.ord-rev img { width: 64px; height: auto; margin-top: 8px; background: var(--cream); }
+.ord-agree { margin-top: 26px; font-size: 14px; color: var(--ink-2); max-width: 40rem; }
+
+/* sent */
+.ord-sent { padding-top: clamp(40px, 5vw, 64px); }
+.ord-sent .ref { display: inline-block; margin-top: 26px; font-size: 14.5px; color: var(--ink-2); }
+.ord-sent .ref b { font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--ink); letter-spacing: .02em; margin-left: 8px; }
+.ord-next { list-style: none; counter-reset: n; margin: clamp(36px, 4vw, 52px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ord-next li { counter-increment: n; display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+.ord-next li::before { content: counter(n); font-family: var(--serif); font-size: 26px; line-height: 1; color: var(--gold); }
+.ord-next li b { font-weight: 500; display: block; margin-bottom: 2px; }
+.ord-next li span { color: var(--ink-2); }
+.ord-sent .acts { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; }
+.ord-demo { margin-top: 30px; font-size: 13.5px; color: var(--ink-2); }
+
+/* summary card */
+.ord-sum { position: sticky; top: 112px; }
+.ord-sum-card { background: var(--cream); border-radius: var(--r); overflow: hidden; }
+.ord-sum-toggle { display: none; }
+.ord-sum-ph { position: relative; background: var(--blush); aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; }
+.ord-sum-ph img { width: 100%; height: 100%; object-fit: contain; background: var(--cream); animation: ordFade 1.2s var(--ease) both; }
+@keyframes ordFade { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
+.ord-sum-ph .blank { padding: 32px; text-align: center; color: var(--ink-2); font-size: 14.5px; max-width: 20rem; }
+.ord-sum-ph .blank svg { width: 54px; height: 76px; margin: 0 auto 20px; color: var(--ink); opacity: .5; }
+.ord-sum-ph .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(to top, rgba(42, 26, 36, .55), transparent); color: var(--porcelain); font-size: 13.5px; }
+.ord-sum-body { padding: clamp(24px, 2.4vw, 34px); }
+.ord-sum-line { font-family: var(--serif); font-weight: 300; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; letter-spacing: -.015em; margin: 0; font-variation-settings: "opsz" 144, "SOFT" 50; }
+.ord-sum-line em { font-style: italic; font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; }
+.ord-sum-line .q { color: rgba(42, 26, 36, .38); }
+.ord-sum dl { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid rgba(176, 138, 85, .45); display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; font-size: 14px; }
+.ord-sum dt { color: var(--ink-2); }
+.ord-sum dd { margin: 0; text-align: right; }
+.ord-sum .help { margin: 22px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.ord-sum .help a { color: var(--ink); }
+
+@media (max-width: 980px) {
+  .ord { padding-top: 112px; }
+  .ord-grid { grid-template-columns: 1fr; gap: 0; }
+  .ord-sum { position: static; order: -1; margin-bottom: 26px; }
+  .ord-sum-card { display: grid; grid-template-columns: 1fr; }
+  .ord-sum-toggle { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 16px 10px 10px; border: 0; background: none; font: 500 15px/1.3 var(--sans); color: var(--ink); text-align: left; cursor: pointer; }
+  .ord-sum-toggle .th { width: 44px; height: 44px; flex: none; background: var(--blush); overflow: hidden; border-radius: var(--r); }
+  .ord-sum-toggle .th img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .ord-sum-toggle .tx { flex: 1; min-width: 0; }
+  .ord-sum-toggle .tx small { display: block; font-weight: 400; color: var(--ink-2); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ord-sum-toggle .chev { width: 12px; height: 12px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-3px); transition: transform .5s var(--ease); }
+  .ord-sum.open .ord-sum-toggle .chev { transform: rotate(-135deg); }
+  .ord-sum-wrap { display: none; }
+  .ord-sum.open .ord-sum-wrap { display: grid; grid-template-columns: 120px 1fr; border-top: 1px solid rgba(42, 26, 36, .1); }
+  .ord-sum.open .ord-sum-ph { aspect-ratio: auto; min-height: 100%; }
+  .ord-sum.open .ord-sum-ph .blank, .ord-sum.open .ord-sum-ph .cap { display: none; }
+  .ord-sum-body { padding: 18px; }
+  .ord-sum-line { font-size: 21px; }
+  .ord-sum .help { display: none; }
+  .ord-step { padding-top: 34px; }
+}
+@media (max-width: 640px) {
+  .ord-cards, .ord-row, .ord-row.r3 { grid-template-columns: 1fr; }
+  .ord-row { gap: 0; }
+  .ord-row > .field { margin-top: 22px; }
+  .ord-row > .field:first-child { margin-top: 22px; }
+  .ord-cards.big .box { min-height: 0; }
+  .ord-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ord-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .ord-chosen { grid-template-columns: 104px 1fr; gap: 16px; padding: 14px; }
+  .ord-chosen dl { grid-template-columns: 1fr; gap: 2px; }
+  .ord-chosen dd { margin-bottom: 6px; }
+  .ord-rev section { grid-template-columns: 1fr auto; }
+  .ord-rev section dl { grid-column: 1 / -1; grid-template-columns: 1fr; gap: 2px; }
+  .ord-rev section dd { margin-bottom: 10px; }
+  .ord-rev section .ord-txtbtn { grid-row: 1; grid-column: 2; padding: 0; min-height: 44px; }
+  .ord-nav .btn { min-width: 0; flex: 1; max-width: 230px; }
+  .ord-nav .save { display: none; }
+  .ord-sum.open .ord-sum-wrap { grid-template-columns: 96px 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .ord-step.enter, .ord-sum-ph img { animation: none; } }
+</style>
+</head>
+<body>
+<div class="concept">Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. <a href="https://www.elitecakedesigns.com.au/">See the current site</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Elite Cake Designs, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="cakes.html?c=wedding">Wedding</a></li>
+      <li><a href="cakes.html?c=birthday">Birthday</a></li>
+      <li><a href="cakes.html">All cakes</a></li>
+      <li><a href="about.html">Our story</a></li>
+      <li><a href="info.html">Ordering</a></li>
+    </ul></nav>
+    <a class="btn cta" href="order.html" aria-current="page">Begin your cake</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="cakes.html?c=wedding">Wedding cakes</a></li><li><a href="cakes.html?c=birthday">Birthday cakes</a></li>
+  <li><a href="cakes.html">All cakes</a></li><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="order.html" aria-current="page">Begin your cake</a></li>
+</ul><p class="small" style="color:inherit;opacity:.7">Bankstown, Sydney · 0432 492 922</p></div>
+
+<main class="ord" id="main">
+  <div class="wrap ord-grid">
+
+    <!-- summary card (left on desktop, collapsible bar on phones) -->
+    <aside class="ord-sum" id="sum" aria-label="Your cake so far">
+      <div class="ord-sum-card">
+        <button class="ord-sum-toggle" type="button" id="sumToggle" aria-expanded="false" aria-controls="sumWrap">
+          <span class="th" id="sumThumb"></span>
+          <span class="tx">Your cake so far<small id="sumShort">Nothing chosen yet</small></span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="ord-sum-wrap" id="sumWrap">
+          <div class="ord-sum-ph" id="sumPh"></div>
+          <div class="ord-sum-body">
+            <p class="ord-sum-line" id="sumLine" aria-live="polite"></p>
+            <dl id="sumList"></dl>
+            <p class="help">Rather talk it through? Call <a href="tel:+61432492922">0432 492 922</a>, Monday to Friday 9am to 5pm, Saturday 9am to 12pm.</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="ord-main">
+      <div id="progWrap">
+        <div class="ord-prog"><span id="progText" aria-live="polite"><b>Step 1</b> of 6</span><span id="progName">Enquiry or order</span></div>
+        <div class="ord-line" aria-hidden="true"><i id="progBar"></i></div>
+      </div>
+      <div class="ord-notice" id="restore" hidden><span>Welcome back. We kept your answers from last time.</span><button type="button" id="startOver">Start again</button></div>
+      <p class="ord-notice" id="breakNote" hidden></p>
+
+      <form id="ordForm" novalidate>
+
+        <!-- STEP 1 -->
+        <section class="ord-step" data-step="1" aria-labelledby="h1s">
+          <h1 class="ord-h" id="h1s" tabindex="-1">How can we help?</h1>
+          <p class="ord-intro">Every cake is made by hand in our Bankstown kitchen. Tell us about yours and Angelique, our designer, will reply by email.</p>
+          <fieldset class="ord-block" data-f="kind">
+            <legend class="vh">Is this an enquiry or an order request?</legend>
+            <div class="ord-cards big">
+              <label class="ord-card"><input type="radio" name="kind" value="enquiry" /><span class="box"><span class="t">An enquiry</span><span class="d">Ask about a design, a date or a price before you decide. No obligation.</span></span></label>
+              <label class="ord-card"><input type="radio" name="kind" value="order" /><span class="box"><span class="t">An order request</span><span class="d">You know what you would like. We prepare a Cake Design Agreement for you to check and sign.</span></span></label>
+            </div>
+            <p class="err" id="err-kind"></p>
+          </fieldset>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="ord-step" data-step="2" aria-labelledby="h2s" hidden>
+          <h2 class="ord-h" id="h2s" tabindex="-1">Your cake</h2>
+          <p class="ord-intro">The occasion, the day and how many people it needs to serve.</p>
+
+          <fieldset class="ord-block" data-f="occasion">
+            <legend class="ord-lbl">Occasion</legend>
+            <div class="ord-opts" id="occOpts"></div>
+            <p class="err" id="err-occasion"></p>
+            <div class="field" id="occOtherWrap" hidden><label for="occOther">What is the occasion? <span class="opt">(optional)</span></label><input id="occOther" name="occOther" type="text" autocomplete="off" /></div>
+          </fieldset>
+
+          <div class="ord-block">
+            <div class="field" data-f="date">
+              <label for="date">Date of the event</label>
+              <p class="hint" id="dateHint">We usually ask for four weeks' notice, and longer in summer.</p>
+              <input id="date" name="date" type="date" aria-describedby="dateHint err-date dateNote" style="max-width:320px" />
+              <p class="err" id="err-date"></p>
+            </div>
+            <p class="ord-note" id="dateNote" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="ord-block">
+            <div class="field" data-f="guests">
+              <label for="guests">Number of guests <span class="opt req-opt"></span></label>
+              <input id="guests" name="guests" type="text" inputmode="numeric" autocomplete="off" aria-describedby="err-guests guestNote" style="max-width:200px" />
+              <p class="err" id="err-guests"></p>
+            </div>
+            <p class="ord-note" id="guestNote" hidden></p>
+          </div>
+
+          <fieldset class="ord-block" data-f="serving">
+            <legend class="ord-lbl">Serving size <span class="opt req-opt"></span></legend>
+            <p class="ord-help">A dessert serve is a standard slice. A coffee serve is a finger, half a dessert slice.</p>
+            <div class="ord-cards">
+              <label class="ord-card"><input type="radio" name="serving" value="Coffee" /><span class="box"><span class="t">Coffee</span><span class="d">Finger size. Best when the cake is served with other desserts.</span></span></label>
+              <label class="ord-card"><input type="radio" name="serving" value="Dessert" /><span class="box"><span class="t">Dessert</span><span class="d">Standard dessert size. Best when the cake is the dessert.</span></span></label>
+            </div>
+            <p class="err" id="err-serving"></p>
+          </fieldset>
+
+          <fieldset class="ord-block" data-f="flavour">
+            <legend class="ord-lbl">Flavour <span class="opt req-opt"></span></legend>
+            <p class="ord-help">Having tiers? Each one can be a different flavour at no extra cost. Tell us in the notes on the next step.</p>
+            <div class="ord-opts c2" id="flavOpts"></div>
+            <p class="err" id="err-flavour"></p>
+          </fieldset>
+
+          <fieldset class="ord-block" data-f="design">
+            <legend class="ord-lbl">Cake design</legend>
+            <div class="ord-cards">
+              <label class="ord-card"><input type="radio" name="design" value="catalogue" /><span class="box"><span class="t">From the collection</span><span class="d">Choose one of our designs. We can change its shape or colours for you.</span></span></label>
+              <label class="ord-card"><input type="radio" name="design" value="own" /><span class="box"><span class="t">My own idea</span><span class="d">Describe it and add a picture if you have one. Angelique will design it with you.</span></span></label>
+            </div>
+            <p class="err" id="err-design"></p>
+
+            <div id="catPane" hidden>
+              <div id="chosenWrap" class="ord-block" style="margin-top:28px"></div>
+              <div id="pickWrap" class="ord-block" style="margin-top:28px">
+                <div class="ord-pick-tools">
+                  <div class="field ord-search"><label for="q" class="vh">Search the collection</label>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <input id="q" type="search" placeholder="Search by name, style or code" autocomplete="off" aria-controls="gallery" />
+                  </div>
+                  <div class="ord-chips" id="chips" role="group" aria-label="Filter by category"></div>
+                </div>
+                <div class="ord-gallery" id="gallery" role="radiogroup" aria-label="Cake designs"></div>
+                <div class="ord-more"><span id="count" aria-live="polite"></span><button class="btn ghost" type="button" id="moreBtn">Show more designs</button></div>
+              </div>
+            </div>
+
+            <div id="ownPane" hidden>
+              <div class="field" data-f="idea" style="margin-top:28px">
+                <label for="idea">Describe your idea</label>
+                <p class="hint">Theme, colours, number of tiers, anything on the invitation. The more we know, the better.</p>
+                <textarea id="idea" name="idea" aria-describedby="err-idea"></textarea>
+                <p class="err" id="err-idea"></p>
+              </div>
+              <div class="field" style="margin-top:22px">
+                <span class="ord-lbl" id="refLbl">A reference picture <span class="opt">(optional)</span></span>
+                <div id="refBox"></div>
+              </div>
+              <p class="ord-note">Want to see it drawn first? Angelique can sketch your cake, with up to two variations, for a $100 non-refundable fee. It comes off the price of the cake if you go ahead.</p>
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="ord-step" data-step="3" aria-labelledby="h3s" hidden>
+          <h2 class="ord-h" id="h3s" tabindex="-1">Finishing touches</h2>
+          <p class="ord-intro">All optional. Leave anything you are unsure of and we will ask.</p>
+
+          <div class="ord-block">
+            <div class="field">
+              <label for="message">Message on the cake or board <span class="opt">(optional)</span></label>
+              <p class="hint">Exactly as you would like it written, for example "Happy 40th, Sophie".</p>
+              <input id="message" name="message" type="text" maxlength="120" autocomplete="off" />
+            </div>
+          </div>
+
+          <fieldset class="ord-block" data-f="candles">
+            <legend class="ord-lbl">Candles <span class="opt">(optional)</span></legend>
+            <p class="ord-help">Our cakes come without candles. Bullet candles are glued to the board; thin candles can go on the cake or the board.</p>
+            <div class="ord-opts c2" id="candleOpts"></div>
+            <div class="field" id="candleNumWrap" data-f="candleCount" hidden style="margin-top:20px">
+              <label for="candleCount">How many candles?</label>
+              <div class="ord-num"><button type="button" data-step-n="-1" aria-label="One fewer candle">&minus;</button><input id="candleCount" name="candleCount" type="text" inputmode="numeric" aria-describedby="err-candleCount" /><button type="button" data-step-n="1" aria-label="One more candle">+</button></div>
+              <p class="err" id="err-candleCount"></p>
+            </div>
+          </fieldset>
+
+          <div class="ord-block">
+            <div class="field">
+              <label for="dietary">Dietary needs or allergies <span class="opt">(optional)</span></label>
+              <p class="hint" id="dietHint">All our cakes may contain traces of nuts, and may contain dairy, eggs, wheat, soy or gluten.</p>
+              <textarea id="dietary" name="dietary" aria-describedby="dietHint" style="min-height:96px"></textarea>
+            </div>
+          </div>
+
+          <div class="ord-block">
+            <div class="field">
+              <label for="info">Anything else we should know? <span class="opt">(optional)</span></label>
+              <p class="hint">Colours, flavours for each tier, the venue's timing, your florist's details.</p>
+              <textarea id="info" name="info"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="ord-step" data-step="4" aria-labelledby="h4s" hidden>
+          <h2 class="ord-h" id="h4s" tabindex="-1">Delivery</h2>
+          <p class="ord-intro">We deliver every cake ourselves, six days a week, from our kitchen in Bankstown. Specialty cakes are heavy and fragile, so we don't offer pick-up.</p>
+
+          <fieldset class="ord-block" data-f="method">
+            <legend class="ord-lbl">Where is it going?</legend>
+            <div class="ord-cards">
+              <label class="ord-card"><input type="radio" name="method" value="sydney" /><span class="box"><span class="t">Sydney</span><span class="d">To your home or venue anywhere in Sydney metro, Monday to Saturday. The fee depends on distance.</span></span></label>
+              <label class="ord-card"><input type="radio" name="method" value="interstate" /><span class="box"><span class="t">Interstate, by air</span><span class="d">We fly it from Sydney Airport to most Australian airports the day before. You collect it there.</span></span></label>
+            </div>
+            <p class="err" id="err-method"></p>
+          </fieldset>
+
+          <div id="sydPane" hidden>
+            <div class="ord-block">
+              <div class="field" data-f="venue">
+                <label for="venue">Delivery location or venue <span class="opt req-opt"></span></label>
+                <p class="hint">A venue name, or "Home".</p>
+                <input id="venue" name="venue" type="text" autocomplete="off" aria-describedby="err-venue" />
+                <p class="err" id="err-venue"></p>
+              </div>
+              <div class="field" data-f="street">
+                <label for="street">Street address <span class="opt req-opt"></span></label>
+                <input id="street" name="street" type="text" autocomplete="street-address" aria-describedby="err-street" />
+                <p class="err" id="err-street"></p>
+              </div>
+              <div class="ord-row r3">
+                <div class="field" data-f="suburb">
+                  <label for="suburb">Suburb</label>
+                  <input id="suburb" name="suburb" type="text" autocomplete="address-level2" aria-describedby="err-suburb" />
+                  <p class="err" id="err-suburb"></p>
+                </div>
+                <div class="field" data-f="postcode">
+                  <label for="postcode">Postcode</label>
+                  <input id="postcode" name="postcode" type="text" inputmode="numeric" maxlength="4" autocomplete="postal-code" aria-describedby="err-postcode" />
+                  <p class="err" id="err-postcode"></p>
+                </div>
+                <div class="field" data-f="state">
+                  <label for="state">State</label>
+                  <select id="state" name="state" autocomplete="address-level1"></select>
+                </div>
+              </div>
+              <p class="ord-note" id="sundayNote" hidden></p>
+            </div>
+          </div>
+
+          <div id="airPane" hidden>
+            <div class="ord-block">
+              <div class="ord-row">
+                <div class="field" data-f="airport">
+                  <label for="airport">Airport to collect from</label>
+                  <input id="airport" name="airport" type="text" list="airports" autocomplete="off" aria-describedby="err-airport" />
+                  <datalist id="airports"><option value="Melbourne (Tullamarine)"></option><option value="Brisbane"></option><option value="Gold Coast"></option><option value="Adelaide"></option><option value="Perth"></option><option value="Canberra"></option><option value="Hobart"></option><option value="Darwin"></option><option value="Cairns"></option></datalist>
+                  <p class="err" id="err-airport"></p>
+                </div>
+                <div class="field">
+                  <label for="airState">State</label>
+                  <select id="airState" name="airState"></select>
+                </div>
+              </div>
+              <p class="ord-note">We ship the day before your event, on the first flight available. The fee depends on the cake's size and weight.</p>
+            </div>
+          </div>
+
+          <fieldset class="ord-block" id="timeBlock" hidden>
+            <legend class="ord-lbl">Preferred delivery time <span class="opt">(optional)</span></legend>
+            <p class="ord-help">We will confirm the exact time with you before the day.</p>
+            <div class="ord-opts" id="timeOpts"></div>
+            <div class="field" style="margin-top:20px">
+              <label for="timeNote">Needs to arrive by, or anything about access <span class="opt">(optional)</span></label>
+              <input id="timeNote" name="timeNote" type="text" autocomplete="off" placeholder="For example: by 2pm, loading dock on Smith Lane" />
+            </div>
+          </fieldset>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="ord-step" data-step="5" aria-labelledby="h5s" hidden>
+          <h2 class="ord-h" id="h5s" tabindex="-1">Your details</h2>
+          <p class="ord-intro">So Angelique can reply, and our driver can call on the day.</p>
+          <div class="ord-block">
+            <div class="field" data-f="name">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="err-name" />
+              <p class="err" id="err-name"></p>
+            </div>
+            <div class="ord-row">
+              <div class="field" data-f="mobile">
+                <label for="mobile">Mobile</label>
+                <input id="mobile" name="mobile" type="tel" autocomplete="tel" placeholder="0412 345 678" aria-describedby="err-mobile" />
+                <p class="err" id="err-mobile"></p>
+              </div>
+              <div class="field" data-f="phone">
+                <label for="phone">Telephone <span class="opt">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel-national" placeholder="02 9123 4567" aria-describedby="err-phone" />
+                <p class="err" id="err-phone"></p>
+              </div>
+            </div>
+            <div class="field" data-f="email">
+              <label for="email">Email</label>
+              <p class="hint">Our reply and your Cake Design Agreement come by email.</p>
+              <input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email" />
+              <p class="err" id="err-email"></p>
+            </div>
+            <div class="ord-row">
+              <div class="field">
+                <label for="country">Country you live in</label>
+                <select id="country" name="country" autocomplete="country-name"></select>
+              </div>
+              <div class="field">
+                <label for="referred">How did you hear about us? <span class="opt">(optional)</span></label>
+                <select id="referred" name="referred"></select>
+              </div>
+            </div>
+            <p class="ord-note" id="abroadNote" hidden>Ordering from overseas is fine. We can't ship cakes out of Australia, but we can deliver anywhere we normally do here.</p>
+          </div>
+        </section>
+
+        <!-- STEP 6 -->
+        <section class="ord-step" data-step="6" aria-labelledby="h6s" hidden>
+          <h2 class="ord-h" id="h6s" tabindex="-1">Check everything</h2>
+          <p class="ord-intro">Have a look before you send. Change anything with Edit.</p>
+          <div class="ord-rev" id="review"></div>
+          <p class="ord-agree" id="agreeText"></p>
+        </section>
+
+        <div class="ord-nav" id="nav">
+          <button type="button" class="back" id="backBtn" hidden><span aria-hidden="true">&larr;</span><span>Back</span></button>
+          <span class="save" id="saveNote" aria-live="polite"></span>
+          <button type="submit" class="btn" id="nextBtn">Continue</button>
+        </div>
+        <p class="ord-errsum" id="errSum" role="alert"></p>
+      </form>
+
+      <!-- SENT -->
+      <section class="ord-sent" id="sent" hidden aria-labelledby="hSent">
+        <h2 class="ord-h" id="hSent" tabindex="-1">Thank you.</h2>
+        <p class="ord-intro" id="sentIntro"></p>
+        <p class="ref">Your reference <b id="refNo"></b></p>
+        <ol class="ord-next" id="nextList"></ol>
+        <div class="acts">
+          <a class="btn" id="icsBtn" href="#" download="cake-date.ics">Add the date to your calendar</a>
+          <a class="link" href="cakes.html">Back to the cakes</a>
+        </div>
+        <p class="ord-demo">Concept demo: nothing was sent.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="ft on-dark">
+  <div class="wrap">
+    <p class="big">Every cake begins<br><span class="italic">with a conversation.</span></p>
+    <a class="btn" href="order.html">Begin your cake</a>
+    <div class="cols">
+      <div><a class="brand" href="index.html" style="color:var(--porcelain)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a><p class="small" style="color:inherit;opacity:.7;margin-top:22px;max-width:18rem">Handmade celebration cakes from our Bankstown kitchen, delivered across Sydney.</p></div>
+      <div><h4>Cakes</h4><ul><li><a href="cakes.html?c=wedding">Wedding</a></li><li><a href="cakes.html?c=birthday">Birthday</a></li><li><a href="cakes.html?c=christening">Christening</a></li><li><a href="cakes.html?c=baby">Baby shower</a></li><li><a href="cakes.html?c=novelty">Novelty</a></li><li><a href="cakes.html?c=corporate">Corporate</a></li><li><a href="cakes.html?c=seminaked">Semi-naked</a></li><li><a href="cakes.html?c=cupcakes">Cupcakes</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="info.html#faq">Questions</a></li><li><a href="order.html">Make an enquiry</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bankstown, Sydney NSW</li><li><a href="tel:+61432492922">0432 492 922</a></li><li>Mon to Fri 9am to 5pm</li><li>Sat 9am to 12pm</li><li><a href="https://www.instagram.com/elitecakedesigns_sydney">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© Elite Cake Designs, Bankstown NSW</span><span>Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. Cake photos and descriptions are from their current website.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(() => {
+  'use strict';
+  /* ---------- options, kept exactly from the current order form ---------- */
+  const OCCASIONS = ['Birthday', 'Wedding', 'Christening', 'Baby Shower', 'Anniversary', 'Engagement', 'Kitchen Tea', 'Corporate', 'Other'];
+  const FLAVOURS = [
+    ['Chocolate Mud', 'Chocolate mud'], ['White Choc Mud', 'White chocolate mud'], ['Red Velvet', 'Red velvet'], ['Caramel Mud', 'Caramel mud'],
+    ['Strawberry Mud', 'Strawberry mud'], ['Raspberry Mud', 'Raspberry mud'], ['Marble Mud (white/chocolate)', 'Marble mud, white and chocolate'],
+    ['Marble Mud (white/strawberry)', 'Marble mud, white and strawberry'], ['Marble Mud (white/raspberry)', 'Marble mud, white and raspberry'],
+    ['Marble Mud (chocolate/strawberry)', 'Marble mud, chocolate and strawberry'], ['Marble Mud (chocolate/raspberry)', 'Marble mud, chocolate and raspberry'],
+    ['Banana Mud Cake', 'Banana mud'], ['Orange Poppyseed', 'Orange poppyseed'], ['Carrot', 'Carrot', 'Not for carved cakes']
+  ];
+  const CANDLES = [['Bullet', 'Matching bullet candles', '$1.00 each'], ['Thin Gold', 'Thin gold candles', '$1.50 each'], ['Thin Silver', 'Thin silver candles', '$1.50 each'], ['No Candles', 'No candles', '']];
+  const STATES = ['NSW', 'ACT', 'VIC', 'QLD', 'NT', 'SA', 'TAS', 'WA', 'Other'];
+  const REFERRED = [['', 'Choose one'], ['Search engine', 'Search engine'], ['Existing Customer', 'Existing customer'], ['Recommendation', 'Recommendation'], ['Social Media', 'Social media'], ['Link', 'Link from another site'], ['Other', 'Other']];
+  const TIMES = ['Morning', 'Midday', 'Afternoon'];
+  const COUNTRIES = ["Australia","United Kingdom","United States","----","Albania","Andorra","Anguilla","Argentina","Armenia","Aruba","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana","Brazil","Bulgaria","Canada","Cape Verde","Cayman Islands","Chad","Chile","China","Colombia","Cook Islands","Costa Rica","Croatia","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Estonia","Falkland Islands","Faroe Islands","Fiji","Finland","France","Gabon","Georgia","Germany","Gibraltar","Greece","Greenland","Grenada","Guadeloupe","Guam","Guatemala","Guinea","Haiti","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Israel","Italy","Jamaica","Japan","Jordan","Kazakhstan","Kuwait","Kyrgyzstan","Laos","Latvia","Lebanon","Liechtenstein","Lithuania","Luxembourg","Macau","Macedonia FYR","Malawi","Malaysia","Maldives","Malta","Marshall Islands","Martinique","Mauritius","Mexico","Moldova","Monaco","Montenegro","Mongolia","Morocco","Nauru","Nepal","Netherlands","New Caledonia","New Zealand","Nicaragua","Niue","Norfolk Island","North Korea","Norway","Oman","Pakistan","Palau","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Romania","Russia","Samoa","San Marino","Saudi Arabia","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","Solomon Islands","South Africa","South Korea","Spain","Sri Lanka","Sweden","Switzerland","Syrian Arab Republic","Taiwan","Tajikistan","Thailand","Trinidad and Tobago","Tunisia","Turkey","Turkmenistan","Ukraine","United Arab Emirates","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam"];
+  const STEP_NAMES = ['Enquiry or order', 'Your cake', 'Finishing touches', 'Delivery', 'Your details', 'Check and send'];
+  const BREAK = { from: '2026-12-23', to: '2027-01-17' }; // summer break, as posted on their current form
+  const KEY = 'ecd-order-draft-v1';
+  const PAGE = 12;
+
+  /* ---------- helpers ---------- */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+  const today = (() => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; })();
+  const days = d => Math.round((d - today) / 864e5);
+  const fmtDate = d => d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const fmtShort = d => d.toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
+  const digits = s => String(s || '').replace(/\D/g, '');
+
+  /* ---------- state ---------- */
+  const blank = () => ({ step: 1, kind: '', occasion: '', occOther: '', date: '', guests: '', serving: '', flavour: '', design: '', cake: '', idea: '', ideaImg: '', ideaImgName: '',
+    message: '', candles: '', candleCount: '', dietary: '', info: '', method: '', venue: '', street: '', suburb: '', postcode: '', state: 'NSW', airport: '', airState: 'VIC',
+    time: '', timeNote: '', name: '', mobile: '', phone: '', email: '', country: 'Australia', referred: '' });
+  let S = blank();
+  let cakes = [], bySlug = {}, cat = 'all', shown = PAGE, editingFromReview = false, tried = new Set();
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) {
+      try { const c = Object.assign({}, v, { ideaImg: '' }); localStorage.setItem(KEY, JSON.stringify(c)); } catch (e2) {} return false; } },
+    clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  };
+  let saveT;
+  function save() {
+    clearTimeout(saveT);
+    saveT = setTimeout(() => { store.set(S); const n = $('#saveNote'); n.textContent = 'Draft saved on this device'; }, 350);
+  }
+
+  /* ---------- build static options ---------- */
+  const optHTML = (name, value, label, small) => `<label class="ord-opt"><input type="radio" name="${name}" value="${esc(value)}" /><span class="box"><span>${esc(label)}</span>${small ? `<small>${esc(small)}</small>` : ''}</span></label>`;
+  $('#occOpts').innerHTML = OCCASIONS.map(o => optHTML('occasion', o, o === 'Baby Shower' ? 'Baby shower' : o === 'Kitchen Tea' ? 'Kitchen tea' : o)).join('');
+  $('#flavOpts').innerHTML = FLAVOURS.map(f => optHTML('flavour', f[0], f[1], f[2])).join('');
+  $('#candleOpts').innerHTML = CANDLES.map(c => optHTML('candles', c[0], c[1], c[2])).join('');
+  $('#timeOpts').innerHTML = TIMES.map(t => optHTML('time', t, t)).join('');
+  $('#state').innerHTML = STATES.map(s => `<option value="${s}">${s}</option>`).join('');
+  $('#airState').innerHTML = STATES.filter(s => s !== 'NSW').map(s => `<option value="${s}">${s}</option>`).join('');
+  $('#country').innerHTML = COUNTRIES.map(c => c === '----' ? '<option disabled>──────────</option>' : `<option>${esc(c)}</option>`).join('');
+  $('#referred').innerHTML = REFERRED.map(r => `<option value="${esc(r[0])}">${esc(r[1])}</option>`).join('');
+  $('#date').min = iso(new Date(today.getTime() + 864e5));
+
+  const bt = new Date(); if (iso(bt) <= BREAK.to) {
+    const n = $('#breakNote'); n.hidden = false;
+    n.textContent = 'We are closed for our summer break from 23 December 2026 to 17 January 2027, and back on Monday 18 January.';
+  }
+
+  /* ---------- fill form from state ---------- */
+  const FIELDS = ['occOther', 'date', 'guests', 'idea', 'message', 'candleCount', 'dietary', 'info', 'venue', 'street', 'suburb', 'postcode', 'state', 'airport', 'airState', 'timeNote', 'name', 'mobile', 'phone', 'email', 'country', 'referred'];
+  const RADIOS = ['kind', 'occasion', 'serving', 'flavour', 'design', 'candles', 'method', 'time'];
+  function fill() {
+    FIELDS.forEach(k => { const el = document.getElementById(k); if (el) el.value = S[k] || (el.tagName === 'SELECT' ? el.options[0].value : ''); });
+    RADIOS.forEach(k => $$(`input[name="${k}"]`).forEach(r => { r.checked = r.value === S[k]; }));
+  }
+
+  /* ---------- conditional panes ---------- */
+  function panes() {
+    $('#occOtherWrap').hidden = S.occasion !== 'Other';
+    $('#catPane').hidden = S.design !== 'catalogue';
+    $('#ownPane').hidden = S.design !== 'own';
+    const showNum = S.candles && S.candles !== 'No Candles';
+    $('#candleNumWrap').hidden = !showNum;
+    $('#sydPane').hidden = S.method !== 'sydney';
+    $('#airPane').hidden = S.method !== 'interstate';
+    $('#timeBlock').hidden = S.method !== 'sydney';
+    $('#abroadNote').hidden = !S.country || S.country === 'Australia';
+    const order = S.kind === 'order';
+    $$('.req-opt').forEach(e => { e.textContent = order ? '' : '(optional)'; });
+    dateNote(); guestNote(); sundayNote(); chosen(); refBox();
+  }
+
+  function dateNote() {
+    const n = $('#dateNote'), d = parseISO(S.date);
+    if (!d || d <= today) { n.hidden = true; return; }
+    const dd = days(d), wk = Math.floor(dd / 7);
+    let t = `<strong>${esc(fmtDate(d))}</strong>, ${dd < 14 ? (dd === 1 ? 'tomorrow' : `in ${dd} days`) : `about ${wk} weeks away`}. `;
+    if (dd < 14) t += 'Short-notice orders can often be fitted in, depending on availability. Within 14 days of the event, full payment is needed up front and is not refundable.';
+    else if (dd < 28) t += 'That is under our usual four weeks, so it depends on availability. We will tell you straight away if we can fit it in.';
+    else t += d.getMonth() === 11 || d.getMonth() <= 1 ? 'Good timing. Summer is our busiest season, so booking early helps.' : 'Good timing. Four weeks is our usual lead time.';
+    n.innerHTML = t; n.hidden = false;
+  }
+  function servesOf(c) {
+    if (!c || !c.servings) return null;
+    const co = /(\d+)\s*coffee/i.exec(c.servings), de = /(\d+)\s*dessert/i.exec(c.servings);
+    return { coffee: co ? +co[1] : null, dessert: de ? +de[1] : null };
+  }
+  function guestNote() {
+    const n = $('#guestNote'), c = S.design === 'catalogue' && bySlug[S.cake], g = parseInt(digits(S.guests), 10);
+    const sv = servesOf(c);
+    if (!c || !sv) { n.hidden = true; return; }
+    let t = `${esc(c.name)} serves about ${esc(c.servings)}.`;
+    const cap = S.serving === 'Coffee' ? sv.coffee : S.serving === 'Dessert' ? sv.dessert : null;
+    if (g && cap && g > cap) t += ` That is fewer than your ${g} guests as ${S.serving.toLowerCase()} serves. We can make it larger, or add a matching kitchen cake that is cut out of sight.`;
+    n.innerHTML = t; n.hidden = false;
+  }
+  function sundayNote() {
+    const n = $('#sundayNote'), d = parseISO(S.date);
+    if (S.method === 'sydney' && d && d.getDay() === 0) { n.textContent = 'Your event is on a Sunday, so we will deliver on the Saturday before. The cake does not need to go in the fridge.'; n.hidden = false; }
+    else n.hidden = true;
+  }
+
+  /* ---------- catalogue ---------- */
+  function cakeMeta(c) { return [c.code, c.price].filter(Boolean).join(', '); }
+  function filtered() {
+    const q = $('#q').value.trim().toLowerCase();
+    return cakes.filter(c => (cat === 'all' || c.cats.includes(cat)) && (!q || [c.name, c.code, c.desc, c.type, c.cats.map(k => ECD.cats[k]).join(' ')].join(' ').toLowerCase().includes(q)));
+  }
+  function gallery() {
+    const list = filtered(), g = $('#gallery');
+    if (!list.length) { g.innerHTML = `<p class="ord-empty">No designs match "${esc($('#q').value)}". Try another word, or choose "My own idea" and describe it.</p>`; $('#count').textContent = ''; $('#moreBtn').hidden = true; return; }
+    g.innerHTML = list.slice(0, shown).map(c => `<label class="ord-tile"><input type="radio" name="cakePick" value="${esc(c.slug)}" ${S.cake === c.slug ? 'checked' : ''} /><span class="ph"><img src="${esc(c.thumb)}" alt="${esc(c.alt || c.name)}" width="${c.size[0]}" height="${c.size[1]}" loading="lazy" decoding="async" /></span><span class="nm">${esc(c.name)}</span><span class="mt">${esc(cakeMeta(c))}</span></label>`).join('');
+    const left = list.length - Math.min(shown, list.length);
+    $('#count').textContent = `Showing ${Math.min(shown, list.length)} of ${list.length} designs`;
+    $('#moreBtn').hidden = left <= 0;
+  }
+  function chips() {
+    const keys = ['all', ...Object.keys(ECD.cats).filter(k => cakes.some(c => c.cats.includes(k)))];
+    $('#chips').innerHTML = keys.map(k => `<button type="button" class="ord-chip" data-cat="${k}" aria-pressed="${k === cat}">${k === 'all' ? 'All' : esc(ECD.cats[k])}</button>`).join('');
+  }
+  function chosen() {
+    const c = S.design === 'catalogue' && bySlug[S.cake];
+    $('#chosenWrap').hidden = !c; $('#pickWrap').hidden = !!c;
+    if (!c) { $('#chosenWrap').innerHTML = ''; return; }
+    $('#chosenWrap').innerHTML = `<div class="ord-chosen">
+      <div class="ph"><img src="${esc(c.thumb)}" alt="${esc(c.alt || c.name)}" width="${c.size[0]}" height="${c.size[1]}" /></div>
+      <div><span class="code">Design ${esc(c.code || '')}</span><h3>${esc(c.name)}</h3>
+      <dl>${c.price ? `<dt>Price</dt><dd>${esc(c.price)}, delivery extra</dd>` : ''}${c.servings ? `<dt>Serves</dt><dd>${esc(c.servings)}</dd>` : ''}</dl>
+      ${c.desc ? `<p class="desc">${esc(c.desc)}</p>` : ''}${(c.notes || []).map(n => `<p class="fine">${esc(n)}</p>`).join('')}
+      <div class="act"><button type="button" class="ord-txtbtn" id="changeCake">Choose a different design</button></div></div></div>`;
+  }
+
+  /* ---------- own idea image (kept in this browser only) ---------- */
+  function refBox() {
+    const b = $('#refBox');
+    if (S.ideaImg) {
+      b.innerHTML = `<div class="ord-prev"><img src="${S.ideaImg}" alt="Your reference picture" /><div><p>${esc(S.ideaImgName || 'Your picture')}</p><span class="small">Kept in this browser only.</span><button type="button" class="ord-txtbtn" id="rmImg">Remove picture</button></div></div>`;
+    } else if (!b.querySelector('.ord-drop')) {
+      b.innerHTML = `<label class="ord-drop" id="drop"><input type="file" id="refFile" accept="image/*" aria-labelledby="refLbl" aria-describedby="refHelp" /><span class="in">Choose a picture, or drop it here<span id="refHelp">A photo of a cake you love, your invitation, or colour swatches. JPG or PNG.</span></span></label>`;
+    }
+  }
+  function readImage(file) {
+    if (!file || !/^image\//.test(file.type)) { setErr('idea', 'That file is not a picture. Choose a JPG or PNG.'); return; }
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 900 / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas'); cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        let url; try { url = cv.toDataURL('image/jpeg', .82); } catch (e) { url = fr.result; }
+        S.ideaImg = url; S.ideaImgName = file.name; refBox(); summary(); save();
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  /* ---------- summary card ---------- */
+  const OCC_WORD = { Birthday: 'birthday', Wedding: 'wedding', Christening: 'christening', 'Baby Shower': 'baby shower', Anniversary: 'anniversary', Engagement: 'engagement', 'Kitchen Tea': 'kitchen tea', Corporate: 'corporate' };
+  function summary() {
+    const c = S.design === 'catalogue' && bySlug[S.cake];
+    const d = parseISO(S.date);
+    const ph = $('#sumPh'), th = $('#sumThumb');
+    const imgSrc = c ? c.img : S.design === 'own' && S.ideaImg ? S.ideaImg : '';
+    if (ph.dataset.src !== imgSrc) {
+      ph.dataset.src = imgSrc;
+      if (c) ph.innerHTML = `<img src="${esc(c.img)}" alt="${esc(c.alt || c.name)}" width="${c.size[0]}" height="${c.size[1]}" /><span class="cap">${esc(c.name)}${c.code ? `, ${esc(c.code)}` : ''}</span>`;
+      else if (imgSrc) ph.innerHTML = `<img src="${imgSrc}" alt="Your reference picture" /><span class="cap">Your reference picture</span>`;
+      else ph.innerHTML = `<div class="blank">${$('.hd .brand svg').outerHTML}Choose a design from the collection, or describe your own, and it will appear here.</div>`;
+      th.innerHTML = imgSrc ? `<img src="${esc(imgSrc)}" alt="" />` : '';
+    }
+    // a sentence that composes itself
+    const occ = S.occasion === 'Other' ? (S.occOther ? S.occOther.toLowerCase() : 'celebration') : OCC_WORD[S.occasion];
+    const name = c ? `<em>${esc(c.name)}</em>, ` : S.design === 'own' ? 'Your own design, ' : '';
+    const parts = [];
+    parts.push(occ ? `${name}${name ? 'a' : 'A'} ${esc(occ)} cake` : `${name}${name ? 'a' : 'A'} cake <span class="q">for an occasion</span>`);
+    const g = parseInt(digits(S.guests), 10);
+    if (g) parts.push(` for ${g} guests`);
+    parts.push(d ? ` on ${esc(fmtShort(d))}` : ' <span class="q">on a date to come</span>');
+    if (S.method === 'sydney' && S.suburb) parts.push(`, delivered to ${esc(S.suburb)}`);
+    else if (S.method === 'interstate' && S.airport) parts.push(`, flown to ${esc(S.airport)}`);
+    $('#sumLine').innerHTML = parts.join('') + '.';
+
+    const rows = [];
+    if (S.kind) rows.push(['Request', S.kind === 'order' ? 'Order request' : 'Enquiry']);
+    if (S.serving) rows.push(['Serving', S.serving]);
+    if (S.flavour) rows.push(['Flavour', (FLAVOURS.find(f => f[0] === S.flavour) || [, S.flavour])[1]]);
+    if (c && c.price) rows.push(['Listed price', c.price]);
+    if (S.candles && S.candles !== 'No Candles') rows.push(['Candles', `${S.candleCount || ''} ${(CANDLES.find(x => x[0] === S.candles) || [, ''])[1].toLowerCase()}`.trim()]);
+    if (S.message) rows.push(['Message', `"${S.message}"`]);
+    $('#sumList').innerHTML = rows.map(r => `<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('');
+    $('#sumList').hidden = !rows.length;
+    $('#sumShort').textContent = c ? c.name : S.occasion ? `${S.occasion === 'Other' ? 'Celebration' : S.occasion} cake${d ? ', ' + fmtShort(d) : ''}` : 'Nothing chosen yet';
+  }
+
+  /* ---------- validation ---------- */
+  function setErr(k, msg) {
+    const e = document.getElementById('err-' + k);
+    const box = $(`[data-f="${k}"]`);
+    if (e) e.textContent = msg || '';
+    if (box) box.classList.toggle('bad', !!msg);
+    const input = document.getElementById(k);
+    if (input && /INPUT|SELECT|TEXTAREA/.test(input.tagName)) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (box && box.tagName === 'FIELDSET') box.setAttribute('aria-describedby', 'err-' + k);
+    return !msg;
+  }
+  const intl = v => /^\+/.test(v.trim()) && !/^\+\s*61/.test(v.trim());
+  const isMobile = v => { const d = digits(v); return intl(v) ? d.length >= 8 && d.length <= 15 : /^04\d{8}$/.test(d) || /^614\d{8}$/.test(d); };
+  const isPhone = v => { const d = digits(v); return intl(v) ? d.length >= 8 && d.length <= 15 : /^0[23478]\d{8}$/.test(d) || /^61[23478]\d{8}$/.test(d) || /^1[38]00\d{6}$/.test(d) || /^13\d{4}$/.test(d); };
+  const PC = { NSW: [[1000, 2599], [2619, 2899], [2921, 2999]], ACT: [[200, 299], [2600, 2618], [2900, 2920]], VIC: [[3000, 3999], [8000, 8999]], QLD: [[4000, 4999], [9000, 9999]], SA: [[5000, 5999]], WA: [[6000, 6999]], TAS: [[7000, 7999]], NT: [[800, 999]] };
+  function inBreak(d) { const s = iso(d); return s >= BREAK.from && s <= BREAK.to; }
+
+  const RULES = {
+    kind: () => S.kind ? '' : 'Choose an enquiry or an order request.',
+    occasion: () => S.occasion ? '' : 'Choose the occasion.',
+    date: () => {
+      if (!S.date) return 'Choose the date of your event.';
+      const d = parseISO(S.date); if (!d) return 'Enter the date as day, month and year.';
+      if (d <= today) return 'Choose a date from tomorrow onwards.';
+      if (days(d) > 730) return 'Choose a date within the next two years.';
+      const drop = new Date(d); if (d.getDay() === 0) drop.setDate(d.getDate() - 1);
+      if (inBreak(drop)) return 'We are closed from 23 December to 17 January for our summer break. Choose a later date, or call 0432 492 922.';
+      return '';
+    },
+    guests: () => { const v = S.guests.trim(); if (!v) return S.kind === 'order' ? 'Tell us roughly how many guests.' : ''; const n = Number(digits(v)); return /^\d{1,4}$/.test(v) && n >= 1 && n <= 2000 ? '' : 'Enter the number of guests as a number, like 80.'; },
+    serving: () => S.kind === 'order' && !S.serving ? 'Choose coffee or dessert serves.' : '',
+    flavour: () => S.kind === 'order' && !S.flavour ? 'Choose a flavour.' : '',
+    design: () => !S.design ? 'Choose a design from the collection, or describe your own idea.' : S.design === 'catalogue' && !bySlug[S.cake] ? 'Choose a design from the collection below.' : '',
+    idea: () => S.design === 'own' && S.idea.trim().length < 10 ? 'Tell us a little about your idea, at least a sentence.' : '',
+    candleCount: () => { if (!S.candles || S.candles === 'No Candles') return ''; const v = S.candleCount.trim(); if (!v) return 'Tell us how many candles.'; const n = Number(v); return /^\d+$/.test(v) && n >= 1 && n <= 120 ? '' : 'Enter a number of candles from 1 to 120.'; },
+    method: () => S.method ? '' : 'Choose Sydney delivery or interstate by air.',
+    venue: () => S.method === 'sydney' && S.kind === 'order' && !S.venue.trim() ? 'Enter the venue name, or "Home".' : '',
+    street: () => S.method === 'sydney' && S.kind === 'order' && !S.street.trim() ? 'Enter the street address.' : '',
+    suburb: () => S.method === 'sydney' && !S.suburb.trim() ? 'Enter the suburb.' : '',
+    postcode: () => {
+      if (S.method !== 'sydney') return '';
+      const v = S.postcode.trim(); if (!v) return 'Enter the postcode.';
+      if (!/^\d{4}$/.test(v)) return 'A postcode has four digits, like 2200.';
+      const r = PC[S.state]; if (r && !r.some(([a, b]) => +v >= a && +v <= b)) return `${v} is not a ${S.state} postcode. Check the postcode or the state.`;
+      return '';
+    },
+    airport: () => S.method === 'interstate' && !S.airport.trim() ? 'Tell us which airport you will collect from.' : '',
+    name: () => S.name.trim().length < 2 ? 'Enter your name.' : '',
+    mobile: () => !S.mobile.trim() ? 'Enter your mobile number.' : isMobile(S.mobile) ? '' : 'Enter an Australian mobile like 0412 345 678. From overseas, start with your country code, like +44.',
+    phone: () => !S.phone.trim() || isPhone(S.phone) ? '' : 'Enter a landline like 02 9123 4567, or leave it blank.',
+    email: () => !S.email.trim() ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email.trim()) ? '' : 'Enter an email address like name@example.com.'
+  };
+  const STEP_FIELDS = { 1: ['kind'], 2: ['occasion', 'date', 'guests', 'serving', 'flavour', 'design', 'idea'], 3: ['candleCount'], 4: ['method', 'venue', 'street', 'suburb', 'postcode', 'airport'], 5: ['name', 'mobile', 'phone', 'email'], 6: [] };
+  function validate(step, focus) {
+    let first = null, n = 0;
+    STEP_FIELDS[step].forEach(k => { const m = RULES[k](); setErr(k, m); if (m) { n++; if (!first) first = k; } });
+    $('#errSum').textContent = n ? (n === 1 ? 'One thing needs a look before you continue.' : `${n} things need a look before you continue.`) : '';
+    if (first && focus) {
+      const el = document.getElementById(first) && !document.getElementById(first).closest('[hidden]') ? document.getElementById(first) : $(`[data-f="${first}"] input:not([type=hidden])`);
+      if (el) { el.focus({ preventScroll: true }); el.closest('[data-f]') ? el.closest('[data-f]').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }) : el.scrollIntoView({ block: 'center' }); }
+    }
+    return !n;
+  }
+  function revalidate(k) { if (tried.has(S.step) && RULES[k] && STEP_FIELDS[S.step].includes(k)) { setErr(k, RULES[k]()); if (!STEP_FIELDS[S.step].some(f => RULES[f]())) $('#errSum').textContent = ''; } }
+
+  /* ---------- steps ---------- */
+  function go(step, opts = {}) {
+    S.step = step;
+    $$('.ord-step').forEach(s => { const on = +s.dataset.step === step; s.hidden = !on; s.classList.toggle('enter', on && !opts.instant); });
+    $('#progText').innerHTML = `<b>Step ${step}</b> of 6`;
+    $('#progName').textContent = STEP_NAMES[step - 1];
+    $('#progBar').style.width = (step / 6 * 100) + '%';
+    $('#backBtn').hidden = step === 1;
+    $('#nextBtn').textContent = step === 6 ? (S.kind === 'order' ? 'Send order request' : 'Send enquiry') : editingFromReview ? 'Save and review' : 'Continue';
+    $('#errSum').textContent = '';
+    if (step === 6) review();
+    panes(); summary(); save();
+    if (!opts.instant) {
+      const top = $('#progWrap').getBoundingClientRect().top + scrollY - 120;
+      if (scrollY > top) scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+      const h = $(`.ord-step[data-step="${step}"] .ord-h`); if (h) h.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- review ---------- */
+  function review() {
+    const c = S.design === 'catalogue' && bySlug[S.cake], d = parseISO(S.date);
+    const fl = (FLAVOURS.find(f => f[0] === S.flavour) || [, S.flavour])[1];
+    const can = S.candles ? (S.candles === 'No Candles' ? 'No candles' : `${S.candleCount} ${(CANDLES.find(x => x[0] === S.candles) || [, ''])[1].toLowerCase()}`) : '';
+    const groups = [
+      [1, 'Request', [['Type', S.kind === 'order' ? 'Order request' : 'Enquiry']]],
+      [2, 'Your cake', [['Occasion', S.occasion === 'Other' ? `Other${S.occOther ? ': ' + S.occOther : ''}` : S.occasion], ['Date', d ? fmtDate(d) : ''], ['Guests', S.guests], ['Serving size', S.serving], ['Flavour', fl],
+        ['Design', c ? `${c.name} (${c.code}), ${c.price || ''}`.replace(/, $/, '') : S.design === 'own' ? 'My own idea' : ''], ['Idea', S.design === 'own' ? S.idea : ''], ['Picture', S.design === 'own' && S.ideaImg ? '__img' : '']]],
+      [3, 'Finishing touches', [['Message', S.message], ['Candles', can], ['Dietary needs', S.dietary], ['Other information', S.info]]],
+      [4, 'Delivery', S.method === 'interstate' ? [['Method', 'Interstate, by air'], ['Airport', S.airport], ['State', S.airState]]
+        : [['Method', S.method === 'sydney' ? 'Sydney delivery' : ''], ['Location', S.venue], ['Address', [S.street, S.suburb, [S.state, S.postcode].filter(Boolean).join(' ')].filter(Boolean).join(', ')], ['Time', [S.time, S.timeNote].filter(Boolean).join(', ')]]],
+      [5, 'Your details', [['Name', S.name], ['Mobile', S.mobile], ['Telephone', S.phone], ['Email', S.email], ['Country', S.country], ['Heard about us', (REFERRED.find(r => r[0] === S.referred && r[0]) || [, ''])[1]]]]
+    ];
+    $('#review').innerHTML = groups.map(([st, title, rows]) => {
+      const dl = rows.filter(r => r[1]).map(r => `<dt>${esc(r[0])}</dt><dd>${r[1] === '__img' ? `<img src="${S.ideaImg}" alt="Your reference picture" />` : esc(r[1]).replace(/\n/g, '<br>')}</dd>`).join('') || '<dt>Nothing added</dt><dd></dd>';
+      return `<section><h3>${title}</h3><dl>${dl}</dl><button type="button" class="ord-txtbtn" data-edit="${st}" aria-label="Edit ${title.toLowerCase()}">Edit</button></section>`;
+    }).join('');
+    $('#agreeText').textContent = S.kind === 'order'
+      ? 'Sending this asks us to hold your date while we prepare your Cake Design Agreement. Nothing is booked or charged until you sign it and pay the deposit.'
+      : 'Sending this is an enquiry only. Nothing is booked or charged.';
+  }
+
+  /* ---------- sent ---------- */
+  function sent() {
+    const ref = 'ECD-' + (Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 4)).toUpperCase();
+    const first = S.name.trim().split(/\s+/)[0];
+    const d = parseISO(S.date), c = S.design === 'catalogue' && bySlug[S.cake];
+    $('#hSent').textContent = `Thank you, ${first}.`;
+    $('#sentIntro').textContent = S.kind === 'order'
+      ? `Your order request for ${d ? fmtDate(d) : 'your event'} is with us. Keep your reference handy if you call.`
+      : `Your enquiry is with us. Keep your reference handy if you call.`;
+    $('#refNo').textContent = ref;
+    const inBreakNow = iso(new Date()) >= BREAK.from && iso(new Date()) <= BREAK.to;
+    const steps = [
+      ['Angelique reads it and replies by email.', inBreakNow ? 'We are on our summer break until 17 January, so we will reply when we are back.' : 'We are in the kitchen Monday to Friday 9am to 5pm, and Saturday 9am to 12pm. Check your junk folder if you don\'t see us.'],
+      S.kind === 'order'
+        ? ['You receive your Cake Design Agreement.', 'It sets out the design, photo or sketch, delivery and payment. Check it, sign it and return it within two days, and we hold your date while you do.']
+        : ['When you are ready, we prepare your Cake Design Agreement.', 'It sets out the design, delivery and payment, and every order is made exactly to it.'],
+      ['A 25% deposit secures your date.', 'The balance is due at least seven days before delivery. Within 14 days of the event, full payment is needed up front and is not refundable.'],
+      [S.method === 'interstate' ? 'We fly your cake the day before.' : 'We deliver, and set it up if it has tiers.', S.method === 'interstate' ? 'It goes on the first flight from Sydney Airport. Our driver gives the care instructions at drop-off.' : 'Our driver hands over the care and storage instructions. Make sure someone is there to receive it.']
+    ];
+    $('#nextList').innerHTML = steps.map(s => `<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('');
+    // calendar file for the event date
+    if (d) {
+      const ymd = x => iso(x).replace(/-/g, ''); const nx = new Date(d); nx.setDate(d.getDate() + 1);
+      const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      const what = (S.occasion === 'Other' ? (S.occOther || 'Celebration') : S.occasion) + (c ? `: ${c.name}` : '') + ' cake';
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Elite Cake Designs concept//Order//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+        `UID:${ref}@elitecakedesigns.concept`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(d)}`, `DTEND;VALUE=DATE:${ymd(nx)}`,
+        `SUMMARY:${what.replace(/[,;]/g, ' ')}`, `DESCRIPTION:Elite Cake Designs\\, reference ${ref}. Questions: 0432 492 922.`, 'END:VEVENT', 'END:VCALENDAR'];
+      const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
+      const a = $('#icsBtn'); a.href = URL.createObjectURL(blob); a.download = `elite-cake-${iso(d)}.ics`; a.hidden = false;
+    } else $('#icsBtn').hidden = true;
+    store.clear();
+    $('#ordForm').hidden = true; $('#progWrap').hidden = true; $('#restore').hidden = true; $('#breakNote').hidden = true;
+    const s = $('#sent'); s.hidden = false; s.classList.add('ord-step', 'enter');
+    scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    $('#hSent').focus({ preventScroll: true });
+  }
+
+  /* ---------- events ---------- */
+  const form = $('#ordForm');
+  form.addEventListener('input', e => {
+    const t = e.target; if (!t.name || t.name === 'cakePick' || t.type === 'file') return;
+    if (t.name === 'postcode') t.value = t.value.replace(/\D/g, '').slice(0, 4);
+    if (t.name === 'guests' || t.name === 'candleCount') t.value = t.value.replace(/[^\d]/g, '').slice(0, 4);
+    S[t.name] = t.value;
+    if (t.type === 'radio' || t.tagName === 'SELECT') panes();
+    else if (['date', 'guests'].includes(t.name)) { dateNote(); guestNote(); }
+    revalidate(t.name); if (t.name === 'state') revalidate('postcode');
+    summary(); save();
+  });
+  form.addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'cakePick') { S.cake = t.value; setErr('design', ''); panes(); summary(); save(); const cw = $('#chosenWrap'); cw.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); $('#changeCake') && $('#changeCake').focus({ preventScroll: true }); return; }
+    if (t.type === 'file') { readImage(t.files[0]); return; }
+    if (t.name && S.hasOwnProperty(t.name)) { S[t.name] = t.value; panes(); revalidate(t.name); summary(); save(); }
+    if (t.name === 'kind') { $$('.req-opt').forEach(x => x.textContent = S.kind === 'order' ? '' : '(optional)'); }
+  });
+  form.addEventListener('focusout', e => { const t = e.target; if (t.name && RULES[t.name] && t.value && !['radio'].includes(t.type)) setErr(t.name, RULES[t.name]()); });
+  form.addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    if (t.dataset.cat) { cat = t.dataset.cat; shown = PAGE; $$('.ord-chip').forEach(c => c.setAttribute('aria-pressed', String(c === t))); gallery(); }
+    else if (t.id === 'moreBtn') { const before = shown; shown += PAGE * 2; gallery(); const nx = $$('#gallery input')[before]; if (nx) nx.focus(); }
+    else if (t.id === 'changeCake') { S.cake = ''; panes(); summary(); save(); gallery(); const f = $('#q'); f.focus({ preventScroll: true }); $('#pickWrap').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }); }
+    else if (t.id === 'rmImg') { S.ideaImg = ''; S.ideaImgName = ''; $('#refBox').innerHTML = ''; refBox(); summary(); save(); $('#refFile').focus(); }
+    else if (t.dataset.stepN) { const i = $('#candleCount'); const n = Math.max(1, Math.min(120, (parseInt(i.value, 10) || 0) + +t.dataset.stepN)); i.value = n; S.candleCount = String(n); revalidate('candleCount'); summary(); save(); }
+    else if (t.dataset.edit) { editingFromReview = true; go(+t.dataset.edit); }
+    else if (t.id === 'backBtn') { if (editingFromReview) { editingFromReview = false; go(6); } else go(Math.max(1, S.step - 1)); }
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    tried.add(S.step);
+    if (!validate(S.step, true)) return;
+    if (S.step === 6) {
+      // re-check everything once more
+      for (let s = 1; s <= 5; s++) if (!validate(s, false)) { editingFromReview = true; tried.add(s); go(s); validate(s, true); return; }
+      sent(); return;
+    }
+    if (editingFromReview) { editingFromReview = false; go(6); return; }
+    go(S.step + 1);
+  });
+  $('#q').addEventListener('input', () => { shown = PAGE; gallery(); });
+  $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+  form.addEventListener('dragover', e => { const d = e.target.closest('.ord-drop'); if (d) { e.preventDefault(); d.classList.add('over'); } });
+  form.addEventListener('dragleave', e => { const d = e.target.closest('.ord-drop'); if (d) d.classList.remove('over'); });
+  form.addEventListener('drop', e => { const d = e.target.closest('.ord-drop'); if (d) { e.preventDefault(); d.classList.remove('over'); readImage(e.dataTransfer.files[0]); } });
+  $('#sumToggle').addEventListener('click', () => { const s = $('#sum'), o = !s.classList.contains('open'); s.classList.toggle('open', o); $('#sumToggle').setAttribute('aria-expanded', String(o)); });
+  $('#startOver').addEventListener('click', () => { store.clear(); const keepCake = S.cake && S.design === 'catalogue' ? S.cake : ''; S = blank(); if (keepCake && new URLSearchParams(location.search).get('cake') === keepCake) { S.design = 'catalogue'; S.cake = keepCake; } $('#restore').hidden = true; $('#refBox').innerHTML = ''; fill(); go(1); $$('.err').forEach(e => e.textContent = ''); $$('.bad').forEach(b => b.classList.remove('bad')); tried.clear(); });
+
+  /* ---------- start ---------- */
+  ECD.cakes().then(all => {
+    cakes = all.filter(c => c.hasImg);
+    cakes.forEach(c => { bySlug[c.slug] = c; });
+    const draft = store.get();
+    if (draft && typeof draft === 'object' && Object.keys(blank()).some(k => k !== 'step' && k !== 'state' && k !== 'airState' && k !== 'country' && draft[k])) {
+      S = Object.assign(blank(), draft); $('#restore').hidden = false;
+    }
+    const want = new URLSearchParams(location.search).get('cake');
+    if (want && bySlug[want]) {
+      S.design = 'catalogue'; S.cake = want;
+      const c = bySlug[want], k = c.cats[0];
+      if (!S.occasion && k) S.occasion = { wedding: 'Wedding', birthday: 'Birthday', christening: 'Christening', baby: 'Baby Shower', corporate: 'Corporate' }[k] || '';
+    }
+    if (S.cake && !bySlug[S.cake]) S.cake = '';
+    chips(); fill(); gallery();
+    go(Math.min(Math.max(1, S.step || 1), 6), { instant: true });
+  }).catch(() => {
+    $('#gallery').innerHTML = '<p class="ord-empty">The collection could not load. Choose "My own idea" and give us the design name or code instead.</p>';
+    fill(); go(1, { instant: true });
+  });
+})();
+</script>
+</body>
+</html>

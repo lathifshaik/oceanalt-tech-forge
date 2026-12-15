@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8" />
+<title>Cakes | Elite Cake Designs, Bankstown</title>
+<meta name="description" content="Wedding, birthday, christening, novelty and celebration cakes from Elite Cake Designs in Bankstown, Sydney. Every design is handmade to order." />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..500,0..100,0..1;1,9..144,300..400,0..100,0..1&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="base.css" />
+<style>
+/* ---------- collection page ---------- */
+.col-top { padding-top: clamp(124px, 11vw, 158px); padding-bottom: clamp(32px, 3.6vw, 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: clamp(32px, 5vw, 80px); align-items: end; }
+.col-top .col-crumb { grid-column: 1 / -1; }
+.col-crumb { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--ink-2); margin: 0 0 clamp(26px, 3vw, 40px); }
+.col-crumb a { text-decoration: none; }
+.col-crumb a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.col-crumb .sep { width: 18px; height: 1px; background: var(--gold); }
+.col-title { display: flex; align-items: flex-start; gap: .18em; }
+.col-title .display { font-size: clamp(54px, 9vw, 148px); }
+.col-n { font: 500 clamp(13px, 1.2vw, 17px)/1 var(--sans); letter-spacing: .04em; color: var(--ink-2); margin-top: .9em; font-variant-numeric: tabular-nums; }
+.col-sub { padding-bottom: .6em; }
+.col-sub .lede { font-size: clamp(17px, 1.35vw, 19px); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.col-sub .lede { max-width: 34rem; }
+.col-count { font-size: 14px; color: var(--ink-2); margin: 0; white-space: nowrap; }
+.col-count strong { font-weight: 500; color: var(--ink); }
+
+/* filter + sort bar */
+.col-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 32px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.col-filter { position: relative; min-width: 0; flex: 1; }
+.col-filter ul { display: flex; gap: clamp(22px, 2.6vw, 40px); list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.col-filter ul::-webkit-scrollbar { display: none; }
+.col-filter li { flex: none; scroll-snap-align: start; }
+.col-filter a { position: relative; display: inline-flex; align-items: flex-start; gap: 5px; min-height: 60px; padding-top: 21px; text-decoration: none; font-size: 15px; letter-spacing: .01em; color: var(--ink-2); transition: color .4s var(--ease); white-space: nowrap; }
+.col-filter a sup { font-size: 10.5px; line-height: 1; letter-spacing: .02em; opacity: .75; font-variant-numeric: tabular-nums; top: 0; position: relative; }
+.col-filter a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
+.col-filter a:hover { color: var(--ink); }
+.col-filter a[aria-current="true"] { color: var(--ink); }
+.col-filter a[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+.col-sort { flex: none; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-2); }
+.col-sort select { appearance: none; -webkit-appearance: none; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232a1a24' stroke-width='1'/%3E%3C/svg%3E") right 2px center / 10px 6px no-repeat; font: 500 15px/1 var(--sans); color: var(--ink); padding: 0 20px 0 0; min-height: 44px; cursor: pointer; }
+.col-sort select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* gallery */
+.col-body { padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(96px, 11vw, 160px); }
+.col-grid { position: relative; transition: opacity .35s var(--ease); }
+.col-grid.out { opacity: 0; }
+.col-card { position: absolute; top: 0; left: 0; display: block; text-decoration: none; color: inherit; }
+.col-in { transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
+.col-card.enter .col-in { opacity: 0; transform: translateY(28px); }
+.col-ph { position: relative; overflow: hidden; background: var(--cream); border-radius: var(--r); }
+.col-ph img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.001); transition: transform 1.6s var(--ease), opacity .8s var(--ease); opacity: 0; }
+.col-ph img.ok { opacity: 1; }
+.col-card:hover .col-ph img { transform: scale(1.045); }
+.col-meta { padding-top: 16px; }
+.col-code { display: block; font-size: 12.5px; letter-spacing: .08em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.col-name { font: 300 clamp(19px, 1.6vw, 23px)/1.18 var(--serif); font-variation-settings: "opsz" 48; letter-spacing: -.01em; margin: 6px 0 8px; }
+.col-name span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 2px; transition: background-size .7s var(--ease); }
+.col-card:hover .col-name span, .col-card:focus-visible .col-name span { background-size: 100% 1px; }
+.col-price { font-size: 15px; font-weight: 500; margin: 0; font-variant-numeric: tabular-nums; }
+.col-price.na { font-weight: 400; color: var(--ink-2); }
+.col-serv { font-size: 13.5px; color: var(--ink-2); margin: 2px 0 0; line-height: 1.45; }
+.col-card:focus-visible { outline-offset: 6px; }
+
+/* note card inside the grid */
+.col-note-in { background: var(--ink); color: var(--porcelain); border-radius: var(--r); padding: clamp(22px, 2.2vw, 34px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.col-note p.q { font: 300 clamp(22px, 2vw, 30px)/1.15 var(--serif); font-variation-settings: "opsz" 96; letter-spacing: -.015em; margin: 0; }
+.col-note p.s { font-size: 14px; opacity: .75; margin: 12px 0 0; line-height: 1.55; }
+.col-note .link { color: var(--porcelain); font-size: 15px; align-self: flex-start; display: inline-flex; min-height: 44px; align-items: center; background-position: 0 calc(100% - 10px); }
+
+/* more */
+.col-more { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: clamp(56px, 6vw, 96px); }
+.col-more[hidden] { display: none; }
+.col-progress { width: 160px; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+.col-progress i { position: absolute; inset: 0; background: var(--ink); transform-origin: left; transition: transform .9s var(--ease); }
+.col-more p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+/* loading */
+.col-skel { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: var(--gap, 40px); }
+.col-skel div { aspect-ratio: 2 / 3; background: var(--cream); border-radius: var(--r); animation: col-breathe 2.4s var(--ease) infinite alternate; }
+.col-skel div:nth-child(2n) { margin-top: 64px; animation-delay: .4s; }
+.col-skel div:nth-child(3n) { animation-delay: .8s; }
+@keyframes col-breathe { from { opacity: .55; } to { opacity: 1; } }
+
+/* empty */
+.col-empty { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding: clamp(8px, 2vw, 24px) 0; }
+.col-empty .d3 { max-width: 14ch; }
+.col-empty p { color: var(--ink-2); max-width: 30rem; margin: 22px 0 0; }
+.col-empty .acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.col-empty .alts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.col-empty .alts a { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 72px; border-bottom: 1px solid var(--line); text-decoration: none; font: 300 clamp(24px, 2.4vw, 34px)/1 var(--serif); letter-spacing: -.02em; transition: padding .6s var(--ease); }
+.col-empty .alts a:hover { padding-left: 12px; }
+.col-empty .alts small { font: 400 13px/1 var(--sans); color: var(--ink-2); letter-spacing: .02em; }
+
+@media (max-width: 760px) {
+  .col-top { grid-template-columns: 1fr; }
+  .col-sub { padding: 18px 0 0; }
+  .col-bar { flex-direction: column; align-items: stretch; gap: 0; border-bottom: 0; }
+  .col-filter { margin-inline: calc(-1 * var(--pad)); }
+  .col-filter ul { padding-inline: var(--pad); gap: 26px; }
+  .col-filter::after { content: ""; position: absolute; right: 0; top: 0; bottom: 1px; width: 40px; background: linear-gradient(90deg, rgba(246,241,236,0), var(--porcelain)); pointer-events: none; }
+  .col-filter a { min-height: 54px; padding-top: 18px; }
+  .col-sort { justify-content: space-between; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .col-meta { padding-top: 12px; }
+  .col-name { font-size: 18px; margin: 4px 0 6px; }
+  .col-price { font-size: 14px; }
+  .col-serv { font-size: 12.5px; }
+  .col-code { font-size: 11.5px; }
+  .col-empty { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .col-card.enter .col-in { opacity: 1; transform: none; }
+  .col-skel div { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="concept">Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. <a href="https://www.elitecakedesigns.com.au/">See the current site</a></div>
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Elite Cake Designs, home"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="cakes.html?c=wedding">Wedding</a></li>
+      <li><a href="cakes.html?c=birthday">Birthday</a></li>
+      <li><a href="cakes.html">All cakes</a></li>
+      <li><a href="about.html">Our story</a></li>
+      <li><a href="info.html">Ordering</a></li>
+    </ul></nav>
+    <a class="btn cta" href="order.html">Begin your cake</a>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="sheet"><ul>
+  <li><a href="index.html">Home</a></li><li><a href="cakes.html?c=wedding">Wedding cakes</a></li><li><a href="cakes.html?c=birthday">Birthday cakes</a></li>
+  <li><a href="cakes.html">All cakes</a></li><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="order.html">Begin your cake</a></li>
+</ul><p class="small" style="color:inherit;opacity:.7">Bankstown, Sydney · 0432 492 922</p></div>
+
+<main id="main">
+  <section class="col-top wrap" aria-labelledby="col-h">
+    <p class="col-crumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true"></span><a href="cakes.html" id="col-crumb-all">Cakes</a></p>
+    <div class="col-title">
+      <h1 class="display" id="col-h"><span class="mask"><span id="col-h-t">Cakes</span></span></h1>
+      <span class="col-n" id="col-n" aria-hidden="true"></span>
+    </div>
+    <div class="col-sub">
+      <p class="lede rv" data-d="200" id="col-desc">&nbsp;</p>
+      <p class="vh" id="col-count" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="col-bar">
+      <nav class="col-filter" aria-label="Cake categories"><ul id="col-cats"></ul></nav>
+      <label class="col-sort" for="col-sort"><span>Sort by</span>
+        <select id="col-sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+          <option value="servings">Most servings</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <section class="col-body wrap" aria-label="Cake designs">
+    <div class="col-skel" id="col-skel" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    <div class="col-grid" id="col-grid"></div>
+    <div class="col-more" id="col-more" hidden>
+      <div class="col-progress" aria-hidden="true"><i id="col-bar"></i></div>
+      <p id="col-shown"></p>
+      <button class="btn ghost" type="button" id="col-more-btn">Show more cakes</button>
+    </div>
+  </section>
+</main>
+
+<footer class="ft on-dark">
+  <div class="wrap">
+    <p class="big">Every cake begins<br><span class="italic">with a conversation.</span></p>
+    <a class="btn" href="order.html">Begin your cake</a>
+    <div class="cols">
+      <div><a class="brand" href="index.html" style="color:var(--porcelain)"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 56 76"><path d="M14.24 50.70Q13.34 47.54 11.66 47.26M14.24 50.70Q16.25 47.74 18.07 48.03M14.59 48.62Q13.49 44.53 11.33 44.13M14.59 48.62Q17.24 44.85 19.59 45.26M14.97 46.57Q13.73 41.60 11.13 41.07M14.97 46.57Q18.25 42.06 21.09 42.60M15.38 44.54Q14.04 38.74 11.03 38.09M15.38 44.54Q19.28 39.37 22.56 40.05M15.83 42.53Q14.41 35.97 11.03 35.18M15.83 42.53Q20.31 36.78 24.00 37.60M16.30 40.55Q14.86 33.28 11.14 32.35M16.30 40.55Q21.36 34.28 25.41 35.26M16.80 38.60Q15.37 30.68 11.35 29.60M16.80 38.60Q22.40 31.89 26.78 33.02M17.32 36.67Q15.93 28.18 11.65 26.94M17.32 36.67Q23.44 29.59 28.11 30.88M17.88 34.78Q16.56 25.76 12.05 24.38M17.88 34.78Q24.47 27.39 29.38 28.84M18.45 32.91Q17.24 23.45 12.54 21.93M18.45 32.91Q25.49 25.30 30.61 26.91M19.06 31.07Q17.97 21.25 13.13 19.58M19.06 31.07Q26.49 23.31 31.77 25.07M19.69 29.27Q18.74 19.15 13.80 17.34M19.69 29.27Q27.47 21.42 32.86 23.32M20.34 27.50Q19.56 17.16 14.55 15.23M20.34 27.50Q28.42 19.64 33.88 21.67M21.01 25.76Q20.41 15.28 15.38 13.24M21.01 25.76Q29.34 17.96 34.83 20.12M21.71 24.06Q21.30 13.52 16.28 11.38M21.71 24.06Q30.22 16.37 35.70 18.65M22.43 22.40Q22.22 11.88 17.26 9.65M22.43 22.40Q31.06 14.89 36.48 17.27M23.17 20.78Q23.17 10.36 18.29 8.05M23.17 20.78Q31.86 13.51 37.18 15.96M23.93 19.19Q24.13 8.96 19.39 6.59M23.93 19.19Q32.61 12.22 37.79 14.74M24.71 17.65Q25.11 7.67 20.53 5.28M24.71 17.65Q33.31 11.03 38.31 13.58M25.51 16.15Q26.10 6.51 21.72 4.10M25.51 16.15Q33.95 9.92 38.73 12.49M26.32 14.69Q27.09 5.47 22.95 3.07M26.32 14.69Q34.54 8.90 39.07 11.47M27.15 13.27Q28.08 4.55 24.21 2.18M27.15 13.27Q35.07 7.96 39.31 10.49M28.00 11.90Q29.06 3.74 25.48 1.44M28.00 11.90Q35.54 7.10 39.46 9.56M28.87 10.58Q30.03 3.05 26.77 0.84M28.87 10.58Q35.95 6.30 39.52 8.67M29.75 9.30Q30.98 2.48 28.06 0.39M29.75 9.30Q36.30 5.57 39.49 7.81M30.64 8.07Q31.90 2.01 29.35 0.08M30.64 8.07Q36.58 4.90 39.38 6.97M31.55 6.89Q32.79 1.65 30.62 -0.09M31.55 6.89Q36.79 4.28 39.17 6.15M32.47 5.77Q33.64 1.40 31.86 -0.12M32.47 5.77Q36.93 3.70 38.88 5.33M33.40 4.69Q34.44 1.26 33.06 0.01M33.40 4.69Q36.99 3.16 38.50 4.50M34.34 3.67Q35.17 1.22 34.21 0.29M34.34 3.67Q36.96 2.65 38.02 3.65" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><path d="M13,61C15,36 24,14 35,3" fill="none" stroke="#b08a55" stroke-width="1.5" stroke-linecap="round"/></svg><span><span class="bn">Elite</span><span class="bs">Cake Designs</span></span></a><p class="small" style="color:inherit;opacity:.7;margin-top:22px;max-width:18rem">Handmade celebration cakes from our Bankstown kitchen, delivered across Sydney.</p></div>
+      <div><h4>Cakes</h4><ul><li><a href="cakes.html?c=wedding">Wedding</a></li><li><a href="cakes.html?c=birthday">Birthday</a></li><li><a href="cakes.html?c=christening">Christening</a></li><li><a href="cakes.html?c=baby">Baby shower</a></li><li><a href="cakes.html?c=novelty">Novelty</a></li><li><a href="cakes.html?c=corporate">Corporate</a></li><li><a href="cakes.html?c=seminaked">Semi-naked</a></li><li><a href="cakes.html?c=cupcakes">Cupcakes</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about.html">Our story</a></li><li><a href="info.html">Ordering and delivery</a></li><li><a href="info.html#faq">Questions</a></li><li><a href="order.html">Make an enquiry</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>Bankstown, Sydney NSW</li><li><a href="tel:+61432492922">0432 492 922</a></li><li>Mon to Fri 9am to 5pm</li><li>Sat 9am to 12pm</li><li><a href="https://www.instagram.com/elitecakedesigns_sydney">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© Elite Cake Designs, Bankstown NSW</span><span>Concept redesign by Oceanalt. Not commissioned by Elite Cake Designs. Cake photos and descriptions are from their current website.</span></div>
+  </div>
+</footer>
+<script src="site.js"></script>
+<script>
+(() => {
+  const PAGE = 24;
+  const ORDER = ['wedding', 'birthday', 'christening', 'baby', 'novelty', 'corporate', 'seminaked', 'cupcakes'];
+  const COPY = {
+    '': ['All cakes', 'Every design from our Bankstown kitchen, from three-tier wedding cakes to a first birthday. Each one is handmade to order.'],
+    wedding: ['Wedding cakes', 'Classic, modern and rustic semi-naked designs, handmade to order with the finest ingredients we can find. Delivered Sydney-wide and to major Australian cities.'],
+    birthday: ['Birthday cakes', 'For kids and adults, from a first birthday to a 40th, each designed around your theme. Delivered across Sydney, plus Melbourne, Brisbane and major airports.'],
+    christening: ['Christening cakes', 'For christenings, baptisms and holy communions, from simple to finely detailed. Most of our designs for girls can be made for boys, and the other way round.'],
+    baby: ['Baby shower cakes', 'Designed with you for the baby shower. If the right design isn’t here, tell us what you have in mind and we’ll make it.'],
+    novelty: ['Novelty cakes', 'Your hobby, your work, your favourite things, made in cake. Novelty designs take extra planning time, so book early.'],
+    corporate: ['Corporate cakes', 'For company anniversaries, Christmas parties and farewells, made to your brief however detailed it is.'],
+    seminaked: ['Semi-naked cakes', 'Rustic naked and semi-naked cakes for weddings, christenings and birthdays, finished with fresh flowers or one of our toppers.'],
+    cupcakes: ['Cupcakes', 'Cupcakes for weddings, christenings, birthdays, baby showers, Christmas and kitchen teas, designed to match the day.']
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const grid = $('col-grid'), skel = $('col-skel'), more = $('col-more'), sortSel = $('col-sort');
+
+  const params = new URLSearchParams(location.search);
+  let cat = ORDER.includes(params.get('c')) ? params.get('c') : '';
+  let sort = ['featured', 'price-asc', 'price-desc', 'servings'].includes(params.get('sort')) ? params.get('sort') : 'featured';
+  sortSel.value = sort;
+  let all = [], list = [], shown = 0, cards = [];
+
+  const num = s => { if (!s) return null; const n = parseFloat(String(s).replace(/[^0-9.]/g, '')); return isNaN(n) ? null : n; };
+  const serves = s => { if (!s) return null; const m = String(s).match(/\d+/g); return m ? Math.max(...m.map(Number)) : null; };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const tidyPrice = p => p ? String(p).replace(/\$\s+/, '$') : '';
+  const label = c => (ECD.cats[c] || c);
+
+  function setHeader() {
+    const [title, desc] = COPY[cat];
+    $('col-h-t').textContent = title;
+    $('col-desc').textContent = desc;
+    document.title = title + ' | Elite Cake Designs, Bankstown';
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', desc);
+    const crumb = $('col-crumb-all');
+    crumb.toggleAttribute('aria-current', !cat);
+    // main nav current state
+    document.querySelectorAll('.hd nav a').forEach(a => {
+      const u = new URL(a.href, location.href);
+      const match = u.pathname.endsWith('cakes.html') && (u.searchParams.get('c') || '') === cat;
+      if (match) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+
+  function setCount() {
+    const n = list.length;
+    $('col-n').textContent = n ? String(n) : '';
+    $('col-count').innerHTML = n ? '<strong>' + n + '</strong> ' + (n === 1 ? 'design' : 'designs') + (cat ? ' in ' + esc(label(cat).toLowerCase()) : '') : 'No designs to show yet';
+  }
+
+  function buildCats() {
+    const counts = {};
+    all.forEach(c => c.cats.forEach(k => { counts[k] = (counts[k] || 0) + 1; }));
+    const items = [['', 'All', all.length]].concat(ORDER.filter(k => counts[k] || k === cat).map(k => [k, label(k), counts[k] || 0]));
+    $('col-cats').innerHTML = items.map(([k, l, n]) =>
+      '<li><a href="cakes.html' + (k ? '?c=' + k : '') + '" data-c="' + k + '"' + (k === cat ? ' aria-current="true"' : '') + '>' + esc(l) + '<sup>' + n + '</sup></a></li>').join('');
+    const cur = $('col-cats').querySelector('[aria-current]');
+    if (cur) { const ul = $('col-cats'); const r = cur.getBoundingClientRect(), u = ul.getBoundingClientRect(); if (r.right > u.right - 30 || r.left < u.left) ul.scrollLeft += r.left - u.left - 20; };
+  }
+
+  function computeList() {
+    list = all.filter(c => !cat || c.cats.includes(cat));
+    const key = sort === 'servings' ? c => serves(c.servings) : c => num(c.price);
+    if (sort !== 'featured') {
+      list = list.map((c, i) => ({ c, i, v: key(c) }));
+      list.sort((a, b) => {
+        if (a.v == null && b.v == null) return a.i - b.i;
+        if (a.v == null) return 1; if (b.v == null) return -1;
+        const d = sort === 'price-asc' ? a.v - b.v : b.v - a.v;
+        return d || a.i - b.i;
+      });
+      list = list.map(x => x.c);
+    }
+  }
+
+  function cardHTML(c, i) {
+    const w = c.size && c.size[0] || 2, h = c.size && c.size[1] || 3;
+    const href = 'cake.html?c=' + encodeURIComponent(c.slug) + (cat ? '&in=' + cat : '');
+    const price = tidyPrice(c.price);
+    return '<a class="col-card enter" href="' + href + '" data-r="' + (h / w) + '">' +
+      '<div class="col-in"><div class="col-ph" style="aspect-ratio:' + w + '/' + h + '">' +
+      '<img src="' + esc(c.thumb) + '" alt="' + esc(c.alt || c.name) + '" width="' + w + '" height="' + h + '" loading="' + (i < 8 ? 'eager' : 'lazy') + '" decoding="async"></div>' +
+      '<div class="col-meta">' + (c.code ? '<span class="col-code">' + esc(c.code) + '</span>' : '') +
+      '<h2 class="col-name"><span>' + esc(c.name) + '</span></h2>' +
+      (price ? '<p class="col-price">' + esc(price) + '</p>' : '<p class="col-price na">Price on request</p>') +
+      (c.servings ? '<p class="col-serv">Serves ' + esc(c.servings) + '</p>' : '') +
+      '</div></div></a>';
+  }
+
+  const noteHTML = () => '<div class="col-note col-card enter" data-note="1"><div class="col-in col-note-in">' +
+    '<div><p class="q">Can’t see quite the right one?</p><p class="s">Most of what we make starts with a photo, a colour or an idea. Tell us yours and we’ll design the cake with you.</p></div>' +
+    '<a class="link" href="order.html' + (cat ? '?category=' + cat : '') + '">Start an enquiry</a></div></div>';
+
+  // ---------- masonry ----------
+  function cols() { const w = grid.clientWidth; return w >= 1100 ? 4 : w >= 700 ? 3 : 2; }
+  function gap() { const w = grid.clientWidth; return w >= 1100 ? 40 : w >= 700 ? 28 : 14; }
+  function offsets(n) { return n === 4 ? [0, 96, 32, 144] : n === 3 ? [0, 80, 28] : [0, 44]; }
+
+  function layout() {
+    const n = cols(), g = gap(), W = grid.clientWidth;
+    const cw = (W - g * (n - 1)) / n;
+    const els = [...grid.children];
+    els.forEach(el => { el.style.width = cw + 'px'; });
+    const hs = els.map(el => el.offsetHeight);
+    const colH = offsets(n).slice();
+    const rowGap = g * 1.6 + (n === 2 ? 10 : 24);
+    els.forEach((el, i) => {
+      let k = 0;
+      for (let j = 1; j < n; j++) if (colH[j] < colH[k] - 1) k = j;
+      el.style.transform = 'translate(' + (k * (cw + g)) + 'px,' + colH[k] + 'px)';
+      colH[k] += hs[i] + rowGap;
+    });
+    grid.style.height = Math.max(0, Math.max(...colH) - rowGap) + 'px';
+  }
+  function sizeNote() {
+    const note = grid.querySelector('[data-note] .col-in');
+    if (!note) return;
+    const n = cols(), g = gap(), cw = (grid.clientWidth - g * (n - 1)) / n;
+    note.style.minHeight = Math.round(cw * (n === 2 ? 1.35 : 1.15)) + 'px';
+  }
+
+  function reveal(els) {
+    if (reduce) { els.forEach(el => el.classList.remove('enter')); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      els.forEach((el, i) => { el.querySelector('.col-in').style.transitionDelay = Math.min(i, 12) * 55 + 'ms'; el.classList.remove('enter'); });
+    }));
+  }
+
+  function hookImgs(scope) {
+    scope.querySelectorAll('img:not(.ok)').forEach(img => {
+      const done = () => img.classList.add('ok');
+      if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+    });
+  }
+
+  function append(count) {
+    const slice = list.slice(shown, shown + count);
+    const tmp = document.createElement('div');
+    let html = '';
+    slice.forEach((c, i) => {
+      const idx = shown + i;
+      if (idx === 7 && list.length > 10) html += noteHTML();
+      html += cardHTML(c, idx);
+    });
+    tmp.innerHTML = html;
+    const fresh = [...tmp.children];
+    fresh.forEach(el => grid.appendChild(el));
+    shown += slice.length;
+    sizeNote();
+    layout();
+    hookImgs(grid);
+    reveal(fresh);
+    updateMore();
+  }
+
+  function updateMore() {
+    const left = list.length - shown;
+    more.hidden = list.length <= PAGE;
+    $('col-shown').textContent = 'Showing ' + shown + ' of ' + list.length;
+    $('col-bar').style.transform = 'scaleX(' + (list.length ? shown / list.length : 0) + ')';
+    const btn = $('col-more-btn');
+    btn.hidden = left <= 0;
+    btn.textContent = left > PAGE ? 'Show ' + PAGE + ' more' : 'Show the last ' + left;
+  }
+
+  function emptyHTML() {
+    const name = label(cat).toLowerCase();
+    const alts = ['wedding', 'birthday', 'novelty'].filter(k => k !== cat && all.some(c => c.cats.includes(k)));
+    return '<div class="col-empty">' +
+      '<div><h2 class="display d3">Our ' + esc(name) + ' designs aren’t on this page yet.</h2>' +
+      '<p>Every cake we make is designed to order, so you don’t need to find it here first. Tell us the date, the number of guests and what you have in mind, and we’ll take it from there.</p>' +
+      '<div class="acts"><a class="btn" href="order.html?category=' + cat + '">Begin your cake</a><a class="btn ghost" href="tel:+61432492922">Call 0432 492 922</a></div></div>' +
+      (alts.length ? '<ul class="alts">' + alts.map(k => '<li><a href="cakes.html?c=' + k + '" data-c="' + k + '">' + esc(label(k)) + ' cakes <small>' + all.filter(c => c.cats.includes(k)).length + ' designs</small></a></li>').join('') + '<li><a href="cakes.html" data-c="">All cakes <small>' + all.length + ' designs</small></a></li></ul>' : '') +
+      '</div>';
+  }
+
+  let busy = 0;
+  function render(animate) {
+    const token = ++busy;
+    const go = () => {
+      if (token !== busy) return;
+      grid.innerHTML = ''; shown = 0; grid.style.height = '';
+      computeList(); setHeader(); setCount(); buildCats();
+      if (!list.length) { grid.innerHTML = emptyHTML(); more.hidden = true; grid.classList.remove('out'); bindEmpty(); return; }
+      append(PAGE);
+      grid.classList.remove('out');
+    };
+    if (animate && !reduce && grid.children.length) { grid.classList.add('out'); setTimeout(go, 340); } else go();
+  }
+  function bindEmpty() { grid.querySelectorAll('a[data-c]').forEach(a => a.addEventListener('click', onCat)); }
+
+  function syncURL() {
+    const p = new URLSearchParams();
+    if (cat) p.set('c', cat);
+    if (sort !== 'featured') p.set('sort', sort);
+    const q = p.toString();
+    history.replaceState(null, '', location.pathname + (q ? '?' + q : ''));
+  }
+
+  function onCat(e) {
+    const a = e.currentTarget;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+    e.preventDefault();
+    const next = a.dataset.c || '';
+    if (next === cat && grid.querySelector('.col-card')) return;
+    cat = next; syncURL();
+    const top = document.querySelector('.col-top').getBoundingClientRect().top + scrollY;
+    if (scrollY > top + 200) scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+    render(true);
+  }
+  $('col-cats').addEventListener('click', e => { const a = e.target.closest('a[data-c]'); if (a) onCat({ currentTarget: a, preventDefault: () => e.preventDefault(), metaKey: e.metaKey, ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, button: e.button }); });
+  sortSel.addEventListener('change', () => { sort = sortSel.value; syncURL(); render(true); });
+  $('col-more-btn').addEventListener('click', () => {
+    const firstNew = shown;
+    append(PAGE);
+    const el = grid.querySelectorAll('.col-card:not([data-note])')[firstNew];
+    if (el) { const a = el; a.focus({ preventScroll: true }); }
+  });
+
+  let lastCols = 0, rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!grid.querySelector('.col-card')) return; sizeNote(); layout(); lastCols = cols(); }, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (grid.querySelector('.col-card')) layout(); });
+
+  // skeleton columns follow the grid
+  (function () { const w = skel.clientWidth; const n = w >= 1100 ? 4 : w >= 700 ? 3 : 2; skel.style.setProperty('--cols', n); skel.style.setProperty('--gap', (w >= 1100 ? 40 : w >= 700 ? 28 : 14) + 'px'); [...skel.children].forEach((d, i) => { d.hidden = i >= n; }); })();
+  setHeader();
+  ECD.cakes().then(data => {
+    all = data.filter(c => c.hasImg);
+    skel.remove();
+    render(false);
+    window.ecdReveal && window.ecdReveal();
+  }).catch(() => {
+    skel.remove();
+    grid.innerHTML = '<div class="col-empty"><div><h2 class="display d3">The cakes didn’t load.</h2><p>Check your connection and reload the page. You can also call us on 0432 492 922 during opening hours.</p><div class="acts"><a class="btn" href="">Reload</a></div></div></div>';
+  });
+})();
+</script>
+</body>
+</html>

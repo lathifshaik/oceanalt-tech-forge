@@ -1006,6 +1006,7 @@ fieldset.ord-block legend { padding: 0; }
   $('#sumToggle').addEventListener('click', () => { const s = $('#sum'), o = !s.classList.contains('open'); s.classList.toggle('open', o); $('#sumToggle').setAttribute('aria-expanded', String(o)); });
   $('#startOver').addEventListener('click', () => { store.clear(); const keepCake = S.cake && S.design === 'catalogue' ? S.cake : ''; S = blank(); if (keepCake && new URLSearchParams(location.search).get('cake') === keepCake) { S.design = 'catalogue'; S.cake = keepCake; } $('#restore').hidden = true; $('#refBox').innerHTML = ''; fill(); go(1); $$('.err').forEach(e => e.textContent = ''); $$('.bad').forEach(b => b.classList.remove('bad')); tried.clear(); });
 
+  window.__dbg = () => ({ step: S.step, pc: S.postcode, st: S.state, tried: [...tried], r: RULES.postcode() });
   /* ---------- start ---------- */
   ECD.cakes().then(all => {
     cakes = all.filter(c => c.hasImg);

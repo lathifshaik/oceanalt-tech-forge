@@ -74,7 +74,8 @@ fieldset.ord-block legend { padding: 0; }
 .ord-opt { position: relative; display: block; cursor: pointer; }
 .ord-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .ord-opt .box { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 52px; height: 100%; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: #fffdfb; font-size: 15px; line-height: 1.3; transition: border-color .35s var(--ease), background .35s var(--ease), color .35s; }
-.ord-opt .box small { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.ord-opt .box small { font-size: 13px; color: var(--ink-2); }
+.ord-opt .box > span { min-width: 0; }
 .ord-opt:hover .box { border-color: rgba(42, 26, 36, .4); }
 .ord-opt input:checked + .box { background: var(--ink); color: var(--porcelain); border-color: var(--ink); }
 .ord-opt input:checked + .box small { color: rgba(246, 241, 236, .75); }
@@ -178,7 +179,7 @@ fieldset.ord-block legend { padding: 0; }
 .ord-sum-ph img { width: 100%; height: 100%; object-fit: contain; background: var(--cream); animation: ordFade 1.2s var(--ease) both; }
 @keyframes ordFade { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
 .ord-sum-ph .blank { padding: 32px; text-align: center; color: var(--ink-2); font-size: 14.5px; max-width: 20rem; }
-.ord-sum-ph .blank svg { width: 54px; height: 76px; margin: 0 auto 20px; color: var(--ink); opacity: .5; }
+.ord-sum-ph .blank svg { display: block; width: 54px; height: 76px; margin: 0 auto 20px; color: var(--ink); opacity: .5; }
 .ord-sum-ph .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 22px; background: linear-gradient(to top, rgba(42, 26, 36, .55), transparent); color: var(--porcelain); font-size: 13.5px; }
 .ord-sum-body { padding: clamp(24px, 2.4vw, 34px); }
 .ord-sum-line { font-family: var(--serif); font-weight: 300; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.2; letter-spacing: -.015em; margin: 0; font-variation-settings: "opsz" 144, "SOFT" 50; }
@@ -217,7 +218,15 @@ fieldset.ord-block legend { padding: 0; }
   .ord-row > .field { margin-top: 22px; }
   .ord-row > .field:first-child { margin-top: 22px; }
   .ord-cards.big .box { min-height: 0; }
+  .ord-card .box { padding: 20px 22px; gap: 6px; }
+  .ord-card .box::after { top: 22px; right: 22px; }
+  .ord-cards.big .t, .ord-card .t { font-size: 28px; }
+  .ord-card .d { font-size: 14.5px; }
+  .ord-cards { gap: 12px; }
+  .ord-intro { font-size: 16px; margin-top: 12px; }
+  .ord-step[data-step="1"] .ord-block { margin-top: 26px; }
   .ord-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ord-opt .box { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
   .ord-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .ord-chosen { grid-template-columns: 104px 1fr; gap: 16px; padding: 14px; }
   .ord-chosen dl { grid-template-columns: 1fr; gap: 2px; }
@@ -282,7 +291,6 @@ fieldset.ord-block legend { padding: 0; }
         <div class="ord-line" aria-hidden="true"><i id="progBar"></i></div>
       </div>
       <div class="ord-notice" id="restore" hidden><span>Welcome back. We kept your answers from last time.</span><button type="button" id="startOver">Start again</button></div>
-      <p class="ord-notice" id="breakNote" hidden></p>
 
       <form id="ordForm" novalidate>
 
@@ -320,6 +328,7 @@ fieldset.ord-block legend { padding: 0; }
               <p class="err" id="err-date"></p>
             </div>
             <p class="ord-note" id="dateNote" aria-live="polite" hidden></p>
+            <p class="ord-note" id="breakNote" hidden></p>
           </div>
 
           <div class="ord-block">
@@ -472,6 +481,7 @@ fieldset.ord-block legend { padding: 0; }
                 </div>
               </div>
               <p class="ord-note" id="sundayNote" hidden></p>
+              <p class="ord-note">Someone needs to be there to receive the cake and sign for it.</p>
             </div>
           </div>
 
@@ -660,7 +670,7 @@ fieldset.ord-block legend { padding: 0; }
 
   const bt = new Date(); if (iso(bt) <= BREAK.to) {
     const n = $('#breakNote'); n.hidden = false;
-    n.textContent = 'We are closed for our summer break from 23 December 2026 to 17 January 2027, and back on Monday 18 January.';
+    n.textContent = 'We are closed for our summer break from 23 December 2026 to 17 January 2027, so we can\'t deliver on those dates. We are back on Monday 18 January.';
   }
 
   /* ---------- fill form from state ---------- */
@@ -689,6 +699,7 @@ fieldset.ord-block legend { padding: 0; }
 
   function dateNote() {
     const n = $('#dateNote'), d = parseISO(S.date);
+    const bn = $('#breakNote'); if (bn.textContent) bn.hidden = !!(d && iso(d) > '2027-01-31');
     if (!d || d <= today) { n.hidden = true; return; }
     const dd = days(d), wk = Math.floor(dd / 7);
     let t = `<strong>${esc(fmtDate(d))}</strong>, ${dd < 14 ? (dd === 1 ? 'tomorrow' : `in ${dd} days`) : `about ${wk} weeks away`}. `;
@@ -933,9 +944,9 @@ fieldset.ord-block legend { padding: 0; }
       ['Angelique reads it and replies by email.', inBreakNow ? 'We are on our summer break until 17 January, so we will reply when we are back.' : 'We are in the kitchen Monday to Friday 9am to 5pm, and Saturday 9am to 12pm. Check your junk folder if you don\'t see us.'],
       S.kind === 'order'
         ? ['You receive your Cake Design Agreement.', 'It sets out the design, photo or sketch, delivery and payment. Check it, sign it and return it within two days, and we hold your date while you do.']
-        : ['When you are ready, we prepare your Cake Design Agreement.', 'It sets out the design, delivery and payment, and every order is made exactly to it.'],
+        : ['If you would like to go ahead, we prepare your Cake Design Agreement.', 'Any quote we give you holds for 14 days. The agreement sets out the design, delivery and payment, and every order is made exactly to it.'],
       ['A 25% deposit secures your date.', 'The balance is due at least seven days before delivery. Within 14 days of the event, full payment is needed up front and is not refundable.'],
-      [S.method === 'interstate' ? 'We fly your cake the day before.' : 'We deliver, and set it up if it has tiers.', S.method === 'interstate' ? 'It goes on the first flight from Sydney Airport. Our driver gives the care instructions at drop-off.' : 'Our driver hands over the care and storage instructions. Make sure someone is there to receive it.']
+      [S.method === 'interstate' ? 'We fly your cake the day before.' : 'We deliver, and set it up if it has tiers.', S.method === 'interstate' ? 'It goes on the first flight available from Sydney Airport. You collect it from your airport and sign for it there.' : 'Someone needs to be there to receive the cake and sign for it. Our driver hands over the care and storage instructions.']
     ];
     $('#nextList').innerHTML = steps.map(s => `<li><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('');
     // calendar file for the event date
@@ -950,7 +961,7 @@ fieldset.ord-block legend { padding: 0; }
       const a = $('#icsBtn'); a.href = URL.createObjectURL(blob); a.download = `elite-cake-${iso(d)}.ics`; a.hidden = false;
     } else $('#icsBtn').hidden = true;
     store.clear();
-    $('#ordForm').hidden = true; $('#progWrap').hidden = true; $('#restore').hidden = true; $('#breakNote').hidden = true;
+    $('#ordForm').hidden = true; $('#progWrap').hidden = true; $('#restore').hidden = true;
     const s = $('#sent'); s.hidden = false; s.classList.add('ord-step', 'enter');
     scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
     $('#hSent').focus({ preventScroll: true });
@@ -975,7 +986,15 @@ fieldset.ord-block legend { padding: 0; }
     if (t.name && S.hasOwnProperty(t.name)) { S[t.name] = t.value; panes(); revalidate(t.name); summary(); save(); }
     if (t.name === 'kind') { $$('.req-opt').forEach(x => x.textContent = S.kind === 'order' ? '' : '(optional)'); }
   });
-  form.addEventListener('focusout', e => { const t = e.target; if (t.name && RULES[t.name] && t.value && !['radio'].includes(t.type)) setErr(t.name, RULES[t.name]()); });
+  // check a field when it loses focus, but never while a pointer is down: a message appearing mid-click would move the target away
+  let pDown = false, pending = null;
+  addEventListener('pointerdown', () => { pDown = true; }, true);
+  addEventListener('pointerup', () => { pDown = false; if (pending) { const f = pending; pending = null; setTimeout(f, 0); } }, true);
+  form.addEventListener('focusout', e => {
+    const t = e.target; if (!(t.name && RULES[t.name] && t.value && t.type !== 'radio')) return;
+    const run = () => { if (!t.closest('[hidden]')) setErr(t.name, RULES[t.name]()); };
+    if (pDown) pending = run; else run();
+  });
   form.addEventListener('click', e => {
     const t = e.target.closest('button'); if (!t) return;
     if (t.dataset.cat) { cat = t.dataset.cat; shown = PAGE; $$('.ord-chip').forEach(c => c.setAttribute('aria-pressed', String(c === t))); gallery(); }
@@ -1004,9 +1023,8 @@ fieldset.ord-block legend { padding: 0; }
   form.addEventListener('dragleave', e => { const d = e.target.closest('.ord-drop'); if (d) d.classList.remove('over'); });
   form.addEventListener('drop', e => { const d = e.target.closest('.ord-drop'); if (d) { e.preventDefault(); d.classList.remove('over'); readImage(e.dataTransfer.files[0]); } });
   $('#sumToggle').addEventListener('click', () => { const s = $('#sum'), o = !s.classList.contains('open'); s.classList.toggle('open', o); $('#sumToggle').setAttribute('aria-expanded', String(o)); });
-  $('#startOver').addEventListener('click', () => { store.clear(); const keepCake = S.cake && S.design === 'catalogue' ? S.cake : ''; S = blank(); if (keepCake && new URLSearchParams(location.search).get('cake') === keepCake) { S.design = 'catalogue'; S.cake = keepCake; } $('#restore').hidden = true; $('#refBox').innerHTML = ''; fill(); go(1); $$('.err').forEach(e => e.textContent = ''); $$('.bad').forEach(b => b.classList.remove('bad')); tried.clear(); });
+  $('#startOver').addEventListener('click', () => { store.clear(); const keepCake = S.cake && S.design === 'catalogue' ? S.cake : ''; S = blank(); const qp = new URLSearchParams(location.search); if (keepCake && (qp.get('cake') || qp.get('c')) === keepCake) { S.design = 'catalogue'; S.cake = keepCake; } $('#restore').hidden = true; $('#refBox').innerHTML = ''; fill(); go(1); $$('.err').forEach(e => e.textContent = ''); $$('.bad').forEach(b => b.classList.remove('bad')); tried.clear(); });
 
-  window.__dbg = () => ({ step: S.step, pc: S.postcode, st: S.state, tried: [...tried], r: RULES.postcode() });
   /* ---------- start ---------- */
   ECD.cakes().then(all => {
     cakes = all.filter(c => c.hasImg);
@@ -1015,7 +1033,11 @@ fieldset.ord-block legend { padding: 0; }
     if (draft && typeof draft === 'object' && Object.keys(blank()).some(k => k !== 'step' && k !== 'state' && k !== 'airState' && k !== 'country' && draft[k])) {
       S = Object.assign(blank(), draft); $('#restore').hidden = false;
     }
-    const want = new URLSearchParams(location.search).get('cake');
+    const qs = new URLSearchParams(location.search);
+    const want = qs.get('cake') || qs.get('c');
+    const catQ = qs.get('category');
+    if (qs.get('enquiry') === '1' && !S.kind) S.kind = 'enquiry';
+    if (catQ && ECD.cats[catQ]) { cat = catQ; if (!S.occasion) S.occasion = { wedding: 'Wedding', birthday: 'Birthday', christening: 'Christening', baby: 'Baby Shower', corporate: 'Corporate' }[catQ] || ''; }
     if (want && bySlug[want]) {
       S.design = 'catalogue'; S.cake = want;
       const c = bySlug[want], k = c.cats[0];

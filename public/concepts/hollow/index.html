@@ -111,7 +111,12 @@ input:focus-visible{outline:2px solid var(--dot);outline-offset:2px}
 .go i{width:36px;height:36px;border-radius:2px;background:var(--bg);color:var(--ink);display:grid;place-items:center;font-style:normal}
 .go:hover{transform:translateX(3px)}
 .ok{display:none;margin-top:28px;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.lead{margin:48px 0 0;background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.lead.vid{margin-top:12px}
+.lead img,.lead video{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
+.lead.vid video{aspect-ratio:16/9}
+.lead figcaption{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:12px 14px;border-top:1px solid var(--line)}
 .shots figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .shots img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
 .shots figcaption{font:11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:12px 14px;border-top:1px solid var(--line)}
@@ -175,14 +180,16 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
 <section id="shots">
   <div class="wrap">
     <p class="k">Product shots</p>
-    <h2>Four ways to look at nothing.</h2>
+    <h2>Clear all the way through.</h2>
+    <figure class="lead"><img src="photos/desk.webp" alt="Hollow 14 open on a frosted glass desk, the clear base showing the fan, heat pipe and red power dot" width="1152" height="864"><figcaption>On the desk</figcaption></figure>
     <div class="shots">
-      <figure><img src="shots/studio.webp" alt="Hollow 14 open on a white background, dot-matrix clock on a black screen" width="1600" height="1200" loading="lazy"><figcaption>Studio · dot clock</figcaption></figure>
-      <figure><img src="shots/above.webp" alt="Hollow 14 seen from above, the clear base showing the keyboard, cell packs and trackpad" width="1600" height="1200" loading="lazy"><figcaption>From above · clear base</figcaption></figure>
-      <figure><img src="shots/paper.webp" alt="Hollow 14 with the paper screen, a lined page and a cursor" width="1600" height="1200" loading="lazy"><figcaption>Paper screen</figcaption></figure>
-      <figure><img src="shots/night.webp" alt="Hollow 14 on a black background, the clear shell catching the light" width="1600" height="1200" loading="lazy"><figcaption>At night</figcaption></figure>
+      <figure><img src="photos/lid.webp" alt="Hollow 14 closed, seen from above, lines of light glowing through the clear lid" width="448" height="328" loading="lazy"><figcaption>Lid closed · light lines</figcaption></figure>
+      <figure><img src="photos/rear.webp" alt="Hollow 14 from behind, the clear lid and the long hinge" width="448" height="328" loading="lazy"><figcaption>From behind · the hinge</figcaption></figure>
+      <figure><img src="photos/side.webp" alt="Hollow 14 side profile, half open, showing how thin it is" width="448" height="328" loading="lazy"><figcaption>Side · how thin</figcaption></figure>
+      <figure><img src="photos/hand.webp" alt="A hand on the trackpad of Hollow 14, copper heat pipes and ribbon cables visible under the keys" width="1152" height="864" loading="lazy"><figcaption>In use</figcaption></figure>
     </div>
-    <p class="note">Renders of the concept. There is no physical product.</p>
+    <figure class="lead vid"><video src="photos/ports.mp4" poster="photos/ports.jpg" autoplay muted loop playsinline aria-label="Close-up moving along the side of Hollow 14 to the power and data ports and the red power button"></video><figcaption>Power, data, and the one red button</figcaption></figure>
+    <p class="note">Generated images of the concept. There is no physical product.</p>
   </div>
 </section>
 
@@ -194,7 +201,7 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <li><s>Preinstalled software</s><em>An empty drive and a bare system.</em></li>
       <li><s>A logo on the lid</s><em>Clear glass. Nothing printed.</em></li>
       <li><s>Stickers on the palm rest</s><em>Specs live on a card in the box.</em></li>
-      <li><s>A fan</s><em>Passive cooling by design.</em></li>
+      <li><s>A coloured shell</s><em>Clear, so you can see every part.</em></li>
       <li><s>A forced sign-in</s><em>Local account first. Always.</em></li>
       <li><s>Notifications on day one</s><em>Every one is off until you turn it on.</em></li>
     </ul>
@@ -220,7 +227,7 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
       <div class="parts" id="parts">
         <button data-k="battery" class="on">Battery <span>Fills the left half</span></button>
         <button data-k="board">Main board <span>One small board</span></button>
-        <button data-k="cooling">Cooling plate <span>Heat spreads, no fan</span></button>
+        <button data-k="cooling">Fan and heat pipe <span>In plain view</span></button>
         <button data-k="speaker">Speakers <span>Either side</span></button>
         <button data-k="dot">The one red dot <span>Power. Nothing else glows.</span></button>
         <p id="partNote" aria-live="polite">The battery takes the most room, so the board stays small and the shell stays thin.</p>
@@ -249,7 +256,7 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
     <table>
       <tr><th>Display</th><td>14 inch, matte, 3:2</td></tr>
       <tr><th>Shell</th><td>Clear recycled polycarbonate over an aluminium frame</td></tr>
-      <tr><th>Cooling</th><td>Passive. No fan.</td></tr>
+      <tr><th>Cooling</th><td>One small fan and a copper heat pipe, both visible through the base</td></tr>
       <tr><th>Ports</th><td>Two USB-C each side, headphone jack</td></tr>
       <tr><th>Software</th><td>A bare system. You add the rest.</td></tr>
     </table>
@@ -315,7 +322,7 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   var notes = {
     battery:'The battery takes the most room, so the board stays small and the shell stays thin.',
     board:'One small board. Fewer parts means fewer things to go wrong, and it is easier to repair.',
-    cooling:'A flat plate spreads the heat across the base. There is no fan to hear or to clog.',
+    cooling:'A small fan and a copper heat pipe sit under the clear base. Nothing is hidden, including the parts that keep it cool.',
     speaker:'A speaker on each side of the base, so sound comes from the sides, not from under the machine.',
     dot:'The only light on the machine. It is red when it is on and off when it is not.'
   };
